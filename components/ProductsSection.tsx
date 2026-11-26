@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import HorizontalPin from "@/components/HorizontalPin";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
 import LitCard from "@/components/LitCard";
 import { cardHover, glass } from "@/components/landing-styles";
@@ -56,12 +57,13 @@ export default function ProductsSection() {
           </p>
         </div>
 
-        <ul className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
+        {/* Phones: pinned horizontal scroll (vertical scrolling slides the cards sideways). From md up: a grid, stacked until lg, three across from lg. */}
+        <HorizontalPin as="ul" breakpoint="md" gridClassName="md:grid-cols-1 lg:grid-cols-3">
           {platforms.map((p) => (
             <LitCard
               as="li"
               key={p.name}
-              className={`relative flex flex-col overflow-hidden rounded-2xl ${glass} ${cardHover} ${p.featured ? "ring-1 ring-accent/60" : ""}`}
+              className={`relative flex w-[82vw] shrink-0 snap-start flex-col overflow-hidden rounded-2xl md:w-auto ${glass} ${cardHover} ${p.featured ? "ring-1 ring-accent/60" : ""}`}
             >
               {/* Preview header, edge to edge */}
               <div className="relative aspect-[4/3] w-full">
@@ -86,7 +88,7 @@ export default function ProductsSection() {
               </div>
             </LitCard>
           ))}
-        </ul>
+        </HorizontalPin>
       </div>
     </section>
   );
