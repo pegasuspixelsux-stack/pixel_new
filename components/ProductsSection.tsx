@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import HorizontalPin from "@/components/HorizontalPin";
-import ImagePlaceholder from "@/components/ImagePlaceholder";
+import Image from "next/image";
 import LitCard from "@/components/LitCard";
 import { cardHover, glass } from "@/components/landing-styles";
 
@@ -10,7 +10,9 @@ type Platform = {
   tag: string;
   subtitle: string;
   text: string;
-  placeholder: string;
+  // Code-rendered mockup (scripts/mockups/<name>.html -> npm run mockups), 1680x1260, same 4:3 as the holder.
+  image: string;
+  alt: string;
   href: string;
   // The flagship card gets an accent border and a "Plataforma principal" pill.
   featured?: boolean;
@@ -23,7 +25,8 @@ const platforms: Platform[] = [
     tag: "Distribuidoras & Mayoristas B2B",
     subtitle: "Portal Privado de Pedidos B2B · Tecnología Merkado",
     text: "Plataforma privada de abastecimiento para distribuidoras y proveedores de restaurantes y comercios. Tus clientes ingresan con su teléfono y PIN de 4 dígitos para cargar pedidos recurrentes en segundos, ordenando tu despacho y facturación diaria.",
-    placeholder: "CAPTURA: Fresco, portal de pedidos B2B",
+    image: "/plataformas/fresco.webp",
+    alt: "Fresco: tablero de pedidos de la distribuidora con nivel de precio y responsable de cada pedido, y en el celular la lista de favoritos de un restaurante con cantidades del día y el pedido confirmado",
     href: "/fresco",
     featured: true,
   },
@@ -32,7 +35,8 @@ const platforms: Platform[] = [
     tag: "Inmobiliarias · Temas: Oceanus, Calypso, Pelion, Cortex",
     subtitle: "Plataforma Comercial Inmobiliaria",
     text: "Sitio web y gestión comercial para agencias inmobiliarias. Captura consultas entrantes las 24 horas mediante calificación guiada y organiza el seguimiento de llamadas, visitas y cartera en un entorno dedicado por agencia.",
-    placeholder: "CAPTURA: Oikos, catálogo de propiedades",
+    image: "/plataformas/oikos.webp",
+    alt: "Oikos: ficha de una casa en venta con galería de fotos y una consulta calificada, y en el celular una propiedad en alquiler de temporada con el formulario de disponibilidad",
     href: "/oikos",
   },
   {
@@ -40,7 +44,8 @@ const platforms: Platform[] = [
     tag: "Automotoras · Tema Aero",
     subtitle: "Plataforma de Gestión para Concesionarios",
     text: "Gestión integral de inventario vehicular y embudo de prospectos para automotoras. Publicá unidades con fichas completas, filtrá compradores por intención real y ordená el seguimiento comercial desde un solo tablero.",
-    placeholder: "CAPTURA: Dealio, inventario y prospectos",
+    image: "/plataformas/dealio.webp",
+    alt: "Dealio con el tema Aero: inventario de autos usados con kilometraje, transmisión y precio, panel de consultas con su estado, y en el celular la ficha de un auto con la consulta enviada",
     href: "/dealio",
   },
 ];
@@ -67,9 +72,9 @@ export default function ProductsSection() {
             >
               {/* Preview header, edge to edge */}
               <div className="relative aspect-[4/3] w-full">
-                <ImagePlaceholder label={p.placeholder} flush labelClassName="text-fg/60" />
+                <Image src={p.image} alt={p.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 100vw, 82vw" quality={75} className="object-cover" />
                 {p.featured && (
-                  <span className="absolute top-4 left-4 rounded-full bg-accent px-3 py-1 text-[11px] font-semibold tracking-widest text-bright-lemon-950 uppercase">
+                  <span className="absolute bottom-3 left-4 rounded-full bg-accent px-3 py-1 text-[11px] font-semibold tracking-widest text-bright-lemon-950 uppercase">
                     Plataforma principal
                   </span>
                 )}

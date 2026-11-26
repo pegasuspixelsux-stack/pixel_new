@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "mockups": "node scripts/render-mockups.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.52.0",
