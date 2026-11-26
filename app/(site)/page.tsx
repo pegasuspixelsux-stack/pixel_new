@@ -21,10 +21,10 @@ export default function Home() {
           <CaptureSection />
         </Reveal>
         <Reveal>
-          <ServicesSection />
+          <ProductsSection />
         </Reveal>
         <Reveal>
-          <ProductsSection />
+          <ServicesSection />
         </Reveal>
         <Reveal>
           <HowWeWork />

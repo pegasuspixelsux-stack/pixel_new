@@ -78,7 +78,7 @@ export default function HowWeWork() {
                 {!last && <span aria-hidden className={`absolute bottom-0 left-6 h-1/2 w-px -translate-x-1/2 transition-colors duration-500 ${i < active ? "bg-accent" : "bg-fg/25"}`} />}
                 <span
                   className={`absolute top-1/2 left-0 flex size-12 -translate-y-1/2 items-center justify-center rounded-full border font-inter-display text-lg font-medium transition-[background-color,color,border-color,box-shadow] duration-500 ${
-                    on ? "border-accent bg-accent text-space-indigo-950 shadow-[0_0_24px_var(--accent-glow)]" : i < active ? "border-accent bg-canvas text-accent" : "border-fg/30 bg-canvas text-fg/60"
+                    on ? "border-accent bg-accent text-bright-lemon-950 shadow-[0_0_24px_var(--accent-glow)]" : i < active ? "border-accent bg-canvas text-accent" : "border-fg/30 bg-canvas text-fg/60"
                   }`}
                 >
                   {String(i + 1).padStart(2, "0")}
