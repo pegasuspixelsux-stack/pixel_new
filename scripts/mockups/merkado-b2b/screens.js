@@ -69,6 +69,25 @@ const phones = {
     <div class="bar"><div class="sum"><span class="muted">Total estimado · 5 ítems</span><b class="num">$ 11.580</b></div>
       <span class="btn primary">Enviar solicitud de pedido</span>
       <span class="note">La distribuidora confirma stock antes de facturar.</span></div>`,
+  // After sending: the request is received and waits for the distributor to confirm stock.
+  sent: () => `${status}
+    <div class="app-head">${brandRow('<span class="muted" style="font-size:7px">Mis pedidos</span>')}</div>
+    <div style="padding:6px 12px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px">
+      <span style="width:34px;height:34px;border-radius:50%;background:var(--cyan);display:grid;place-items:center;font-size:16px;font-weight:800">✓</span>
+      <h2 style="font-size:13px;font-weight:700;letter-spacing:-.01em">Solicitud enviada</h2>
+      <p class="muted" style="font-size:7px;line-height:1.4">Pedido #1132 · Bistró Manantiales<br>Le avisamos cuando la distribuidora confirme el stock.</p>
+    </div>
+    <div style="margin:0 10px;border:1px solid var(--line);border-radius:10px;padding:8px 9px;display:flex;flex-direction:column;gap:8px;font-size:7.5px;line-height:1.3">
+      ${[["done", "Solicitud recibida", "jue 06:41"], ["now", "Revisión de stock en depósito", "en curso"], ["next", "Confirmación y remito", "antes de las 9:00"], ["next", "Entrega", "vie 28/11 · 7:00–9:00"]]
+        .map(([st, t, d]) => `<div style="display:flex;gap:7px;align-items:flex-start">
+          <span style="width:11px;height:11px;border-radius:50%;flex:none;margin-top:1px;display:grid;place-items:center;font-size:7px;font-weight:800;${
+            st === "done" ? "background:var(--ink);color:var(--cyan)" : st === "now" ? "border:2px solid var(--teal);background:#effdfd" : "border:1.5px solid var(--line)"}">${st === "done" ? "✓" : ""}</span>
+          <div><b style="display:block;${st === "next" ? "color:var(--muted);font-weight:600" : ""}">${t}</b><span class="muted" style="font-size:6.5px">${d}</span></div>
+        </div>`).join("")}
+    </div>
+    <div style="margin:8px 10px 0;display:flex;justify-content:space-between;align-items:baseline;font-size:7.5px"><span class="muted">Total estimado · 5 ítems</span><b class="num" style="font-size:11px">$ 11.580</b></div>
+    <div class="bar"><span class="btn ghost">Ver mis pedidos</span>
+      <span class="note">El importe final se ajusta a lo confirmado por la distribuidora.</span></div>`,
 };
 
 const chrome = (url) => `<div class="chrome"><i></i><i></i><i></i><span class="url">${url}</span></div>`;

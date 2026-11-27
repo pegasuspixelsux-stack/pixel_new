@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Merkado B2B mockup scene: 480x480 CSS px. Rendered by scripts/render-mockups.mjs to public/merkado-b2b/sim-cliente-pair.webp. -->
+<link rel="stylesheet" href="merkado.css">
+<style>
+  html, body { width: 480px; height: 480px; }
+  /* Two phones side by side: the order summary, then the request sent and waiting for stock confirmation. */
+  /* Phones sized to leave room around them (and their shadows), so nothing is clipped at the image edges. */
+  .pair { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .pair .phone { position: relative; zoom: .88; }
+</style>
+</head>
+<body class="clear">
+<div class="pair"><div class="phone" data-screen="summary"></div><div class="phone" data-screen="sent"></div></div>
+<script src="screens.js"></script>
+</body>
+</html>

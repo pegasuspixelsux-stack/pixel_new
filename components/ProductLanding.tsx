@@ -9,7 +9,7 @@ import Reveal from "@/components/Reveal";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
 import FlowSimulator, { type FlowSimulatorTab } from "@/components/FlowSimulator";
 import LitCard from "@/components/LitCard";
-import { cardHover, ctaButton, eyebrow, glass, h2, secondaryButton } from "@/components/landing-styles";
+import { body, caption, cardHover, ctaButton, eyebrow, figure, glass, h2, lead, mockupFrame, secondaryButton, subhead, title2, title3 } from "@/components/landing-styles";
 
 export interface ProductLandingContent {
   eyebrow: string;
@@ -43,6 +43,10 @@ export interface ProductLandingContent {
   workflowFirst?: boolean;
   /** Pillar cards in the dark warm palette (rust-brown, white text, lemon icons) instead of white cards with black text. */
   warmPillars?: boolean;
+  /** Show hero, feature and simulator images without the framed box (for transparent mockups). */
+  framelessMockups?: boolean;
+  /** Hero fills the viewport below the sticky navbar with its content vertically centered; the stats move to a band below it. */
+  fullHeightHero?: boolean;
   /** Optional two-column objection-handling section, rendered right after the workflow section. */
   /** Optional benefits grid, rendered just before the value matrix. */
   benefits?: { eyebrow: string; title: string; subtitle: string; items: { icon: LucideIcon; title: string; text: string }[] };
@@ -65,6 +69,20 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
   const sh = content.stackedHero === true;
   const workflowFirst = content.workflowFirst === true;
   const warm = content.warmPillars === true;
+  const frameless = content.framelessMockups === true;
+  const frame = frameless ? "" : mockupFrame;
+  const full = content.fullHeightHero === true;
+  // Hero stats: inside the hero grid, or in their own band below a full-height hero.
+  const statsList = content.stats && (
+    <dl className={`grid gap-8 border-t border-fg/10 pt-10 sm:grid-cols-3 sm:gap-6 ${sh ? "text-center" : "lg:col-span-2"}`}>
+      {content.stats.map(({ value, text }) => (
+        <div key={value} className="flex flex-col gap-2">
+          <dt className={`${figure} text-4xl text-accent md:text-5xl`}>{value}</dt>
+          <dd className={`max-w-xs ${subhead} text-fg/70 ${sh ? "mx-auto" : ""}`}>{text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
   const objection = content.objection && (
     <Reveal>
       <section className={section}>
@@ -74,8 +92,8 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
             <h2 className={h2}>{content.objection.title}</h2>
           </div>
           <div className="flex flex-col gap-6">
-            <p className="font-inter-display text-2xl leading-snug font-medium tracking-[-0.03em] text-accent lg:text-3xl">{content.objection.highlight}</p>
-            <p className="text-base leading-relaxed text-fg/70 md:text-lg">{content.objection.text}</p>
+            <p className={`${title2} text-accent`}>{content.objection.highlight}</p>
+            <p className={`${body} text-fg/70`}>{content.objection.text}</p>
           </div>
         </div>
       </section>
@@ -88,15 +106,15 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
           <div className="flex max-w-3xl flex-col gap-4">
             <span className={eyebrow}>{content.benefits.eyebrow}</span>
             <h2 className={h2}>{content.benefits.title}</h2>
-            <p className="max-w-2xl text-base leading-relaxed text-fg/70 md:text-lg">{content.benefits.subtitle}</p>
+            <p className={`max-w-2xl ${lead} text-fg/70`}>{content.benefits.subtitle}</p>
           </div>
           {/* 6-column grid: first row three cards, second row two wider cards, so five items fill both rows. */}
           <ul className="grid grid-cols-1 gap-6 md:grid-cols-6 lg:gap-8">
             {content.benefits.items.map(({ icon: Icon, title, text }, i) => (
               <LitCard as="li" key={title} className={`flex flex-col gap-4 rounded-2xl p-6 lg:p-8 ${i < 3 ? "md:col-span-2" : "md:col-span-3"} ${glass} ${cardHover}`}>
                 <Icon size={28} aria-hidden className="text-accent" />
-                <h3 className="font-serif text-2xl leading-snug">{title}</h3>
-                <p className="leading-relaxed text-fg/70">{text}</p>
+                <h3 className={title3}>{title}</h3>
+                <p className={`${body} text-fg/70`}>{text}</p>
               </LitCard>
             ))}
           </ul>
@@ -111,9 +129,9 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
           <div className="flex max-w-3xl flex-col gap-4">
             <span className={eyebrow}>{content.simulator.eyebrow}</span>
             <h2 className={h2}>{content.simulator.title}</h2>
-            <p className="max-w-2xl text-base leading-relaxed text-fg/70 md:text-lg">{content.simulator.subtitle}</p>
+            <p className={`max-w-2xl ${lead} text-fg/70`}>{content.simulator.subtitle}</p>
           </div>
-          <FlowSimulator tabs={content.simulator.tabs} />
+          <FlowSimulator tabs={content.simulator.tabs} frameless={content.framelessMockups} />
         </div>
       </section>
     </Reveal>
@@ -129,11 +147,11 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
           <div className="flex flex-col gap-4">
             {content.faq.items.map(({ q, a }) => (
               <details key={q} className={`group rounded-2xl p-5 lg:p-6 ${glass}`}>
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-inter-display text-xl leading-snug font-medium tracking-[-0.03em] lg:text-2xl [&::-webkit-details-marker]:hidden">
+                <summary className={`flex cursor-pointer list-none items-start justify-between gap-4 ${title3} [&::-webkit-details-marker]:hidden`}>
                   {q}
                   <Plus size={22} aria-hidden className="mt-1 shrink-0 text-accent transition-transform group-open:rotate-45" />
                 </summary>
-                <p className="mt-4 leading-relaxed text-fg/70 md:text-lg">{a}</p>
+                <p className={`mt-4 ${body} text-fg/70`}>{a}</p>
               </details>
             ))}
           </div>
@@ -148,24 +166,24 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
               <div className="flex max-w-3xl flex-col gap-4">
                 <span className={eyebrow}>{content.workflowEyebrow ?? "Cómo funciona"}</span>
                 <h2 className={h2}>{content.workflowTitle}</h2>
-                {content.workflowSubtitle && <p className="max-w-2xl text-base leading-relaxed text-fg/70 md:text-lg">{content.workflowSubtitle}</p>}
+                {content.workflowSubtitle && <p className={`max-w-2xl ${lead} text-fg/70`}>{content.workflowSubtitle}</p>}
               </div>
               {/* Four steps sit 2x2 on tablets and in one row on wide screens; three steps keep the original three columns. */}
               <ol className={`grid grid-cols-1 gap-6 lg:gap-8 ${steps.length === 4 ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
                 {steps.map((step, i) => (
                   <LitCard as="li" key={step.title} className={`flex flex-col gap-4 rounded-2xl p-6 lg:p-8 ${navy ? "border border-white/15 bg-surface text-white" : glass} ${cardHover}`}>
-                    <span className={`font-inter-display text-5xl leading-none font-medium tracking-[-0.03em] ${navy ? "text-accent" : "text-accent"}`}>
+                    <span className={`${figure} text-4xl text-accent`}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     {step.role && (
-                      <span className={`w-fit rounded-full border px-3 py-1 text-xs font-medium tracking-wider uppercase ${navy ? "border-white/25 text-white/80" : "border-fg/20 text-fg/60"}`}>
+                      <span className={`w-fit rounded-full border px-3 py-1 ${caption} ${navy ? "border-white/25 text-white/80" : "border-fg/20 text-fg/60"}`}>
                         {step.role}
                       </span>
                     )}
-                    <h3 className="font-serif text-2xl leading-snug lg:text-3xl">{step.title}</h3>
-                    <p className={`leading-relaxed ${navy ? "text-white/80" : "text-fg/70"}`}>{step.text}</p>
+                    <h3 className={title3}>{step.title}</h3>
+                    <p className={`${body} ${navy ? "text-white/80" : "text-fg/70"}`}>{step.text}</p>
                     {step.details?.map((d) => (
-                      <p key={d.label} className={`leading-relaxed ${navy ? "text-white/80" : "text-fg/70"}`}>
+                      <p key={d.label} className={`${body} ${navy ? "text-white/80" : "text-fg/70"}`}>
                         <strong className={`font-medium ${navy ? "text-white" : "text-fg"}`}>{d.label}:</strong> {d.text}
                       </p>
                     ))}
@@ -182,15 +200,17 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
       <Navbar />
       <main className="relative flex w-full flex-1 flex-col">
         {/* Hero */}
-        <section className="pt-8 pb-16 md:pt-12 lg:pt-16 lg:pb-24">
+        {/* Full height: from lg the hero (text + mockup side by side) fills the viewport below the sticky navbar (md:h-20);
+            on smaller screens the text column fills it (h-14 / md:h-20) and the mockup follows below the fold. */}
+        <section className={full ? "flex flex-col justify-center py-8 lg:min-h-[calc(100svh-5rem)]" : "pt-8 pb-16 md:pt-12 lg:pt-16 lg:pb-24"}>
           <div className={`${container} grid items-center gap-12 ${sh ? "" : "lg:grid-cols-2 lg:gap-16"}`}>
-            <div className={`flex flex-col gap-6 ${sh ? "mx-auto max-w-3xl items-center text-center" : ""}`}>
+            <div className={`flex flex-col gap-6 ${sh ? "mx-auto max-w-3xl items-center text-center" : ""} ${full ? "min-h-[calc(100svh-7.5rem)] justify-center md:min-h-[calc(100svh-9rem)] lg:min-h-0" : ""}`}>
               <span className={eyebrow}>{content.eyebrow}</span>
               <h1 className="font-inter-display text-4xl leading-[1.05] font-medium tracking-[-0.03em] md:text-6xl">
                 {content.brand && <span className="mb-2 block text-accent">{content.brand}</span>}
                 {content.headline}
               </h1>
-              <p className={`${sh ? "max-w-2xl" : "max-w-xl"} text-base leading-relaxed text-fg/70 md:text-lg`}>
+              <p className={`${sh ? "max-w-2xl" : "max-w-xl"} ${lead} text-fg/70`}>
                 {content.subheadline}
               </p>
               <div className={`flex flex-col gap-4 pt-2 sm:flex-row ${sh ? "w-full sm:justify-center" : ""}`}>
@@ -204,7 +224,8 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
               </div>
             </div>
             {content.heroImage ? (
-              <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-fg/15">
+              // Full-height hero: the square mockup is capped to the space below the navbar (5rem) and the hero padding (4rem).
+              <div className={`relative aspect-square w-full overflow-hidden ${frame} ${full ? "mx-auto lg:max-w-[calc(100svh-9rem)]" : ""}`}>
                 <Image
                   src={content.heroImage}
                   alt={content.heroPlaceholder}
@@ -217,18 +238,14 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
             ) : (
               <ImagePlaceholder label={content.heroPlaceholder} aspect="aspect-square" />
             )}
-            {content.stats && (
-              <dl className={`grid gap-8 border-t border-fg/10 pt-10 sm:grid-cols-3 sm:gap-6 ${sh ? "text-center" : "lg:col-span-2"}`}>
-                {content.stats.map(({ value, text }) => (
-                  <div key={value} className="flex flex-col gap-2">
-                    <dt className="font-inter-display text-5xl font-medium tracking-[-0.03em] text-accent md:text-6xl">{value}</dt>
-                    <dd className={`max-w-xs text-sm leading-relaxed text-fg/70 md:text-base ${sh ? "mx-auto" : ""}`}>{text}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
+            {!full && statsList}
           </div>
         </section>
+        {full && statsList && (
+          <section className="pb-16 lg:pb-24">
+            <div className={container}>{statsList}</div>
+          </section>
+        )}
 
         {workflowFirst && workflow}
         {workflowFirst && objection}
@@ -251,16 +268,18 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                       d ? (stacked ? "justify-end" : "justify-center") : stacked ? "justify-end lg:justify-end" : "justify-end lg:justify-center"
                     } ${glass} ${cardHover}`}
                   >
+                    {/* Transparent mockups (frameless): every card image gets the same 24px top inset and is pinned to the top, so the
+                        phones and the dashboard start on one line. */}
                     {/* Image behind the text on small screens, side by side (text left, mockup right) from lg, except stacked cards (mockup above, text below). With desktopCards the desktop layout applies at every size. */}
                     <div
                       className={`absolute inset-0 -z-20 ${
                         d
-                          ? stacked ? "inset-x-6 top-6 bottom-[48%]" : "left-1/2"
+                          ? stacked ? "inset-x-6 top-6 bottom-[48%]" : `left-1/2 ${frameless ? "top-6 bottom-6 right-4" : ""}`
                           : stacked ? "lg:inset-x-6 lg:top-6 lg:bottom-[48%]" : "lg:left-1/2"
                       }`}
                     >
                       {image ? (
-                        <Image src={image} alt={placeholder} fill sizes="(min-width: 1024px) 17vw, (min-width: 768px) 33vw, calc(100vw - 3rem)" className={`object-contain ${d ? "object-center" : "object-top lg:object-center"} ${imageClassName ?? ""}`} />
+                        <Image src={image} alt={placeholder} fill sizes="(min-width: 1024px) 17vw, (min-width: 768px) 33vw, calc(100vw - 3rem)" className={`object-contain ${frameless ? "object-top" : d ? "object-center" : "object-top lg:object-center"} ${imageClassName ?? ""}`} />
                       ) : (
                         <ImagePlaceholder label={placeholder} flush labelClassName={warm ? "text-white/60" : undefined} className={`absolute inset-0 !border-0 ${warm ? "" : "text-black"}`} />
                       )}
@@ -269,8 +288,8 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                     <div className={`relative flex flex-col gap-3 ${d ? "p-4 lg:p-6" : "p-5 lg:p-6"} ${stacked ? "" : d ? "w-1/2" : "lg:w-1/2"}`}>
                       <Icon size={22} aria-hidden className={warm ? "text-accent" : "text-black/70"} />
                       <div className="flex flex-col gap-2">
-                        <h3 className={`font-serif leading-snug ${d ? "text-xl lg:text-2xl" : "text-2xl"}`}>{title}</h3>
-                        <p className={`leading-relaxed ${warm ? "text-white/70" : "text-black/70"} ${d ? "text-sm lg:text-base" : ""}`}>{text}</p>
+                        <h3 className={title3}>{title}</h3>
+                        <p className={`${d ? subhead : body} ${warm ? "text-white/70" : "text-black/70"}`}>{text}</p>
                       </div>
                     </div>
                   </LitCard>
@@ -291,15 +310,15 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                     <h2 className={h2}>{feature.title}</h2>
                     <ul className="flex flex-col gap-3">
                       {feature.items.map((item) => (
-                        <li key={item} className="flex items-start gap-3 text-fg/80">
+                        <li key={item} className={`flex items-start gap-3 ${body} text-fg/80`}>
                           <Check size={18} aria-hidden className="mt-1 shrink-0 text-accent" />
-                          <span className="leading-relaxed">{item}</span>
+                          <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                   {feature.image ? (
-                    <div className={`relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-fg/15 ${feature.reverse ? "lg:order-1" : ""}`}>
+                    <div className={`relative aspect-[4/3] w-full overflow-hidden ${frame} ${feature.reverse ? "lg:order-1" : ""}`}>
                       <Image src={feature.image} alt={feature.placeholder} fill sizes="(min-width: 1024px) 50vw, calc(100vw - 3rem)" className="object-cover" />
                     </div>
                   ) : (
@@ -327,14 +346,14 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                 <h2 className={h2}>Problema resuelto, resultado comercial.</h2>
               </div>
               <div className="overflow-x-auto rounded-2xl border border-fg/15">
-                <table className="w-full min-w-[34rem] border-collapse text-left">
+                <table className={`w-full min-w-[34rem] border-collapse text-left ${body}`}>
                   <caption className="sr-only">Problemas que resuelve la plataforma y el resultado comercial de cada uno</caption>
                   <thead>
-                    <tr className="bg-fg/[0.06] text-xs tracking-wider uppercase">
-                      <th scope="col" className="px-5 py-4 font-medium text-fg/60 lg:px-8">
+                    <tr className="bg-fg/[0.06]">
+                      <th scope="col" className={`px-5 py-4 ${caption} text-fg/60 lg:px-8`}>
                         Problema resuelto
                       </th>
-                      <th scope="col" className="px-5 py-4 font-medium text-accent lg:px-8">
+                      <th scope="col" className={`px-5 py-4 ${caption} text-accent lg:px-8`}>
                         Resultado comercial
                       </th>
                     </tr>

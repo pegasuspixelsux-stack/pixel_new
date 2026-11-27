@@ -12,8 +12,8 @@ import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-// transparent: no scene background (the image sits on a white card with object-contain).
-const merkado = (name, width, height, transparent = false) => ({ group: "merkado-b2b", name, dir: "merkado-b2b", out: "merkado-b2b", width, height, transparent });
+// Merkado B2B scenes are transparent outside the devices: the page's frames (bg-surface) show behind them.
+const merkado = (name, width, height) => ({ group: "merkado-b2b", name, dir: "merkado-b2b", out: "merkado-b2b", width, height, transparent: true });
 const plataformas = (name) => ({ group: "plataformas", name, dir: "", out: "plataformas", width: 560, height: 420, transparent: false });
 
 const scenes = [
@@ -21,12 +21,12 @@ const scenes = [
   plataformas("dealio"),
   plataformas("oikos"),
   merkado("hero", 560, 560),
-  merkado("pillar-catalogo", 260, 500, true),
-  merkado("pillar-habitual", 260, 500, true),
-  merkado("pillar-panel", 560, 300, true),
+  merkado("pillar-catalogo", 240, 478),
+  merkado("pillar-habitual", 240, 478),
+  merkado("pillar-panel", 560, 300),
   merkado("feature-cliente", 560, 420),
   merkado("feature-comercio", 560, 420),
-  merkado("sim-cliente", 360, 640),
+  merkado("sim-cliente-pair", 480, 480),
   merkado("sim-validacion", 640, 400),
   merkado("sim-confirmacion", 640, 400),
 ];

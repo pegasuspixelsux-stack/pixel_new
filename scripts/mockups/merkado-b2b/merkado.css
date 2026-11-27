@@ -1,7 +1,7 @@
 /* Merkado B2B landing mockups. Rendered by scripts/render-mockups.mjs into public/merkado-b2b/*.webp.
    Each scene sets its own canvas size on <body> (CSS px, captured at 3x). Ordering views are phones,
    dashboard views are desktop windows. Colors follow the site: ink #161320, neon cyan #66ffff, orchid glow.
-   Scenes are light (lavender-gray) so the framed mockups stand out on the dark page. Transparent scenes (pillar cards, on the dark #161320 card surface) add class "clear" to <body>. */
+   Scenes render transparent outside the devices; the page frames (bg-surface) show behind them. Transparent scenes (pillar cards, on the dark #161320 card surface) add class "clear" to <body>. */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 :root {

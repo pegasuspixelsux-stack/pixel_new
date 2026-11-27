@@ -26,6 +26,10 @@ const content: ProductLandingContent = {
   workflowFirst: true,
   // Pillar cards on the dark surface (white text, cyan icons) instead of white cards.
   warmPillars: true,
+  // Transparent mockups sit straight on the page, without the image box.
+  framelessMockups: true,
+  // Hero fills the screen below the navbar, text centered vertically; stats follow in their own band.
+  fullHeightHero: true,
   eyebrow: "⚡ Portal de pedidos B2B para distribuidoras y mayoristas",
   brand: "Merkado B2B",
   headline: "El portal de pedidos diarios para uso de sus clientes.",
@@ -147,10 +151,16 @@ const content: ProductLandingContent = {
       {
         label: "Vista Cliente / Preventista",
         title: "Vista Cliente / Preventista",
-        text: "Interfaz móvil para selección de productos por catálogo y envío de \"Solicitud de Pedido\".",
-        device: "mobile",
-        placeholder: "Resumen del pedido y envío de la solicitud desde el celular",
-        image: "/merkado-b2b/sim-cliente.webp",
+        text: "La app que usan sus clientes comerciales, y sus preventistas en la calle, para armar el pedido del día desde el celular con el catálogo y los precios de su propia cuenta.",
+        items: [
+          "Catálogo por rubro con buscador y la lista de precios asignada a cada cuenta.",
+          "Pedido habitual guardado: se repite en un clic y solo se ajustan cantidades o peso.",
+          "Resumen con total estimado, fecha de entrega y nota para el depósito antes de enviar.",
+          "La orden llega como \"Solicitud de Pedido\" y el cliente sigue su estado hasta que la distribuidora confirma el stock.",
+        ],
+        device: "mobile-pair",
+        placeholder: "Resumen del pedido y solicitud enviada con su estado, en el celular del cliente",
+        image: "/merkado-b2b/sim-cliente-pair.webp",
       },
       {
         label: "Panel Admin: Validación de Stock",

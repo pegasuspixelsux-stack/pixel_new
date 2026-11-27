@@ -2,12 +2,17 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<!-- Merkado B2B mockup scene: 260x500 CSS px. Rendered by scripts/render-mockups.mjs to public/merkado-b2b/pillar-catalogo.webp. -->
+<!-- Merkado B2B mockup scene: 240x478 CSS px. Rendered by scripts/render-mockups.mjs to public/merkado-b2b/pillar-catalogo.webp. -->
 <link rel="stylesheet" href="merkado.css">
-<style>html, body { width: 260px; height: 500px; }</style>
+<style>
+  html, body { width: 240px; height: 478px; }
+  /* Phone starts at the top edge (the page pins pillar images to the top), shadow room only below. */
+  .solo { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; padding-top: 1px; }
+  .solo .phone { position: relative; zoom: 1.1; }
+</style>
 </head>
 <body class="clear">
-<div class="phone" style="left:9px;top:7px;zoom:1.1" data-screen="catalog"></div>
+<div class="solo"><div class="phone" data-screen="catalog"></div></div>
 <script src="screens.js"></script>
 </body>
 </html>
