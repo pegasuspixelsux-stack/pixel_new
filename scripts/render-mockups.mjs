@@ -13,7 +13,10 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 // Merkado B2B scenes are transparent outside the devices: the page's frames (bg-surface) show behind them.
-const merkado = (name, width, height) => ({ group: "merkado-b2b", name, dir: "merkado-b2b", out: "merkado-b2b", width, height, transparent: true });
+// MERKADO_VERSION goes into the output filename (hero-v2.webp, ...). Bump it when the look changes, so browsers and
+// CDNs cannot keep serving an old image under the same URL, then update the paths in app/(site)/merkado-b2b/page.tsx.
+const MERKADO_VERSION = "v2";
+const merkado = (name, width, height) => ({ group: "merkado-b2b", name, file: `${name}-${MERKADO_VERSION}`, dir: "merkado-b2b", out: "merkado-b2b", width, height, transparent: true });
 const plataformas = (name) => ({ group: "plataformas", name, dir: "", out: "plataformas", width: 560, height: 420, transparent: false });
 
 const scenes = [
@@ -47,9 +50,10 @@ for (const scene of picked) {
   const png = await page.screenshot({ type: "png", omitBackground: scene.transparent });
   const outDir = path.join(root, "public", scene.out);
   await mkdir(outDir, { recursive: true });
-  const out = path.join(outDir, `${scene.name}.webp`);
+  const outName = scene.file ?? scene.name;
+  const out = path.join(outDir, `${outName}.webp`);
   const info = await sharp(png).webp({ quality: 86, alphaQuality: 90 }).toFile(out);
-  console.log(`${scene.name}: ${info.width}x${info.height}, ${Math.round(info.size / 1024)} KB -> public/${scene.out}/${scene.name}.webp`);
+  console.log(`${scene.name}: ${info.width}x${info.height}, ${Math.round(info.size / 1024)} KB -> public/${scene.out}/${outName}.webp`);
   await page.close();
 }
 await browser.close();

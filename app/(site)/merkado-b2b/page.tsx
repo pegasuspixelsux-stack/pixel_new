@@ -36,8 +36,8 @@ const content: ProductLandingContent = {
   subheadline:
     "Restaurantes, comercios y compradores comerciales consultan su catálogo y sus precios, repiten el pedido de todos los días y lo envían en minutos. Sin llamadas cruzadas ni pedidos transcritos a mano.",
   heroPlaceholder: "Panel de pedidos de Merkado B2B en escritorio y catálogo del cliente en el celular",
-  // Code-rendered mockups: scripts/mockups/merkado-b2b/*.html -> public/merkado-b2b/*.webp (npm run mockups -- merkado-b2b).
-  heroImage: "/merkado-b2b/hero.webp",
+  // Code-rendered mockups: scripts/mockups/merkado-b2b/*.html -> public/merkado-b2b/*.webp (npm run mockups -- merkado-b2b; filenames carry the version, see MERKADO_VERSION).
+  heroImage: "/merkado-b2b/hero-v2.webp",
   stats: [
     { value: "1 clic", text: "Para repetir el pedido habitual y ajustar solo lo que cambia." },
     { value: "24/7", text: "Recepción de pedidos, también fuera del horario de oficina." },
@@ -49,21 +49,21 @@ const content: ProductLandingContent = {
       title: "Catálogo y Precios por Cuenta",
       text: "Cada cliente entra con su usuario y ve su catálogo por rubro (carnes, pastas, panadería, verduras, secos) con su propia lista de precios.",
       placeholder: "Catálogo móvil con la lista de precios de la cuenta del cliente",
-      image: "/merkado-b2b/pillar-catalogo.webp",
+      image: "/merkado-b2b/pillar-catalogo-v2.webp",
     },
     {
       icon: Repeat,
       title: "Pedido Habitual en un Clic",
       text: "El último pedido y los favoritos quedan guardados: el cliente repite, ajusta cantidades o peso y envía. El pedido diario sale en minutos.",
       placeholder: "Pedido habitual en el celular, listo para repetir y ajustar cantidades",
-      image: "/merkado-b2b/pillar-habitual.webp",
+      image: "/merkado-b2b/pillar-habitual-v2.webp",
     },
     {
       icon: LayoutDashboard,
       title: "Recepción Ordenada en el Panel",
       text: "Todos los pedidos llegan estructurados a un solo panel, listos para validar stock, ajustar cantidades y pasar a facturación.",
       placeholder: "Panel de escritorio con los pedidos del día",
-      image: "/merkado-b2b/pillar-panel.webp",
+      image: "/merkado-b2b/pillar-panel-v2.webp",
       stacked: true,
     },
   ],
@@ -78,7 +78,7 @@ const content: ProductLandingContent = {
         "Selección de cantidades o peso, desde el celular o la computadora.",
       ],
       placeholder: "Catálogo y resumen del pedido en el celular del cliente",
-      image: "/merkado-b2b/feature-cliente.webp",
+      image: "/merkado-b2b/feature-cliente-v2.webp",
       reverse: false,
     },
     {
@@ -91,7 +91,7 @@ const content: ProductLandingContent = {
         "Bandeja única de pedidos entrantes, sin transcribir nada a mano.",
       ],
       placeholder: "Panel de escritorio con las listas de precios por cliente",
-      image: "/merkado-b2b/feature-comercio.webp",
+      image: "/merkado-b2b/feature-comercio-v2.webp",
       reverse: true,
     },
   ],
@@ -160,7 +160,7 @@ const content: ProductLandingContent = {
         ],
         device: "mobile-pair",
         placeholder: "Resumen del pedido y solicitud enviada con su estado, en el celular del cliente",
-        image: "/merkado-b2b/sim-cliente-pair.webp",
+        image: "/merkado-b2b/sim-cliente-pair-v2.webp",
       },
       {
         label: "Panel Admin: Validación de Stock",
@@ -168,7 +168,7 @@ const content: ProductLandingContent = {
         text: "Interfaz de escritorio para la oficina central donde se revisa el pedido, se confirman existencias físicas y se ajustan cantidades.",
         device: "desktop",
         placeholder: "Validación de stock en el panel: cantidad pedida frente a confirmada",
-        image: "/merkado-b2b/sim-validacion.webp",
+        image: "/merkado-b2b/sim-validacion-v2.webp",
       },
       {
         label: "Confirmación y Facturación",
@@ -176,7 +176,7 @@ const content: ProductLandingContent = {
         text: "Generación del pedido final validado listo para la emisión de factura legal y armado de ruta de entrega.",
         device: "desktop",
         placeholder: "Pedido confirmado, enviado a facturación y asignado a una ruta de reparto",
-        image: "/merkado-b2b/sim-confirmacion.webp",
+        image: "/merkado-b2b/sim-confirmacion-v2.webp",
       },
     ],
   },
