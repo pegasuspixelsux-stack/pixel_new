@@ -1,0 +1,182 @@
+// Screens shared by the Merkado B2B scenes. A scene places a device and names its screen:
+//   <div class="phone" data-screen="catalog"></div>   (ordering views: phones)
+//   <div class="window" data-screen="inbox"></div>    (dashboard views: desktop windows)
+// and this script fills it in. All names, prices and orders are fictional sample data.
+
+const searchIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+
+const status = '<span class="notch"></span><div class="status"><span>6:42</span><span>●●● 5G</span></div>';
+
+const brandRow = (right = '<span class="chip new">Pedido de hoy</span>') =>
+  `<div class="brandrow"><span class="brand"><span class="mark">M</span>Del Sur</span>${right}</div>`;
+
+const account = (name = "Bistró Manantiales", list = "Lista B · Horeca", initials = "BM") =>
+  `<div class="acct"><span class="av">${initials}</span><div><b>${name}</b><span>${list}</span></div><span class="due"><span>Entrega</span><b>vie 7:00</b></span></div>`;
+
+const step = (qty) => `<div class="step"><i>−</i><em class="num">${qty}</em><i class="plus">+</i></div>`;
+
+const product = ({ e, bg, name, fmt, price, unit, qty, add }) => `
+  <div class="row">
+    <span class="thumb" style="background:${bg}">${e}</span>
+    <div class="t"><b>${name}</b><span>${fmt}</span><div class="p num">${price} <em>/ ${unit}</em></div></div>
+    ${add ? '<span class="btn ghost add">Agregar</span>' : step(qty)}
+  </div>`;
+
+const products = [
+  { e: "🥩", bg: "#fde7e7", name: "Bife de chorizo", fmt: "Caja 10 kg", price: "$ 520", unit: "kg", qty: "10 kg" },
+  { e: "🧀", bg: "#fef6d8", name: "Muzzarella", fmt: "Horma 3 kg", price: "$ 310", unit: "kg", qty: "6 kg" },
+  { e: "🍅", bg: "#ffe8e1", name: "Tomate perita", fmt: "Cajón 18 kg", price: "$ 1.150", unit: "cajón", qty: "2" },
+  { e: "🌻", bg: "#fdf6d6", name: "Aceite de girasol", fmt: "Bidón 5 L", price: "$ 640", unit: "bidón", qty: "0", add: true },
+  { e: "🥚", bg: "#fbf1e4", name: "Huevos colorados", fmt: "Maple 30 u.", price: "$ 285", unit: "maple", qty: "4" },
+];
+
+const phones = {
+  // Catalog: account header, search, category filter, products with price and quantity, order bar.
+  catalog: () => `${status}
+    <div class="app-head">${brandRow()}${account()}
+      <div class="search">${searchIcon}Buscar producto o código</div></div>
+    <div class="cats"><span class="cat on">Todo</span><span class="cat">Carnes</span><span class="cat">Lácteos</span><span class="cat">Verdulería</span><span class="cat">Almacén</span></div>
+    <div class="list">${products.slice(0, 5).map(product).join("")}</div>
+    <div class="bar"><div class="sum"><span class="muted">Pedido de hoy · 4 ítems</span><b class="num">$ 10.500</b></div>
+      <span class="btn primary">Ver pedido →</span></div>`,
+
+  // Usual order: last order saved, repeat in one tap, adjust what changes.
+  usual: () => `${status}
+    <div class="app-head">${brandRow('<span class="chip ok">★ Favoritos</span>')}</div>
+    <div class="title"><h2>Pedido habitual</h2><p>Último pedido: mié 26/11 · 4 ítems</p></div>
+    <div style="padding:0 10px 8px"><span class="btn dark" style="width:100%;font-size:8.5px;padding:8px">↻ Repetir pedido habitual</span></div>
+    <div class="list">
+      ${product({ ...products[0], qty: "10 kg" })}
+      ${product({ ...products[2], qty: "3" })}
+      ${product({ ...products[4], qty: "4" })}
+      ${product({ e: "🥖", bg: "#f6ecdf", name: "Pan de campo", fmt: "Bandeja 12 u.", price: "$ 540", unit: "bandeja", qty: "2" })}
+    </div>
+    <div class="bar"><div class="sum"><span class="muted">Entrega: mañana 7:00</span><b class="num">$ 10.870</b></div>
+      <span class="btn primary">Enviar pedido</span></div>`,
+
+  // Summary before sending: lines, delivery, note, submit as a request pending confirmation.
+  summary: () => `${status}
+    <div class="app-head">${brandRow('<span class="muted" style="font-size:7px">‹ Catálogo</span>')}</div>
+    <div class="title"><h2>Resumen del pedido</h2><p>Bistró Manantiales · Lista B · Horeca</p></div>
+    <div class="list" style="gap:0">
+      ${[["Bife de chorizo", "10 kg × $ 520", "$ 5.200"], ["Muzzarella", "6 kg × $ 310", "$ 1.860"], ["Tomate perita", "2 cajones × $ 1.150", "$ 2.300"], ["Huevos colorados", "4 maples × $ 285", "$ 1.140"], ["Pan de campo", "2 bandejas × $ 540", "$ 1.080"]]
+        .map(([n, q, t]) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px;border-bottom:1px solid var(--line)"><div><b style="font-size:8px;display:block">${n}</b><span class="num muted" style="font-size:6.5px;display:block;margin-top:1px">${q}</span></div><b class="num" style="font-size:8px">${t}</b></div>`).join("")}
+    </div>
+    <div style="padding:8px 10px;display:flex;flex-direction:column;gap:5px;font-size:7px">
+      <div style="display:flex;justify-content:space-between"><span class="muted">Entrega</span><b>Vie 28/11 · 7:00–9:00</b></div>
+      <div style="display:flex;justify-content:space-between"><span class="muted">Nota</span><span>Dejar en cámara de frío</span></div>
+    </div>
+    <div class="bar"><div class="sum"><span class="muted">Total estimado · 5 ítems</span><b class="num">$ 11.580</b></div>
+      <span class="btn primary">Enviar solicitud de pedido</span>
+      <span class="note">La distribuidora confirma stock antes de facturar.</span></div>`,
+};
+
+const chrome = (url) => `<div class="chrome"><i></i><i></i><i></i><span class="url">${url}</span></div>`;
+
+const side = (on) => {
+  const items = [["Pedidos", '<span class="count">9</span>'], ["Clientes", ""], ["Catálogo", ""], ["Listas de precios", ""], ["Usuarios y roles", ""], ["Reportes", ""]];
+  return `<aside class="side"><span class="brand"><span class="mark">M</span>Merkado B2B</span>
+    <span class="sub">Del Sur Mayorista</span>
+    ${items.map(([n, extra]) => `<div class="nav${n === on ? " on" : ""}"><span>${n}</span>${extra}</div>`).join("")}</aside>`;
+};
+
+const stateChip = { p: '<span class="chip new">Pendiente</span>', c: '<span class="chip ok">Confirmado</span>', a: '<span class="chip adj">Ajustado</span>' };
+
+// Order #1131, shared by the validation and confirmation screens. asked = what the client ordered, kg = what was confirmed.
+const order = [
+  { name: "Bife de chorizo", fmt: "Caja 10 kg", asked: 20, kg: 20, price: 495 },
+  { name: "Vacío", fmt: "Caja 12 kg", asked: 50, kg: 30, price: 410 },
+  { name: "Entraña", fmt: "Caja 6 kg", asked: 12, kg: 12, price: 470 },
+  { name: "Chorizo parrillero", fmt: "Caja 6 kg", asked: 6, kg: 6, price: 265 },
+  { name: "Molleja", fmt: "Caja 5 kg", asked: 5, kg: 5, price: 380 },
+  { name: "Morcilla", fmt: "Caja 4 kg", asked: 4, kg: 4, price: 192 },
+  { name: "Provoleta", fmt: "Caja 2 kg", asked: 4, kg: 4, price: 345 },
+];
+const money = (n) => "$ " + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const orderTotal = order.reduce((sum, l) => sum + l.kg * l.price, 0);
+
+const desktops = {
+  // Order inbox: today's requests, structured, ready to validate.
+  inbox: () => `${chrome("pedidos.delsurmayorista.uy/panel")}
+    <div class="screen">${side("Pedidos")}
+      <section class="main">
+        <div class="head"><div><h1>Pedidos de hoy</h1><p>Jueves 27/11 · reparto de mañana</p></div><span class="btn primary">Validar pendientes (9)</span></div>
+        <div class="kpis">
+          <div class="kpi"><span>Recibidos</span><strong class="num">42</strong><small>+6 desde las 22:00</small></div>
+          <div class="kpi"><span>Pendientes de confirmar</span><strong class="num">9</strong></div>
+          <div class="kpi"><span>Total del día</span><strong class="num">$ 612.380</strong></div>
+        </div>
+        <div class="card"><table>
+          <thead><tr><th>N.º</th><th>Cliente</th><th>Recibido</th><th>Estado</th><th class="r">Total</th></tr></thead>
+          <tbody>
+            ${[["1132", "Bistró Manantiales", "06:41", "p", "$ 11.580"], ["1131", "Parrilla La Barra", "06:12", "p", "$ 33.478"], ["1130", "Almacén San Carlos", "23:48", "a", "$ 8.215"], ["1129", "Hotel Punta Ballena", "22:30", "c", "$ 41.300"], ["1128", "Cantina del Puerto", "21:05", "c", "$ 15.960"]]
+              .map(([n, c, h, s, t], i) => `<tr${i === 0 ? ' class="hl"' : ""}><td class="num">#${n}</td><td><b>${c}</b></td><td class="num muted">${h}</td><td>${stateChip[s]}</td><td class="r num"><b>${t}</b></td></tr>`).join("")}
+          </tbody></table></div>
+      </section></div>`,
+
+  // Price lists per client tier, editable, updated instantly in every catalog.
+  prices: () => `${chrome("pedidos.delsurmayorista.uy/precios")}
+    <div class="screen">${side("Listas de precios")}
+      <section class="main">
+        <div class="head"><div><h1>Listas de precios</h1><p>Los cambios llegan al catálogo de cada cliente al instante.</p></div><span class="btn dark">Ajustar % por rubro</span></div>
+        <div class="tabs"><span class="tab">Todos</span><span class="tab on">Carnes</span><span class="tab">Lácteos</span><span class="tab">Verdulería</span><span class="tab">Almacén</span></div>
+        <div class="card"><table>
+          <thead><tr><th>Producto</th><th>Formato</th><th class="r">Lista A · Premium</th><th class="r">Lista B · Horeca</th><th class="r">Lista C · Comercio</th></tr></thead>
+          <tbody>
+            <tr><td><b>Bife de chorizo</b></td><td class="muted">Caja 10 kg</td><td class="r num">$ 495 /kg</td><td class="r num"><span class="edit">$ 520</span> /kg</td><td class="r num">$ 548 /kg</td></tr>
+            <tr><td><b>Vacío</b></td><td class="muted">Caja 12 kg</td><td class="r num">$ 410 /kg</td><td class="r num">$ 432 /kg</td><td class="r num">$ 455 /kg</td></tr>
+            <tr><td><b>Pechuga de pollo</b></td><td class="muted">Caja 10 kg</td><td class="r num">$ 238 /kg</td><td class="r num">$ 249 /kg</td><td class="r num">$ 262 /kg</td></tr>
+            <tr><td><b>Carne picada</b></td><td class="muted">Bolsa 5 kg</td><td class="r num">$ 298 /kg</td><td class="r num">$ 312 /kg</td><td class="r num">$ 329 /kg</td></tr>
+            <tr><td><b>Chorizo parrillero</b></td><td class="muted">Caja 6 kg</td><td class="r num">$ 265 /kg</td><td class="r num">$ 278 /kg</td><td class="r num">$ 293 /kg</td></tr>
+            <tr><td><b>Matambre</b></td><td class="muted">Caja 8 kg</td><td class="r num">$ 452 /kg</td><td class="r num">$ 474 /kg</td><td class="r num">$ 499 /kg</td></tr>
+            <tr><td><b>Asado de tira</b></td><td class="muted">Caja 10 kg</td><td class="r num">$ 356 /kg</td><td class="r num">$ 374 /kg</td><td class="r num">$ 393 /kg</td></tr>
+            <tr><td><b>Nalga para milanesa</b></td><td class="muted">Caja 8 kg</td><td class="r num">$ 418 /kg</td><td class="r num">$ 439 /kg</td><td class="r num">$ 461 /kg</td></tr>
+          </tbody></table></div>
+        <p class="muted" style="font-size:6.5px"><span class="up">✓ Bife de chorizo · Lista B guardado</span> · hoy 07:58 · 3 listas · 128 productos</p>
+      </section></div>`,
+
+  // Validation of one request: requested vs. confirmed, one line adjusted to what is in the warehouse.
+  validate: () => `${chrome("pedidos.delsurmayorista.uy/pedidos/1131")}
+    <div class="screen">${side("Pedidos")}
+      <section class="main">
+        <div class="head"><div><h1>Pedido #1131 · Parrilla La Barra</h1><p>Lista A · Premium · recibido 06:12 desde la app · entrega vie 28/11</p></div>${stateChip.p}</div>
+        <div class="card"><table>
+          <thead><tr><th>Producto</th><th>Formato</th><th class="r">Pedido</th><th class="r">Confirmado</th><th class="r">Precio</th><th class="r">Subtotal</th></tr></thead>
+          <tbody>
+            ${order.map((l) => `<tr${l.asked !== l.kg ? ' class="hl"' : ""}><td><b>${l.name}</b></td><td class="muted">${l.fmt}</td>
+              <td class="r num"${l.asked !== l.kg ? ' style="text-decoration:line-through;color:#9a97a6"' : ""}>${l.asked} kg</td>
+              <td class="r num">${l.asked !== l.kg ? `<span class="edit">${l.kg} kg</span>` : `${l.kg} kg`}</td>
+              <td class="r num">${money(l.price)}</td><td class="r num">${money(l.kg * l.price)}</td></tr>`).join("")}
+          </tbody></table></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <span class="chip adj">Vacío ajustado 50 → 30 kg · el cliente será notificado</span>
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:7.5px" class="muted">Total confirmado</span><b class="num" style="font-size:13px">${money(orderTotal)}</b>
+          <span class="btn primary" style="font-size:7.5px;padding:6px 11px">Confirmar stock</span></div>
+        </div>
+      </section></div>`,
+
+  // Confirmed: client notified, data sent to invoicing, assigned to a delivery route.
+  confirm: () => `${chrome("pedidos.delsurmayorista.uy/pedidos/1131")}
+    <div class="screen">${side("Pedidos")}
+      <section class="main">
+        <div class="head"><div><h1>Pedido #1131 · Parrilla La Barra</h1><p>Confirmado hoy 07:20 por Ana (depósito)</p></div>${stateChip.c}</div>
+        <div class="kpis">
+          <div class="kpi"><span>Cliente</span><strong style="font-size:9.5px">✓ Notificado</strong><small>07:20</small></div>
+          <div class="kpi"><span>Facturación</span><strong style="font-size:9.5px">✓ Enviado</strong><small>Remito R-08812</small></div>
+          <div class="kpi"><span>Reparto</span><strong style="font-size:9.5px">Ruta 3 · Este</strong><small>vie 6:30</small></div>
+        </div>
+        <div class="card"><table>
+          <thead><tr><th>Producto</th><th class="r">Cantidad</th><th class="r">Precio</th><th class="r">Subtotal</th></tr></thead>
+          <tbody>
+            ${order.map((l) => `<tr><td><b>${l.name}</b>${l.asked !== l.kg ? ' <span class="chip adj">Ajustado</span>' : ""}</td><td class="r num">${l.kg} kg</td><td class="r num">${money(l.price)}</td><td class="r num">${money(l.kg * l.price)}</td></tr>`).join("")}
+          </tbody></table></div>
+        <div style="display:flex;justify-content:flex-end;align-items:baseline;gap:8px"><span class="muted" style="font-size:7.5px">Total a facturar</span><b class="num" style="font-size:13px">${money(orderTotal)}</b></div>
+      </section></div>`,
+};
+
+for (const el of document.querySelectorAll("[data-screen]")) {
+  const name = el.dataset.screen;
+  if (phones[name]) el.innerHTML = `<div class="inner">${phones[name]()}</div>`;
+  else if (desktops[name]) el.innerHTML = desktops[name]();
+  else throw new Error(`Unknown screen: ${name}`);
+}

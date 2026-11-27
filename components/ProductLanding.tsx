@@ -21,7 +21,8 @@ export interface ProductLandingContent {
   /** Optional real hero image in /public. When set it replaces the placeholder (the placeholder text is then its alt text). */
   heroImage?: string;
   pillars: { icon: LucideIcon; title: string; text: string; placeholder: string; /** Optional real screenshot in /public that replaces the placeholder. */ image?: string; /** Extra classes for the image, e.g. a scale or translate to reframe it. */ imageClassName?: string; /** From lg, stack the mockup above the text instead of placing them side by side. */ stacked?: boolean }[];
-  features: { id: string; eyebrow: string; title: string; items: string[]; placeholder: string; reverse: boolean }[];
+  /** Optional 4:3 image in /public per feature; it replaces the placeholder (the placeholder text is then its alt text). */
+  features: { id: string; eyebrow: string; title: string; items: string[]; placeholder: string; image?: string; reverse: boolean }[];
   workflowTitle: string;
   /** Optional eyebrow and subtitle for the "Cómo funciona" section (default eyebrow: "Cómo funciona"). */
   workflowEyebrow?: string;
@@ -149,7 +150,8 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                 <h2 className={h2}>{content.workflowTitle}</h2>
                 {content.workflowSubtitle && <p className="max-w-2xl text-base leading-relaxed text-fg/70 md:text-lg">{content.workflowSubtitle}</p>}
               </div>
-              <ol className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+              {/* Four steps sit 2x2 on tablets and in one row on wide screens; three steps keep the original three columns. */}
+              <ol className={`grid grid-cols-1 gap-6 lg:gap-8 ${steps.length === 4 ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
                 {steps.map((step, i) => (
                   <LitCard as="li" key={step.title} className={`flex flex-col gap-4 rounded-2xl p-6 lg:p-8 ${navy ? "border border-white/15 bg-surface text-white" : glass} ${cardHover}`}>
                     <span className={`font-inter-display text-5xl leading-none font-medium tracking-[-0.03em] ${navy ? "text-accent" : "text-accent"}`}>
@@ -296,7 +298,13 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                       ))}
                     </ul>
                   </div>
-                  <ImagePlaceholder label={feature.placeholder} aspect="aspect-[4/3]" className={feature.reverse ? "lg:order-1" : ""} />
+                  {feature.image ? (
+                    <div className={`relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-fg/15 ${feature.reverse ? "lg:order-1" : ""}`}>
+                      <Image src={feature.image} alt={feature.placeholder} fill sizes="(min-width: 1024px) 50vw, calc(100vw - 3rem)" className="object-cover" />
+                    </div>
+                  ) : (
+                    <ImagePlaceholder label={feature.placeholder} aspect="aspect-[4/3]" className={feature.reverse ? "lg:order-1" : ""} />
+                  )}
                 </div>
               ))}
             </div>
