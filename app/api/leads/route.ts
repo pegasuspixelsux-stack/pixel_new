@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAuthed } from "@/lib/api-auth";
-import { addLead, setLeadStatus, type LeadStatus } from "@/lib/store";
+import { addLead, setLeadStatus } from "@/lib/store";
+import { isLeadStatus } from "@/lib/leads-meta";
 
 const text = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
 
@@ -36,10 +37,9 @@ ${message}` : ""}` : message,
 export async function PATCH(request: Request) {
   if (!(await isAuthed(request))) return NextResponse.json({ error: "No autorizado." }, { status: 401 });
   const body = (await request.json().catch(() => null)) as { id?: unknown; status?: unknown } | null;
-  const statuses: LeadStatus[] = ["Nuevo", "Contactado", "Cerrado"];
-  if (typeof body?.id !== "string" || !statuses.includes(body.status as LeadStatus)) {
+  if (typeof body?.id !== "string" || !isLeadStatus(body.status)) {
     return NextResponse.json({ error: "Solicitud inválida." }, { status: 400 });
   }
-  const ok = await setLeadStatus(body.id, body.status as LeadStatus);
+  const ok = await setLeadStatus(body.id, body.status);
   return NextResponse.json({ ok }, { status: ok ? 200 : 404 });
 }

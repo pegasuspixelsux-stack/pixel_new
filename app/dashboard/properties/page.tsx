@@ -22,14 +22,14 @@ export default function DashboardPropertiesPage() {
             <td className="py-4 pr-6 text-fg/60">{p.operation}</td>
             <td className="py-4 pr-6">{formatPrice(p.price)}</td>
             <td className="py-4 pr-6">
-              <span className={`rounded-full border px-3 py-1 text-xs ${propertyStatusTone[p.status]}`}>
+              <span className={`t-caption rounded-full border px-3 py-1 ${propertyStatusTone[p.status]}`}>
                 {badgeLabel(p)}
               </span>
             </td>
             <td className="py-4 text-right">
               <Link
                 href={`/properties/${p.id}`}
-                className="text-xs text-fg/60 underline-offset-4 transition-colors duration-200 hover:text-fg hover:underline"
+                className="t-caption text-fg/60 underline-offset-4 transition-colors duration-200 hover:text-fg hover:underline"
               >
                 Ver ficha
               </Link>

@@ -4,6 +4,7 @@ import {
   LayoutGrid,
   MessageSquare,
   Settings,
+  SquareKanban,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -15,6 +16,7 @@ export const NAV_ITEMS: { label: string; href: string; icon: LucideIcon }[] = [
   { label: "Servicios", href: "/dashboard/servicios", icon: Briefcase },
   { label: "Usuarios & Clientes", href: "/dashboard/users", icon: Users },
   { label: "Leads & Contactos", href: "/dashboard/leads", icon: MessageSquare },
+  { label: "Pipeline", href: "/dashboard/pipeline", icon: SquareKanban },
   { label: "Configuración", href: "/dashboard/settings", icon: Settings },
 ];
 

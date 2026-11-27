@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 
-const items = [
+const homeItems = [
   {
     q: "¿En qué se diferencia Pegasus Pixels de una agencia web tradicional?",
     a: "No nos limitamos a diseñar interfaces visuales. Construimos soluciones integrales que combinan desarrollo web de alto rendimiento, automatización de procesos operativos y arquitectura de sistemas a medida para optimizar la rentabilidad de tu negocio.",
@@ -19,14 +19,20 @@ const items = [
   },
 ];
 
-export default function HomeFaq() {
+// Optional content: the defaults are the home page FAQ (other pages pass their own).
+export default function HomeFaq({
+  eyebrow = "Preguntas frecuentes",
+  title = "Preguntas frecuentes.",
+  intro = "Respuestas claras sobre nuestra metodología, modelo de trabajo e infraestructura.",
+  items = homeItems,
+}: { eyebrow?: string; title?: string; intro?: string; items?: { q: string; a: string }[] } = {}) {
   return (
     <section id="faq" className="relative scroll-mt-24 py-12 md:py-14 lg:py-16">
       <div className="mx-auto grid w-full max-w-[1440px] items-start gap-10 px-6 md:px-28 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:px-16">
         <div className="flex flex-col gap-4">
-          <span className="t-caption block font-medium tracking-widest text-accent uppercase">Preguntas frecuentes</span>
-          <h2 className="t-h2">Preguntas frecuentes.</h2>
-          <p className="t-body text-fg/70">Respuestas claras sobre nuestra metodología, modelo de trabajo e infraestructura.</p>
+          <span className="t-caption block font-medium tracking-widest text-accent uppercase">{eyebrow}</span>
+          <h2 className="t-h2">{title}</h2>
+          <p className="t-body text-fg/70">{intro}</p>
         </div>
         <div className="flex flex-col divide-y divide-fg/20 border-y border-fg/20">
           {items.map(({ q, a }) => (

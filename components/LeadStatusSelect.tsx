@@ -2,12 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import type { LeadStatus } from "@/lib/store";
-
-const statuses: LeadStatus[] = ["Nuevo", "Contactado", "Cerrado"];
+import { LEAD_STAGES, type LeadStatus } from "@/lib/leads-meta";
 
 // Lets the dashboard change a lead's status; saves through /api/leads and refreshes the table.
-export default function LeadStatusSelect({ id, status }: { id: string; status: LeadStatus }) {
+/** block: full width (pipeline cards); default inline (leads table). */
+export default function LeadStatusSelect({ id, status, block = false }: { id: string; status: LeadStatus; block?: boolean }) {
   const router = useRouter();
   const [value, setValue] = useState(status);
   const [saving, setSaving] = useState(false);
@@ -32,9 +31,9 @@ export default function LeadStatusSelect({ id, status }: { id: string; status: L
       disabled={saving}
       onChange={(e) => change(e.target.value as LeadStatus)}
       aria-label="Estado del lead"
-      className="rounded-full border border-fg/20 bg-transparent px-3 py-1 text-xs text-fg focus:border-fg/50 focus:outline-none"
+      className={`t-caption rounded-full border border-fg/20 bg-surface px-3 py-1 text-fg focus:border-accent focus:outline-none ${block ? "w-full" : ""}`}
     >
-      {statuses.map((s) => (
+      {LEAD_STAGES.map((s) => (
         <option key={s} value={s} className="bg-canvas text-fg">
           {s}
         </option>

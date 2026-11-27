@@ -1,9 +1,10 @@
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 import HorizontalPin from "@/components/HorizontalPin";
 import LitCard from "@/components/LitCard";
 import { cardHover, glass } from "@/components/landing-styles";
 
-const services = [
+const homeServices = [
   {
     title: "Consultoría Tecnológica & Estrategia",
     text: "Auditamos tu ecosistema digital actual y diseñamos la arquitectura técnica adecuada para acelerar tu modelo de negocio.",
@@ -42,17 +43,31 @@ const services = [
   },
 ];
 
-export default function ServicesSection() {
+type Service = { title: string; text: string; items: { label: string; text: string }[] };
+
+// Optional content: the defaults are the home page services (other pages pass their own). `moreLink` adds a link
+// under the cards; the home page links to the marketing and web services page.
+export default function ServicesSection({
+  id = "servicios",
+  eyebrow,
+  title,
+  intro = "Acompañamos la evolución de tu negocio con infraestructura robusta, automatización de procesos y desarrollo web enfocado en la rentabilidad.",
+  services = homeServices,
+  moreLink = { href: "/servicios/marketing-y-web", label: "Ver servicios de marketing" },
+}: { id?: string; eyebrow?: string; title?: string; intro?: string; services?: Service[]; moreLink?: { href: string; label: string } | null } = {}) {
   return (
-    <section id="servicios" className="relative scroll-mt-24 py-12 md:py-14 lg:py-16">
+    <section id={id} className="relative scroll-mt-24 py-12 md:py-14 lg:py-16">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-6 lg:gap-14 lg:px-16">
         <div className="flex max-w-3xl flex-col gap-4">
+          {eyebrow && <span className="t-caption block font-medium tracking-widest text-accent uppercase">{eyebrow}</span>}
           <h2 className="t-h2">
-            Soluciones que impulsan<br className="hidden sm:block" /> el crecimiento de tu empresa.
+            {title ?? (
+              <>
+                Soluciones que impulsan<br className="hidden sm:block" /> el crecimiento de tu empresa.
+              </>
+            )}
           </h2>
-          <p className="t-body max-w-2xl text-fg/70">
-            Acompañamos la evolución de tu negocio con infraestructura robusta, automatización de procesos y desarrollo web enfocado en la rentabilidad.
-          </p>
+          <p className="t-body max-w-2xl text-fg/70">{intro}</p>
         </div>
 
         <HorizontalPin as="ol" breakpoint="md" gridClassName="md:grid-cols-2">
@@ -76,6 +91,13 @@ export default function ServicesSection() {
             </LitCard>
           ))}
         </HorizontalPin>
+
+        {moreLink && (
+          <Link href={moreLink.href} className="t-small inline-flex w-fit items-center gap-1.5 font-medium text-accent transition-[gap] duration-200 hover:gap-2.5">
+            {moreLink.label}
+            <ArrowRight size={16} aria-hidden />
+          </Link>
+        )}
       </div>
     </section>
   );

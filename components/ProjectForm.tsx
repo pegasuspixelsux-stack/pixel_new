@@ -29,7 +29,7 @@ function slugify(text: string) {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <fieldset className="flex flex-col gap-6 rounded-2xl border border-fg/10 bg-surface/70 p-6 backdrop-blur-md md:p-8">
-      <legend className="px-1 font-serif text-2xl">{title}</legend>
+      <legend className="t-h3 px-1">{title}</legend>
       {children}
     </fieldset>
   );
@@ -68,7 +68,7 @@ export default function ProjectForm() {
             placeholder="Dealio — Plataforma de Gestión Automotriz"
             className={fieldClass}
           />
-          <p className="mt-2 text-xs text-fg/50">URL: /proyectos/{slugify(title) || "nombre-del-proyecto"}</p>
+          <p className="t-caption mt-2 text-fg/50">URL: /proyectos/{slugify(title) || "nombre-del-proyecto"}</p>
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -238,18 +238,18 @@ export default function ProjectForm() {
           </label>
           <textarea id="gallery" name="gallery" rows={3} placeholder="/projects/nombre-1.webp" className={fieldClass} />
         </div>
-        <p className="text-xs text-fg/50">La subida de archivos se conectará con el almacenamiento cuando esté disponible.</p>
+        <p className="t-caption text-fg/50">La subida de archivos se conectará con el almacenamiento cuando esté disponible.</p>
       </Section>
 
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
         <button
           type="submit"
-          className="rounded-full bg-fg px-8 py-3.5 text-sm font-medium text-canvas transition-[background-color,transform] duration-200 ease-out hover:bg-fg/90 active:scale-[0.97]"
+          className="t-small rounded-full bg-accent px-8 py-3.5 font-medium text-white transition-[background-color,transform] duration-200 ease-out hover:bg-accent/90 active:scale-[0.97]"
         >
           Guardar proyecto
         </button>
         {saved ? (
-          <p role="status" className="text-sm text-fg/70">
+          <p role="status" className="t-small text-fg/70">
             Ficha validada. Los cambios no se guardan todavía: la base de datos aún no está conectada.
           </p>
         ) : null}

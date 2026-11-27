@@ -6,12 +6,19 @@ import { useState, type FormEvent } from "react";
 import * as m from "motion/react-m";
 import { ArrowLeft, Eye, EyeOff, KeyRound } from "lucide-react";
 import { DEMO_EMAIL, DEMO_LOGIN_ENABLED, DEMO_PASSWORD } from "@/config/auth";
+import { ctaButton, eyebrow } from "@/components/landing-styles";
 
-const BACKGROUND_IMAGE = "/photos/1618005182384-a83a8bd57fbe.webp";
-
+// Same fields and labels as the home page contact form, and the same cyan pill button as its CTAs.
 const inputClass =
-  "w-full rounded-xl border border-fg/15 bg-fg/5 px-4 py-3.5 text-sm text-fg placeholder:text-fg/40 transition-[border-color,background-color] duration-200 focus:border-fg/50 focus:bg-fg/10 focus:outline-none";
-const labelClass = "mb-2 block text-xs tracking-wider text-fg/70 uppercase";
+  "t-small w-full rounded-xl border border-fg/25 bg-fg/5 px-4 py-3 text-fg placeholder:text-fg/50 transition-[border-color,background-color] duration-200 focus:border-fg focus:bg-fg/10 focus:outline-none";
+const labelClass = "t-small mb-1.5 block text-fg/70";
+const submitClass = `${ctaButton} w-full justify-center disabled:opacity-60`;
+const wordmark = (
+  <span className="flex items-baseline gap-1.5">
+    <span className="font-inter-display text-[1.0625rem] font-semibold tracking-[-0.01em]">Pegasus</span>
+    <span className="t-caption font-medium tracking-[0.2em] uppercase">Pixels</span>
+  </span>
+);
 
 export default function LoginPage() {
   const router = useRouter();
@@ -65,54 +72,45 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="relative h-screen min-h-screen w-full overflow-hidden bg-canvas font-sans text-fg">
-      {/* Full-width background image */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={BACKGROUND_IMAGE}
-        alt=""
-        fetchPriority="high"
-        className="absolute inset-0 z-0 h-full w-full object-cover object-center"
-      />
-
-      {/* Two-column overlay: the left half is fully transparent, the right half is 50% transparent */}
-      <div className="relative z-10 grid h-full w-full grid-cols-1 lg:grid-cols-2">
-        <div className="hidden flex-col justify-between p-12 text-white lg:flex lg:p-16">
-          <span className="font-serif text-2xl tracking-wide italic [text-shadow:0_1px_12px_rgba(0,0,0,0.55)]">
-            Pegasus Pixels
-          </span>
-          <p className="max-w-sm text-xs tracking-widest text-white uppercase [text-shadow:0_1px_12px_rgba(0,0,0,0.6)]">
-            Socio tecnológico para la era digital
+    // Same look as the public site: the shared dark gradient (indigo and orchid glows), Inter wordmark and type roles.
+    <main className="body_gradient relative min-h-svh w-full font-sans">
+      <div className="mx-auto grid min-h-svh w-full max-w-[1440px] grid-cols-1 gap-10 px-6 py-8 lg:grid-cols-2 lg:gap-16 lg:px-16">
+        <div className="flex flex-col justify-between gap-10 lg:py-8">
+          <div className="flex items-center justify-between">
+            <Link href="/" aria-label="Pegasus Pixels, volver al sitio">
+              {wordmark}
+            </Link>
+            <Link href="/" className="t-small inline-flex items-center gap-2 font-medium text-fg/70 transition-colors duration-200 hover:text-fg">
+              <ArrowLeft size={16} aria-hidden />
+              Volver al sitio
+            </Link>
+          </div>
+          <div className="hidden flex-col gap-5 lg:flex">
+            <span className={eyebrow}>Panel de gestión</span>
+            <p className="t-h1 max-w-lg">Sus plataformas, consultas y seguimiento en un solo lugar.</p>
+            <p className="t-body text-fg/70">Acceso para el equipo de Pegasus Pixels y sus clientes.</p>
+          </div>
+          <p className="t-caption hidden text-fg/50 lg:block">
+            &copy; {new Date().getFullYear()} Pegasus Pixels. Todos los derechos reservados.
           </p>
         </div>
 
-        <div className="flex flex-col justify-between overflow-y-auto border-l border-fg/10 bg-canvas/50 p-8 backdrop-blur-md sm:p-12 lg:p-16">
-          <div className="flex w-full items-center justify-between">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-xs font-medium tracking-wider text-fg/70 uppercase transition-colors duration-200 hover:text-fg"
-            >
-              <ArrowLeft size={14} aria-hidden />
-              Volver al sitio
-            </Link>
-            <span className="font-serif text-lg italic lg:hidden">Pegasus Pixels</span>
-          </div>
-
+        <div className="flex flex-col items-center justify-center lg:py-8">
           <m.div
             key={view}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto my-auto w-full max-w-sm py-8"
+            className="w-full max-w-md rounded-2xl border border-fg/10 bg-surface/70 p-8 backdrop-blur-md sm:p-10"
           >
             {view === "login" ? (
               <>
                 <div className="mb-8">
-                  <h1 className="font-inter-display mb-3 text-4xl leading-tight font-medium tracking-[-0.02em]">Iniciar sesión</h1>
-                  <p className="text-sm text-fg/70">Ingresa tus credenciales para acceder al panel.</p>
+                  <h1 className="t-h2 mb-3">Iniciar sesión</h1>
+                  <p className="t-small text-fg/70">Ingresa tus credenciales para acceder al panel.</p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
                     <label htmlFor="email" className={labelClass}>
                       Correo electrónico
@@ -131,14 +129,14 @@ export default function LoginPage() {
                   </div>
 
                   <div>
-                    <div className="mb-2 flex items-center justify-between">
-                      <label htmlFor="password" className="block text-xs tracking-wider text-fg/70 uppercase">
+                    <div className="mb-1.5 flex items-center justify-between">
+                      <label htmlFor="password" className="t-small block text-fg/70">
                         Contraseña
                       </label>
                       <button
                         type="button"
                         onClick={() => goTo("forgot")}
-                        className="text-xs text-fg/70 underline-offset-4 transition-colors duration-200 hover:text-fg hover:underline"
+                        className="t-caption text-fg/70 underline-offset-4 transition-colors duration-200 hover:text-fg hover:underline"
                       >
                         ¿Olvidaste tu contraseña?
                       </button>
@@ -168,7 +166,7 @@ export default function LoginPage() {
                   </div>
 
                   {error && (
-                    <p role="alert" className="text-sm text-red-500">
+                    <p role="alert" className="t-small text-red-400">
                       {error}
                     </p>
                   )}
@@ -176,7 +174,7 @@ export default function LoginPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full rounded-xl bg-fg py-3.5 text-sm font-medium text-canvas transition-[background-color,transform] duration-200 ease-out hover:bg-fg/90 active:scale-[0.98] disabled:opacity-60"
+                    className={submitClass}
                   >
                     {submitting ? "Ingresando…" : "Iniciar sesión"}
                   </button>
@@ -184,8 +182,8 @@ export default function LoginPage() {
 
                 {/* Temporary open access: the demo credentials are shown here until Firebase Auth is connected */}
                 {DEMO_LOGIN_ENABLED && (
-                  <div className="mt-8 rounded-xl border border-fg/15 bg-fg/5 p-4 text-sm">
-                    <p className="flex items-center gap-2 text-xs font-medium tracking-wider text-fg/80 uppercase">
+                  <div className="t-small mt-8 rounded-xl border border-fg/15 bg-fg/5 p-4">
+                    <p className="t-caption flex items-center gap-2 font-medium tracking-wider text-fg/80 uppercase">
                       <KeyRound size={14} aria-hidden />
                       Acceso de demostración
                     </p>
@@ -202,7 +200,7 @@ export default function LoginPage() {
                         setPassword(DEMO_PASSWORD);
                         setError(null);
                       }}
-                      className="mt-4 text-xs font-medium text-fg underline underline-offset-4 transition-colors duration-200 hover:text-fg/70"
+                      className="t-caption mt-4 font-medium text-accent underline underline-offset-4 transition-colors duration-200 hover:text-fg"
                     >
                       Usar estas credenciales
                     </button>
@@ -212,17 +210,17 @@ export default function LoginPage() {
             ) : (
               <>
                 <div className="mb-8">
-                  <h1 className="font-inter-display mb-3 text-4xl leading-tight font-medium tracking-[-0.02em]">Recuperar contraseña</h1>
-                  <p className="text-sm text-fg/70">Ingresa tu correo y te enviaremos un enlace para restablecerla.</p>
+                  <h1 className="t-h2 mb-3">Recuperar contraseña</h1>
+                  <p className="t-small text-fg/70">Ingresa tu correo y te enviaremos un enlace para restablecerla.</p>
                 </div>
 
                 {resetSent ? (
-                  <p role="status" className="rounded-xl border border-fg/15 bg-fg/5 p-4 text-sm leading-relaxed text-fg/90">
+                  <p role="status" className="t-small rounded-xl border border-fg/15 bg-fg/5 p-4 text-fg/90">
                     La recuperación de contraseña se activará cuando se conecte el inicio de sesión definitivo. Por ahora
                     puedes entrar con las credenciales de demostración.
                   </p>
                 ) : (
-                  <form onSubmit={handleForgot} className="space-y-6">
+                  <form onSubmit={handleForgot} className="space-y-5">
                     <div>
                       <label htmlFor="reset-email" className={labelClass}>
                         Correo electrónico
@@ -239,7 +237,7 @@ export default function LoginPage() {
                     </div>
                     <button
                       type="submit"
-                      className="w-full rounded-xl bg-fg py-3.5 text-sm font-medium text-canvas transition-[background-color,transform] duration-200 ease-out hover:bg-fg/90 active:scale-[0.98]"
+                      className={submitClass}
                     >
                       Enviar enlace
                     </button>
@@ -249,7 +247,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => goTo("login")}
-                  className="mt-8 inline-flex items-center gap-2 text-sm text-fg/70 underline-offset-4 transition-colors duration-200 hover:text-fg hover:underline"
+                  className="t-small mt-8 inline-flex items-center gap-2 text-fg/70 underline-offset-4 transition-colors duration-200 hover:text-fg hover:underline"
                 >
                   <ArrowLeft size={14} aria-hidden />
                   Volver a iniciar sesión
@@ -257,10 +255,6 @@ export default function LoginPage() {
               </>
             )}
           </m.div>
-
-          <p className="text-xs text-fg/60">
-            &copy; {new Date().getFullYear()} Pegasus Pixels. Todos los derechos reservados.
-          </p>
         </div>
       </div>
     </main>

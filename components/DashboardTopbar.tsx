@@ -56,9 +56,9 @@ export default function DashboardTopbar() {
               key={href}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`rounded-full px-3 py-1.5 text-sm whitespace-nowrap transition-colors duration-200 ${
-                active ? "bg-fg/10 text-fg" : "text-fg/70 hover:bg-fg/5 hover:text-fg"
-              }`}
+              className={`t-small rounded-full px-3 py-1.5 whitespace-nowrap transition-colors duration-200 ${
+ active ? "bg-fg/10 text-fg" : "text-fg/70 hover:bg-fg/5 hover:text-fg"
+ }`}
             >
               {label}
             </Link>
@@ -77,12 +77,12 @@ export default function DashboardTopbar() {
         >
           <span
             aria-hidden
-            className="flex size-8 items-center justify-center rounded-full bg-fg text-xs font-semibold text-canvas"
+            className="t-caption flex size-8 items-center justify-center rounded-full bg-fg font-semibold text-canvas"
           >
             {initials}
           </span>
           <span className="hidden text-left leading-tight sm:block">
-            <span className="block text-sm font-medium">{USER.name}</span>
+            <span className="t-small block font-medium">{USER.name}</span>
           </span>
           <ChevronDown size={14} aria-hidden className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
         </button>
@@ -93,14 +93,14 @@ export default function DashboardTopbar() {
             className="absolute top-full right-0 mt-2 w-64 rounded-2xl border border-fg/10 bg-canvas p-2 shadow-xl"
           >
             <div className="px-3 py-2.5">
-              <p className="text-sm font-medium">{USER.name}</p>
-              <p className="truncate text-xs text-fg/70">{USER.email}</p>
+              <p className="t-small font-medium">{USER.name}</p>
+              <p className="t-caption truncate text-fg/70">{USER.email}</p>
             </div>
             <div className="my-1 border-t border-fg/10" />
             <Link
               href="/"
               role="menuitem"
-              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-fg/80 transition-colors duration-200 hover:bg-fg/5 hover:text-fg"
+              className="t-small flex items-center gap-3 rounded-xl px-3 py-2.5 text-fg/80 transition-colors duration-200 hover:bg-fg/5 hover:text-fg"
             >
               <ExternalLink size={15} aria-hidden />
               Ver el sitio
@@ -109,7 +109,7 @@ export default function DashboardTopbar() {
               type="button"
               role="menuitem"
               onClick={logout}
-              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-fg/80 transition-colors duration-200 hover:bg-fg/5 hover:text-fg"
+              className="t-small flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-fg/80 transition-colors duration-200 hover:bg-fg/5 hover:text-fg"
             >
               <LogOut size={15} aria-hidden />
               Cerrar sesión

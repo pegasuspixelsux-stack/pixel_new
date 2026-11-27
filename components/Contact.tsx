@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import * as m from "motion/react-m";
 import { Check, Clock, Mail, MapPin, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
+import { CONTACT_OPTIONS, CONTACT_SELECT_EVENT, isContactOption } from "@/components/contact-select";
 
 const viewport = { once: true, margin: "-80px" };
 
@@ -55,6 +56,19 @@ export default function Contact() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const typeSelect = useRef<HTMLSelectElement>(null);
+
+  // Preselect the option from ?servicio=<value> on load, and from in-page links (ServiceCta) without a reload.
+  // The select stays uncontrolled (the server cannot see the query string), so this writes the DOM value.
+  useEffect(() => {
+    const select = (v: string | null) => {
+      if (isContactOption(v) && typeSelect.current) typeSelect.current.value = v;
+    };
+    select(new URLSearchParams(window.location.search).get("servicio"));
+    const onSelect = (e: Event) => select((e as CustomEvent<string>).detail);
+    window.addEventListener(CONTACT_SELECT_EVENT, onSelect);
+    return () => window.removeEventListener(CONTACT_SELECT_EVENT, onSelect);
+  }, []);
 
   // Sends the inquiry to /api/leads, which stores it for the dashboard (config for the real CRM comes later).
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -200,14 +214,12 @@ export default function Contact() {
                       Solución o plataforma de interés
                     </label>
                     {/* Values are stored with each lead; app/dashboard/leads/page.tsx maps them back to these labels. */}
-                    <select id="contact-type" name="type" defaultValue="merkado-b2b" className={fieldClass}>
-                      <option value="merkado-b2b">Merkado B2B (Distribuidoras y Mayoristas)</option>
-                      <option value="dealio">Plataforma Dealio (Automotriz)</option>
-                      <option value="oikos">Plataforma Oikos (Inmobiliaria)</option>
-                      <option value="nostos">Plataforma Nostos (Alquileres)</option>
-                      <option value="merkado">Plataforma Merkado (Catálogos)</option>
-                      <option value="nauta">Plataforma Nauta (Náutica)</option>
-                      <option value="other">Otro / Consulta general</option>
+                    <select ref={typeSelect} id="contact-type" name="type" defaultValue="merkado-b2b" className={fieldClass}>
+                      {CONTACT_OPTIONS.map((o) => (
+                        <option key={o.value} value={o.value}>
+                          {o.label}
+                        </option>
+                      ))}
                     </select>
                   </div>
 

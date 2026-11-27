@@ -50,7 +50,7 @@ export default function ServiceManager({ services }: { services: StoredService[]
         onSubmit={handleAdd}
         className="flex flex-col gap-4 rounded-2xl border border-fg/10 bg-surface/70 p-6 backdrop-blur-md"
       >
-        <h2 className="text-lg font-medium">Agregar servicio</h2>
+        <h2 className="t-h3">Agregar servicio</h2>
         <div>
           <label htmlFor="svc-name" className={labelClass}>
             Nombre
@@ -79,14 +79,14 @@ export default function ServiceManager({ services }: { services: StoredService[]
           </select>
         </div>
         {error && (
-          <p role="alert" className="text-sm text-red-500">
+          <p role="alert" className="t-small text-red-500">
             {error}
           </p>
         )}
         <button
           type="submit"
           disabled={saving}
-          className="rounded-full bg-fg py-3 text-sm font-medium text-canvas transition-[background-color,transform] duration-200 hover:bg-fg/90 active:scale-[0.98] disabled:opacity-60"
+          className="t-small rounded-full bg-accent py-3 font-medium text-white transition-[background-color,transform] duration-200 hover:bg-accent/90 active:scale-[0.98] disabled:opacity-60"
         >
           {saving ? "Guardando…" : "Agregar servicio"}
         </button>
@@ -101,16 +101,16 @@ export default function ServiceManager({ services }: { services: StoredService[]
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-3">
                 <p className="font-medium">{service.name}</p>
-                <span className="rounded-full border border-fg/20 px-2.5 py-0.5 text-xs text-fg/70">{service.category}</span>
+                <span className="t-caption rounded-full border border-fg/20 px-2.5 py-0.5 text-fg/70">{service.category}</span>
                 <span
-                  className={`rounded-full border px-2.5 py-0.5 text-xs ${
-                    service.status === "Activo" ? "border-emerald-500/40 text-emerald-500" : "border-fg/20 text-fg/60"
-                  }`}
+                  className={`t-caption rounded-full border px-2.5 py-0.5 ${
+ service.status === "Activo" ? "border-emerald-500/40 text-emerald-500" : "border-fg/20 text-fg/60"
+ }`}
                 >
                   {service.status}
                 </span>
               </div>
-              {service.description && <p className="mt-2 text-sm leading-relaxed text-fg/70">{service.description}</p>}
+              {service.description && <p className="t-small mt-2 text-fg/70">{service.description}</p>}
             </div>
             <button
               type="button"
@@ -123,7 +123,7 @@ export default function ServiceManager({ services }: { services: StoredService[]
           </li>
         ))}
         {services.length === 0 && (
-          <li className="rounded-2xl border border-fg/10 p-6 text-sm text-fg/70">Todavía no hay servicios.</li>
+          <li className="t-small rounded-2xl border border-fg/10 p-6 text-fg/70">Todavía no hay servicios.</li>
         )}
       </ul>
     </div>

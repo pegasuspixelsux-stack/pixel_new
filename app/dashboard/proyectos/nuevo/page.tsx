@@ -8,7 +8,7 @@ export default function NewProjectPage() {
     <>
       <Link
         href="/dashboard/proyectos"
-        className="inline-flex w-fit items-center gap-2 text-xs font-medium tracking-wider text-fg/60 uppercase transition-colors duration-200 hover:text-fg"
+        className="t-caption inline-flex w-fit items-center gap-2 font-medium tracking-wider text-fg/60 uppercase transition-colors duration-200 hover:text-fg"
       >
         <ArrowLeft size={14} aria-hidden />
         Volver a proyectos

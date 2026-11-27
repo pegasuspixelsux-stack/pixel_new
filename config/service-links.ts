@@ -4,9 +4,10 @@
 // copy would add to every page's JavaScript.
 //
 // The four "Ecosistema digital de conversión" slugs must match the records in config/service-pages.ts. DoorDash and
-// Ingeniería de Menú have their own static pages under app/servicios/.
+// Ingeniería de Menú and Marketing y Sitios Web have their own static pages under app/(site)/servicios/.
 
 export const serviceLinks = [
+  { label: "Marketing y Sitios Web", footerLabel: "Marketing Digital y Sitios Web", slug: "marketing-y-web" },
   { label: "Catálogos Digitales", slug: "catalogos-digitales" },
   { label: "Agente de Calificación", slug: "agente-de-calificacion" },
   { label: "Conexión Directa", slug: "conexion-directa" },

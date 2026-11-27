@@ -18,17 +18,23 @@ export default function DashboardSidebar() {
     <m.aside
       animate={{ width: collapsed ? 80 : 256 }}
       transition={{ type: "spring", stiffness: 260, damping: 32 }}
-      className="sticky top-0 flex h-screen shrink-0 flex-col justify-between overflow-hidden border-r border-white/10 bg-black p-4 text-white backdrop-blur-md"
+      className="sticky top-0 flex h-screen shrink-0 flex-col justify-between overflow-hidden border-r border-fg/10 bg-surface p-4 text-fg"
     >
       <div className="flex flex-col gap-10">
         <div className="flex items-center justify-between gap-2 px-2 pt-2">
-          {!collapsed && <span className="truncate font-serif text-xl italic">{siteConfig.name}</span>}
+          {/* Same wordmark as the site navbar. */}
+          {!collapsed && (
+            <span className="flex items-baseline gap-1.5 truncate">
+              <span className="font-inter-display text-[1.0625rem] font-semibold tracking-[-0.01em]">{siteConfig.name.split(" ")[0]}</span>
+              <span className="t-caption font-medium tracking-[0.2em] uppercase">{siteConfig.name.split(" ").slice(1).join(" ")}</span>
+            </span>
+          )}
           <button
             type="button"
             onClick={() => setCollapsed((v) => !v)}
             aria-label={collapsed ? "Expandir menú" : "Contraer menú"}
             aria-expanded={!collapsed}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/70 transition-[background-color,transform] duration-200 hover:bg-white/10 hover:text-white active:scale-[0.94]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-fg/15 text-fg/70 transition-[background-color,transform] duration-200 hover:bg-fg/5 hover:text-fg active:scale-[0.94]"
           >
             {collapsed ? <ChevronRight size={16} aria-hidden /> : <ChevronLeft size={16} aria-hidden />}
           </button>
@@ -43,8 +49,8 @@ export default function DashboardSidebar() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 title={collapsed ? label : undefined}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors duration-200 ${
-                  active ? "bg-white/10 text-white" : "text-white/60 hover:bg-white/5 hover:text-white"
+                className={`t-small flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium transition-colors duration-200 ${
+                  active ? "bg-accent/10 text-accent" : "text-fg/65 hover:bg-fg/5 hover:text-fg"
                 }`}
               >
                 <Icon size={18} strokeWidth={1.5} aria-hidden className="shrink-0" />
@@ -57,7 +63,7 @@ export default function DashboardSidebar() {
 
       <Link
         href="/"
-        className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs text-white/50 transition-colors duration-200 hover:text-white ${
+        className={`t-caption flex items-center gap-3 rounded-xl px-3 py-2.5 text-fg/55 transition-colors duration-200 hover:text-fg ${
           collapsed ? "justify-center" : ""
         }`}
       >

@@ -4,8 +4,8 @@ import { PageHeader } from "@/components/dashboard-ui";
 function SettingsCard({ title, rows }: { title: string; rows: [string, string][] }) {
   return (
     <div className="flex flex-col gap-4 rounded-2xl border border-fg/10 bg-surface/70 p-6 backdrop-blur-md">
-      <h2 className="font-serif text-xl">{title}</h2>
-      <dl className="flex flex-col gap-3 text-sm">
+      <h2 className="t-h3">{title}</h2>
+      <dl className="t-small flex flex-col gap-3">
         {rows.map(([label, value]) => (
           <div
             key={label}

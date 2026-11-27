@@ -1,28 +1,11 @@
 import { DataTable, PageHeader } from "@/components/dashboard-ui";
 import LeadStatusSelect from "@/components/LeadStatusSelect";
 import { listLeads } from "@/lib/store";
+import { LEAD_TYPE_LABELS as typeLabels } from "@/lib/leads-meta";
 
 // Always read the latest leads; this page must not be prerendered.
 export const dynamic = "force-dynamic";
 
-const typeLabels: Record<string, string> = {
-  diagnostic: "Diagnóstico operativo",
-  doordash: "DoorDash: Registro y Optimización",
-  web: "Sitio web y catálogo digital",
-  leads: "Captación de leads y automatización",
-  systems: "Sistemas de gestión y POS",
-  other: "Otro",
-  consulting: "Consultoría Tecnológica & Automatización",
-  dealio: "Plataforma Dealio (Automotriz)",
-  oikos: "Plataforma Oikos (Inmobiliaria)",
-  nomos: "Plataforma Nomos (Corporativo)",
-  custom: "Desarrollo Web & Sistemas a Medida",
-  // Current contact form options (the entries above stay for leads sent with older versions of the form).
-  "merkado-b2b": "Merkado B2B (Distribuidoras y Mayoristas)",
-  merkado: "Plataforma Merkado (Catálogos)",
-  nauta: "Plataforma Nauta (Náutica)",
-  nostos: "Plataforma Nostos (Alquileres)",
-};
 
 const dateFormat = new Intl.DateTimeFormat("es", { dateStyle: "medium", timeStyle: "short" });
 
@@ -38,7 +21,7 @@ export default async function DashboardLeadsPage() {
       />
 
       {leads.length === 0 ? (
-        <div className="rounded-2xl border border-fg/10 bg-surface/70 p-8 text-sm text-fg/70">
+        <div className="t-small rounded-2xl border border-fg/10 bg-surface/70 p-8 text-fg/70">
           Todavía no llegó ninguna consulta. Cuando alguien complete el formulario de contacto del sitio, aparecerá
           acá.
         </div>

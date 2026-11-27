@@ -591,3 +591,22 @@ body:has(.theme-nostos),
 .body_gradient:has(.theme-nostos) {
   background: #fbf7ef;
 }
+
+/* Dashboard (admin panel): light theme with the site's type roles, the home page's ink as text and a darker
+   version of the home cyan as accent (the home #66ffff is unreadable on white). Panels and pages stay light. */
+.theme-dashboard {
+  --canvas: #f5f6f9;
+  --surface: #ffffff;
+  --section: #ffffff;
+  --fg: #161320;
+  --accent: #0a8f9c;
+  --accent-glow: rgba(10, 143, 156, 0.22);
+  --on-accent: #ffffff;
+  color-scheme: light;
+  background: var(--canvas);
+  color: var(--fg);
+  /* Base text: the site's 15px secondary-text role, for a dense admin UI. */
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+}

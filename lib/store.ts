@@ -8,7 +8,8 @@ import os from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 
-export type LeadStatus = "Nuevo" | "Contactado" | "Cerrado";
+import type { LeadStatus } from "@/lib/leads-meta";
+export type { LeadStatus } from "@/lib/leads-meta";
 export interface StoredLead {
   id: string;
   name: string;
