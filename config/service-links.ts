@@ -8,10 +8,6 @@
 
 export const serviceLinks = [
   { label: "Marketing y Sitios Web", footerLabel: "Marketing Digital y Sitios Web", slug: "marketing-y-web" },
-  { label: "Catálogos Digitales", slug: "catalogos-digitales" },
-  { label: "Agente de Calificación", slug: "agente-de-calificacion" },
-  { label: "Conexión Directa", slug: "conexion-directa" },
-  { label: "Pipeline de Seguimiento", slug: "pipeline-de-seguimiento" },
-  { label: "Registro y Optimización DoorDash", footerLabel: "DoorDash: Registro y Optimización", slug: "doordash" },
-  { label: "Ingeniería de Menú", slug: "ingenieria-de-menu" },
+  // Hidden from the nav and footer (not part of the Punta del Este focus), but the pages still exist by URL:
+  // catalogos-digitales, agente-de-calificacion, conexion-directa, pipeline-de-seguimiento, doordash, ingenieria-de-menu.
 ] as const;

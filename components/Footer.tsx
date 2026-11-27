@@ -18,7 +18,6 @@ const solutions: { label: string; href: string; file?: boolean }[] = [
   { label: "Oikos — Inmobiliario", href: "/oikos" },
   { label: "Nostos — Alquileres", href: "/nostos" },
   { label: "Merkado — Catálogos", href: "/merkado" },
-  { label: "Nauta — Náutica", href: "/proyectos/nauta-pde-directorio" },
   { label: "Marketing Digital y Sitios Web", href: "/servicios/marketing-y-web" },
   { label: "Consultoría Tecnológica", href: "/#servicios" },
   { label: "Automatización de Procesos", href: "/#servicios" },
