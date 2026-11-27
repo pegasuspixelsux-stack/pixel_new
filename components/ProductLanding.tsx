@@ -28,7 +28,10 @@ export interface ProductLandingContent {
   workflowEyebrow?: string;
   workflowSubtitle?: string;
   /** Steps may carry a role chip and labelled detail lines (e.g. Estado / Acción / Resultado). */
+  /** An empty list hides the "Cómo funciona" section. */
   steps: { title: string; text: string; role?: string; details?: { label: string; text: string }[] }[];
+  /** Second hero button (default: "Ver Cómo Funciona" to #como-funciona). External links open in a new tab. */
+  secondaryCta?: { label: string; href: string; external?: boolean };
   matrix: { problem: string; result: string }[];
   cta: { heading: string; body: string; label: string; /** Optional micro-copy under the buttons. */ note?: string };
   /** Optional class from globals.css (e.g. "theme-oikos") that fixes the page's palette. */
@@ -167,7 +170,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
       </section>
     </Reveal>
   );
-  const workflow = (
+  const workflow = steps.length > 0 && (
         <Reveal>
           <section id="como-funciona" className={`${section} scroll-mt-24`}>
             <div className={`${container} flex flex-col gap-10 lg:gap-14`}>
@@ -226,8 +229,12 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                   Solicitar Demo
                   <ArrowRight size={16} aria-hidden />
                 </a>
-                <a href="#como-funciona" className={`${secondaryButton} justify-center ${sh ? "sm:flex-1" : ""}`}>
-                  Ver Cómo Funciona
+                <a
+                  href={content.secondaryCta?.href ?? "#como-funciona"}
+                  {...(content.secondaryCta?.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className={`${secondaryButton} justify-center ${sh ? "sm:flex-1" : ""}`}
+                >
+                  {content.secondaryCta?.label ?? "Ver Cómo Funciona"}
                 </a>
               </div>
             </div>
