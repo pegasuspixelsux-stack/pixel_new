@@ -18,14 +18,14 @@ function TierSection({ id, tier }: { id: string; tier: LandingTier }) {
       <div className="reveal-up">
         <p className={eyebrow}>{tier.badge}</p>
         <h2 className={`${h2} mt-4 max-w-3xl`}>{tier.title}</h2>
-        <p className="mt-6 max-w-3xl text-base leading-relaxed text-fg/85 md:text-lg">{tier.description}</p>
+        <p className="t-body mt-6 max-w-3xl text-fg/85">{tier.description}</p>
       </div>
       <ul className="mt-10 grid gap-4 md:grid-cols-2 md:gap-6">
         {tier.features.map((feature) => (
           <li key={feature} className="reveal-up">
             <LitCard className={`${glass} ${cardHover} flex h-full items-start gap-4 rounded-2xl p-6`}>
               <Check size={20} aria-hidden className="mt-0.5 shrink-0 text-accent" />
-              <span className="text-sm leading-relaxed text-fg/90 md:text-base">{feature}</span>
+              <span className="t-small text-fg/90">{feature}</span>
             </LitCard>
           </li>
         ))}
@@ -56,15 +56,15 @@ export default function ProjectLanding({ landing }: { landing: ProjectLandingCon
 
         {/* Hero + tier selector */}
         <section className="relative mx-auto flex w-full max-w-[1100px] flex-col items-center px-6 pt-20 pb-16 text-center md:pt-28 md:pb-24">
-          <span className="mb-8 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
+          <span className="t-caption mb-8 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 font-medium tracking-[0.18em] text-accent uppercase">
             <span aria-hidden className="size-1.5 rounded-full bg-accent" />
             {landing.badge}
           </span>
-          <h1 className="font-inter-display text-[2.4rem] leading-[1.05] font-medium tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+          <h1 className="t-h1">
             {landing.title}
           </h1>
-          <p className="mt-5 text-sm tracking-[0.14em] text-fg/70 uppercase">{landing.subtitle}</p>
-          <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-fg/85 md:text-lg">
+          <p className="t-caption mt-5 tracking-[0.14em] text-fg/70 uppercase">{landing.subtitle}</p>
+          <p className="t-body mx-auto mt-8 max-w-2xl text-fg/85">
             {landing.heroDescription}
           </p>
 
@@ -83,7 +83,7 @@ export default function ProjectLanding({ landing }: { landing: ProjectLandingCon
               >
                 <span className={eyebrow}>{tier.badge}</span>
                 <span className="font-inter-display text-xl leading-snug font-medium md:text-2xl">{tier.title}</span>
-                <span className="mt-auto inline-flex items-center gap-2 text-sm font-medium text-accent">
+                <span className="t-small mt-auto inline-flex items-center gap-2 font-medium text-accent">
                   Ver el servicio
                   <ArrowDown size={14} aria-hidden className="transition-transform duration-200 group-hover:translate-y-0.5" />
                 </span>
@@ -100,11 +100,11 @@ export default function ProjectLanding({ landing }: { landing: ProjectLandingCon
                 {guaranteeBanner.highlightText}
               </div>
               <div>
-                <p className="flex items-center justify-center gap-2 text-xs font-medium tracking-[0.18em] text-accent uppercase md:justify-start">
+                <p className="t-caption flex items-center justify-center gap-2 font-medium tracking-[0.18em] text-accent uppercase md:justify-start">
                   <ShieldCheck size={16} aria-hidden />
                   Garantía
                 </p>
-                <p className="mt-3 text-lg leading-relaxed text-fg/90 md:text-xl">{guaranteeBanner.description}</p>
+                <p className="t-body mt-3 text-fg/90">{guaranteeBanner.description}</p>
               </div>
             </div>
           </section>
@@ -131,8 +131,8 @@ export default function ProjectLanding({ landing }: { landing: ProjectLandingCon
                   <span aria-hidden className="text-3xl">
                     {pillar.icon}
                   </span>
-                  <h3 className="font-inter-display mt-5 text-xl leading-snug font-medium md:text-2xl">{pillar.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-fg/80 md:text-base">{pillar.description}</p>
+                  <h3 className="t-title mt-5">{pillar.title}</h3>
+                  <p className="t-body mt-3 text-fg/80">{pillar.description}</p>
                 </LitCard>
               </div>
             ))}
@@ -150,12 +150,12 @@ export default function ProjectLanding({ landing }: { landing: ProjectLandingCon
               <div className="mt-12 grid gap-4 md:grid-cols-2 md:gap-6">
                 <div className="reveal-up">
                   <LitCard className={`${glass} ${cardHover} h-full rounded-2xl p-7 md:p-9`}>
-                    <h3 className="font-inter-display text-xl font-medium text-fg/90 md:text-2xl">
+                    <h3 className="t-title text-fg/90">
                       {comparison.traditionalMethod.title}
                     </h3>
                     <ul className="mt-6 flex flex-col gap-3.5">
                       {comparison.traditionalMethod.points.map((point) => (
-                        <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-fg/75 md:text-base">
+                        <li key={point} className="t-small flex items-start gap-3 text-fg/75">
                           <X size={18} aria-hidden className="mt-0.5 shrink-0 text-fg/40" />
                           {point}
                         </li>
@@ -167,10 +167,10 @@ export default function ProjectLanding({ landing }: { landing: ProjectLandingCon
                   <LitCard
                     className={`h-full rounded-2xl border border-accent/40 bg-accent/[0.06] p-7 shadow-[0_0_50px_-15px_var(--accent-glow)] backdrop-blur-md md:p-9 ${cardHover}`}
                   >
-                    <h3 className="font-inter-display text-xl font-medium md:text-2xl">{comparison.pegasusMethod.title}</h3>
+                    <h3 className="t-title">{comparison.pegasusMethod.title}</h3>
                     <ul className="mt-6 flex flex-col gap-3.5">
                       {comparison.pegasusMethod.points.map((point) => (
-                        <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-fg/95 md:text-base">
+                        <li key={point} className="t-small flex items-start gap-3 text-fg/95">
                           <Check size={18} aria-hidden className="mt-0.5 shrink-0 text-accent" />
                           {point}
                         </li>

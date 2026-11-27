@@ -29,7 +29,7 @@ const publicFileExists = (src: string) => existsSync(path.join(process.cwd(), "p
 function Spec({ label, value }: { label: string; value: string }) {
   return (
     <LitCard className={`${glass} ${cardHover} rounded-2xl p-5 md:p-6`}>
-      <p className="text-[11px] font-medium tracking-[0.18em] text-fg/65 uppercase">{label}</p>
+      <p className="t-caption font-medium tracking-[0.18em] text-fg/65 uppercase">{label}</p>
       <p className="font-inter-display mt-2 text-lg leading-snug font-medium md:text-xl">{value}</p>
     </LitCard>
   );
@@ -66,14 +66,14 @@ export default function ProjectDetail({ project }: { project: Project }) {
 
         {/* Hero header */}
         <section className="relative mx-auto flex w-full max-w-[1100px] flex-col items-center px-6 pt-20 pb-16 text-center md:pt-28 md:pb-20">
-          <span className="mb-8 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
+          <span className="t-caption mb-8 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 font-medium tracking-[0.18em] text-accent uppercase">
             <span aria-hidden className="size-1.5 rounded-full bg-accent" />
             {project.category}
           </span>
-          <h1 className="font-inter-display max-w-4xl text-[2.4rem] leading-[1.05] font-medium tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+          <h1 className="t-h1 max-w-4xl">
             {project.title}
           </h1>
-          <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-fg/85 md:text-lg">{project.summary}</p>
+          <p className="t-body mx-auto mt-8 max-w-2xl text-fg/85">{project.summary}</p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link href={CTA_HREF} className={ctaButton}>
               Consultar por un proyecto similar
@@ -112,7 +112,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
               </div>
             ))}
           </div>
-          <p className="reveal-up mt-10 max-w-3xl text-base leading-relaxed text-fg/85 md:text-lg">{project.description}</p>
+          <p className="t-body reveal-up mt-10 max-w-3xl text-fg/85">{project.description}</p>
         </section>
 
         {/* Scope: challenge, solution, how it works, deliverables */}
@@ -133,8 +133,8 @@ export default function ProjectDetail({ project }: { project: Project }) {
                     <span aria-hidden className="text-3xl">
                       {block.icon}
                     </span>
-                    <h3 className="font-inter-display mt-5 text-xl leading-snug font-medium md:text-2xl">{block.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-fg/80 md:text-base">{block.text}</p>
+                    <h3 className="t-title mt-5">{block.title}</h3>
+                    <p className="t-body mt-3 text-fg/80">{block.text}</p>
                   </LitCard>
                 </div>
               ))}
@@ -147,8 +147,8 @@ export default function ProjectDetail({ project }: { project: Project }) {
               {project.howItWorks.map((step, index) => (
                 <li key={step} className="reveal-up">
                   <LitCard className={`${glass} ${cardHover} h-full rounded-2xl p-6`}>
-                    <span className="font-mono text-sm text-accent">{String(index + 1).padStart(2, "0")}</span>
-                    <p className="mt-4 text-sm leading-relaxed text-fg/85">{step}</p>
+                    <span className="t-small font-mono text-accent">{String(index + 1).padStart(2, "0")}</span>
+                    <p className="t-small mt-4 text-fg/85">{step}</p>
                   </LitCard>
                 </li>
               ))}
@@ -162,7 +162,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 <li key={item} className="reveal-up">
                   <LitCard className={`${glass} ${cardHover} flex h-full items-start gap-4 rounded-2xl p-6`}>
                     <Check size={20} aria-hidden className="mt-0.5 shrink-0 text-accent" />
-                    <span className="text-sm leading-relaxed text-fg/90 md:text-base">{item}</span>
+                    <span className="t-small text-fg/90">{item}</span>
                   </LitCard>
                 </li>
               ))}
@@ -190,7 +190,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                         quality={60}
                         className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
-                      <span className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-black/50 px-3 py-1.5 font-mono text-xs text-white backdrop-blur-md">
+                      <span className="t-caption absolute bottom-4 left-4 rounded-full border border-white/15 bg-black/50 px-3 py-1.5 font-mono text-white backdrop-blur-md">
                         {String(index + 1).padStart(2, "0")} / {String(gallery.length).padStart(2, "0")}
                       </span>
                     </div>
@@ -219,7 +219,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                     >
                       <span className={eyebrow}>{other.category}</span>
                       <span className="font-inter-display text-xl leading-snug font-medium">{other.title}</span>
-                      <span className="text-sm leading-relaxed text-fg/80">{other.summary}</span>
+                      <span className="t-small text-fg/80">{other.summary}</span>
                     </LitCard>
                   </div>
                 ))}
@@ -232,7 +232,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
         <section className="relative mx-auto w-full max-w-[1100px] px-6 pb-24 md:pb-32">
           <div className="reveal-up rounded-3xl border border-accent/30 bg-gradient-to-b from-accent/[0.10] to-transparent p-10 text-center backdrop-blur-md md:p-16">
             <h2 className={`${h2} mx-auto max-w-2xl`}>¿Quieres algo así para tu negocio?</h2>
-            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-fg/85">
+            <p className="t-body mx-auto mt-5 max-w-xl text-fg/85">
               Cuéntanos qué necesitas y armamos un plan sobre la misma arquitectura probada, adaptada a tu marca.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">

@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import * as m from "motion/react-m";
-import { Check, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Check, Clock, Mail, MapPin, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
 
 const viewport = { once: true, margin: "-80px" };
@@ -18,13 +18,11 @@ const stagger = {
 };
 
 const whatsappHref = `https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}`;
-const phoneHref = `tel:${siteConfig.contact.phone.replace(/\s/g, "")}`;
-const usPhoneHref = `tel:${siteConfig.contact.usPhone.replace(/\s/g, "")}`;
 
 const fieldClass =
-  "w-full rounded-xl border border-fg/25 bg-fg/5 px-4 py-3 text-sm text-fg placeholder:text-fg/50 transition-[border-color,background-color] duration-200 focus:border-fg focus:bg-fg/10 focus:outline-none";
+  "t-small w-full rounded-xl border border-fg/25 bg-fg/5 px-4 py-3 text-fg placeholder:text-fg/50 transition-[border-color,background-color] duration-200 focus:border-fg focus:bg-fg/10 focus:outline-none";
 
-const labelClass = "mb-1.5 block text-xs uppercase tracking-wider text-fg/60";
+const labelClass = "t-small mb-1.5 block text-fg/70";
 
 const details = [
   {
@@ -33,21 +31,10 @@ const details = [
     lines: [`${siteConfig.address.city}, ${siteConfig.address.state}, ${siteConfig.address.country}`],
   },
   {
-    icon: Phone,
-    label: "Teléfono directo",
-    lines: [siteConfig.contact.phone],
-    href: phoneHref,
-  },
-  {
-    icon: Phone,
-    label: "Teléfono EE. UU.",
-    lines: [siteConfig.contact.usPhone],
-    href: usPhoneHref,
-  },
-  {
+    // One number for calls and WhatsApp; the row opens the WhatsApp chat.
     icon: MessageCircle,
-    label: "WhatsApp",
-    lines: [siteConfig.contact.whatsapp.startsWith("+") ? siteConfig.contact.whatsapp : `+${siteConfig.contact.whatsapp}`],
+    label: "Teléfono / WhatsApp",
+    lines: [siteConfig.contact.phone],
     href: whatsappHref,
     external: true,
   },
@@ -105,13 +92,13 @@ export default function Contact() {
             className="flex flex-col gap-10 lg:col-span-5"
           >
             <m.div variants={rise}>
-              <span className="mb-3 block text-xs font-medium tracking-widest text-accent uppercase">
+              <span className="t-caption mb-3 block font-medium tracking-widest text-accent uppercase">
                 Contacto
               </span>
-              <h2 className="mb-4 font-serif text-3xl leading-tight tracking-[-0.01em] lg:text-4xl">
+              <h2 className="t-h2 mb-4">
                 Inicia tu transformación digital.
               </h2>
-              <p className="text-sm leading-relaxed text-fg/60">
+              <p className="t-small text-fg/60">
                 Analicemos la estructura de tu negocio para definir la solución ideal. Ponte en contacto directamente o agenda una consulta estratégica.
               </p>
             </m.div>
@@ -122,9 +109,9 @@ export default function Contact() {
                   <>
                     <Icon size={20} aria-hidden className="mt-0.5 shrink-0 text-accent" />
                     <div>
-                      <p className="text-xs tracking-wider text-fg/60 uppercase">{label}</p>
+                      <p className="t-caption tracking-wider text-fg/60 uppercase">{label}</p>
                       {lines.map((line, index) => (
-                        <p key={line} className={`mt-0.5 text-sm ${index === 0 ? "font-medium" : "text-fg/70"}`}>
+                        <p key={line} className={`t-small mt-0.5 ${index === 0 ? "font-medium" : "text-fg/70"}`}>
                           {line}
                         </p>
                       ))}
@@ -159,12 +146,12 @@ export default function Contact() {
             className="lg:col-span-7"
           >
             <div className="flex aspect-square flex-col justify-center rounded-2xl border border-fg/10 bg-surface/70 p-8 backdrop-blur-md transition-[border-color,box-shadow] duration-300 ease-out lit:border-accent/70 lit:shadow-[0_0_35px_var(--accent-glow)]">
-              <h3 className="mb-6 text-xl font-medium">Envíanos un mensaje</h3>
+              <h3 className="t-h3 mb-6">Envíanos un mensaje</h3>
 
               {sent ? (
-                <div role="status" className="flex items-start gap-3 text-sm text-fg/80">
+                <div role="status" className="t-small flex items-start gap-3 text-fg/80">
                   <Check size={16} className="mt-0.5 shrink-0" aria-hidden />
-                  <p>Recibimos su consulta. Nuestro equipo se comunicará con usted pronto.</p>
+                  <p>Recibí su consulta. Me comunicaré con usted a la brevedad.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -179,37 +166,47 @@ export default function Contact() {
                     </div>
                     <div>
                       <label htmlFor="contact-company" className={labelClass}>
-                        Empresa / Negocio
+                        Empresa / Distribuidora
                       </label>
                       <input id="contact-company" name="company" autoComplete="organization" placeholder="Nombre de tu empresa" className={fieldClass} />
                     </div>
                   </div>
 
-                  <div>
-                    <label htmlFor="contact-email" className={labelClass}>
-                      Correo electrónico
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      required
-                      autoComplete="email"
-                      placeholder="tu@email.com"
-                      className={fieldClass}
-                    />
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="contact-phone" className={labelClass}>
+                        Teléfono / WhatsApp
+                      </label>
+                      <input id="contact-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+598 9X XXX XXX" className={fieldClass} />
+                    </div>
+                    <div>
+                      <label htmlFor="contact-email" className={labelClass}>
+                        Correo electrónico
+                      </label>
+                      <input
+                        id="contact-email"
+                        name="email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        placeholder="tu@email.com"
+                        className={fieldClass}
+                      />
+                    </div>
                   </div>
 
                   <div>
                     <label htmlFor="contact-type" className={labelClass}>
-                      Servicio o producto de interés
+                      Solución o plataforma de interés
                     </label>
-                    <select id="contact-type" name="type" defaultValue="consulting" className={fieldClass}>
-                      <option value="consulting">Consultoría Tecnológica & Automatización</option>
+                    {/* Values are stored with each lead; app/dashboard/leads/page.tsx maps them back to these labels. */}
+                    <select id="contact-type" name="type" defaultValue="merkado-b2b" className={fieldClass}>
+                      <option value="merkado-b2b">Merkado B2B (Distribuidoras y Mayoristas)</option>
                       <option value="dealio">Plataforma Dealio (Automotriz)</option>
                       <option value="oikos">Plataforma Oikos (Inmobiliaria)</option>
-                      <option value="nomos">Plataforma Nomos (Corporativo)</option>
-                      <option value="custom">Desarrollo Web & Sistemas a Medida</option>
+                      <option value="merkado">Plataforma Merkado (Catálogos)</option>
+                      <option value="nauta">Plataforma Nauta (Náutica)</option>
+                      <option value="other">Otro / Consulta general</option>
                     </select>
                   </div>
 
@@ -230,7 +227,7 @@ export default function Contact() {
                     <button
                       type="submit"
                       disabled={sending}
-                      className="w-full rounded-full bg-accent py-3.5 text-sm font-semibold text-space-indigo-950 transition-[background-color,transform,box-shadow] duration-200 ease-out hover:bg-accent/90 hover:shadow-[0_0_32px_var(--accent-glow)] active:scale-[0.98] disabled:opacity-60 sm:flex-1"
+                      className="t-small w-full rounded-full bg-accent py-3.5 font-semibold text-space-indigo-950 transition-[background-color,transform,box-shadow] duration-200 ease-out hover:bg-accent/90 hover:shadow-[0_0_32px_var(--accent-glow)] active:scale-[0.98] disabled:opacity-60 sm:flex-1"
                     >
                       {sending ? "Enviando…" : "Enviar Consulta"}
                     </button>
@@ -238,14 +235,14 @@ export default function Contact() {
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-2 rounded-full border border-fg/40 py-3.5 text-sm font-semibold transition-[background-color,transform] duration-200 ease-out hover:bg-fg/10 active:scale-[0.98] sm:flex-1"
+                      className="t-small flex w-full items-center justify-center gap-2 rounded-full border border-fg/40 py-3.5 font-semibold transition-[background-color,transform] duration-200 ease-out hover:bg-fg/10 active:scale-[0.98] sm:flex-1"
                     >
                       <MessageCircle size={16} aria-hidden />
                       Contactar directo por WhatsApp
                     </a>
                   </div>
                   {error && (
-                    <p role="alert" className="text-sm text-red-500">
+                    <p role="alert" className="t-small text-red-500">
                       {error}
                     </p>
                   )}

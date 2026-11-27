@@ -37,8 +37,8 @@ export default function MenuValueProps() {
           <div key={title} className="reveal-up">
             <LitCard as="article" className={`${glass} ${cardHover} h-full rounded-2xl p-7 md:p-9`}>
               <Icon size={28} aria-hidden className="text-accent" />
-              <h3 className="font-inter-display mt-5 text-xl leading-snug font-medium md:text-2xl">{title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-fg/80 md:text-base">{text}</p>
+              <h3 className="t-title mt-5">{title}</h3>
+              <p className="t-body mt-3 text-fg/80">{text}</p>
             </LitCard>
           </div>
         ))}

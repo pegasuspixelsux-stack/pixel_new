@@ -77,7 +77,7 @@ export default function FlowSimulator({ tabs, frameless = false }: { tabs: FlowS
           {tab.items && (
             <ul className="flex flex-col gap-3">
               {tab.items.map((item) => (
-                <li key={item} className={`flex items-start gap-3 ${body} text-fg/80`}>
+                <li key={item} className={`flex items-start gap-3 ${subhead} text-fg/80`}>
                   <Check size={18} aria-hidden className="mt-1 shrink-0 text-accent" />
                   <span>{item}</span>
                 </li>

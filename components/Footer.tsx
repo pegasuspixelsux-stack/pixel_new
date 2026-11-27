@@ -4,13 +4,15 @@ import Link from "next/link";
 import { Feather } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
 
+// Same platforms as the contact form options (Nauta has no landing page yet, so it links to its project page).
 const solutions = [
-  { label: "Consultoría Tecnológica", href: "/#servicios" },
-  { label: "Automatización de Procesos", href: "/#servicios" },
-  { label: "Desarrollo Web & Sistemas", href: "/#servicios" },
+  { label: "Merkado B2B — Distribuidoras", href: "/merkado-b2b" },
   { label: "Dealio — Automotriz", href: "/dealio" },
   { label: "Oikos — Inmobiliario", href: "/oikos" },
-  { label: "Nomos — Corporativo", href: "/nomos" },
+  { label: "Merkado — Catálogos", href: "/merkado" },
+  { label: "Nauta — Náutica", href: "/proyectos/nauta-pde-directorio" },
+  { label: "Consultoría Tecnológica", href: "/#servicios" },
+  { label: "Automatización de Procesos", href: "/#servicios" },
 ];
 
 const company = [
@@ -20,7 +22,6 @@ const company = [
   { label: "Contacto", href: "/#contacto" },
 ];
 
-const whatsappNumber = siteConfig.contact.whatsapp.startsWith("+") ? siteConfig.contact.whatsapp : `+${siteConfig.contact.whatsapp}`;
 
 const legal = [
   { label: "Política de Privacidad", href: "#" },
@@ -30,8 +31,8 @@ const legal = [
   { label: "Admin", href: "/dashboard" },
 ];
 
-const columnHeading = "mb-4 text-xs font-medium tracking-wider text-fg uppercase";
-const columnLink = "text-sm text-fg/60 transition-colors duration-200 hover:text-fg";
+const columnHeading = "mb-4 t-caption font-medium tracking-wider text-fg uppercase";
+const columnLink = "t-caption text-fg/60 transition-colors duration-200 hover:text-fg";
 
 export default function Footer() {
   return (
@@ -43,11 +44,11 @@ export default function Footer() {
             <Link href="/" className="flex w-fit items-center gap-2.5">
               <Feather size={18} strokeWidth={1.5} aria-hidden />
               <span className="flex items-baseline gap-1.5">
-                <span className="font-serif text-lg italic">Pegasus</span>
-                <span className="text-[11px] font-medium uppercase tracking-[0.2em]">Pixels</span>
+                <span className="font-inter-display text-[1.0625rem] font-semibold tracking-[-0.01em]">Pegasus</span>
+                <span className="t-caption font-medium uppercase tracking-[0.2em]">Pixels</span>
               </span>
             </Link>
-            <p className="max-w-xs text-xs leading-relaxed text-fg/60">Consultoría tecnológica, arquitectura de sistemas y soluciones digitales integrales.</p>
+            <p className="max-w-xs t-caption text-fg/60">Soluciones y plataformas comerciales para industrias específicas.</p>
           </div>
 
           <div>
@@ -78,9 +79,9 @@ export default function Footer() {
 
           <div>
             <p className={columnHeading}>Contacto Directo</p>
-            <ul className="flex flex-col gap-2.5 text-sm text-fg/60">
+            <ul className="flex flex-col gap-2.5 t-caption text-fg/60">
               <li>
-                <span className="text-fg">Ubicación:</span> Punta del Este, Uruguay
+                <span className="text-fg">Ubicación:</span> {siteConfig.address.city}, {siteConfig.address.state}, {siteConfig.address.country}
               </li>
               <li>
                 <span className="text-fg">Email:</span>{" "}
@@ -89,9 +90,9 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <span className="text-fg">WhatsApp:</span>{" "}
+                <span className="text-fg">Teléfono / WhatsApp:</span>{" "}
                 <a href={`https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="transition-colors duration-200 hover:text-fg">
-                  {whatsappNumber}
+                  {siteConfig.contact.phone}
                 </a>
               </li>
             </ul>
@@ -99,7 +100,7 @@ export default function Footer() {
         </div>
 
         {/* Legal */}
-        <div className="flex flex-col items-center justify-between gap-4 pt-8 text-xs text-fg/50 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 pt-8 t-caption text-fg/50 md:flex-row">
           <p>© {new Date().getFullYear()} {siteConfig.name}. Todos los derechos reservados.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             {legal.map((item) => (

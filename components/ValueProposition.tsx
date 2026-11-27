@@ -25,10 +25,10 @@ export default function ValueProposition() {
         className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-16 lg:px-16"
       >
         <m.div variants={rise} className="flex flex-col gap-6 lg:col-span-5">
-          <span className="block text-xs font-medium tracking-widest text-accent uppercase">
+          <span className="t-caption block font-medium tracking-widest text-accent uppercase">
             Optimización comercial digital
           </span>
-          <h2 className="font-inter-display text-4xl font-medium leading-[1.05] tracking-[-0.03em] lg:text-5xl">
+          <h2 className="t-h2">
             El estándar digital que<br className="hidden md:block" /> tu equipo necesita.
           </h2>
         </m.div>

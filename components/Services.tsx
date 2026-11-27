@@ -83,13 +83,13 @@ export default function Services() {
           variants={stagger}
           className="mb-10 max-w-3xl lg:mb-14"
         >
-          <m.span variants={rise} className="mb-3 block text-xs font-medium tracking-widest text-accent uppercase">
+          <m.span variants={rise} className="t-caption mb-3 block font-medium tracking-widest text-accent uppercase">
             Ecosistema Integral
           </m.span>
-          <m.h2 variants={rise} className="mb-4 font-inter-display text-4xl font-medium leading-tight tracking-[-0.03em] lg:text-5xl">
+          <m.h2 variants={rise} className="t-h2 mb-4">
             Tres módulos centrales para digitalizar tu negocio.
           </m.h2>
-          <m.p variants={rise} className="max-w-2xl text-base leading-relaxed text-fg/70 md:text-lg">
+          <m.p variants={rise} className="t-body max-w-2xl text-fg/70">
             Desplegamos el motor completo de captación y venta, respaldado por servicios de infraestructura técnica según las necesidades de tu empresa.
           </m.p>
         </m.div>
@@ -118,7 +118,7 @@ export default function Services() {
                 }`}
               >
                 <span
-                  className={`w-fit rounded-md border px-2.5 py-1 font-mono text-xs transition-colors duration-300 ${
+                  className={`t-caption w-fit rounded-md border px-2.5 py-1 font-mono transition-colors duration-300 ${
                     isActive
                       ? "border-accent/60 bg-accent/10 text-accent shadow-[0_0_12px_var(--accent-glow)]"
                       : "border-fg/15 text-fg/60"
@@ -126,8 +126,8 @@ export default function Services() {
                 >
                   Módulo {module.number}
                 </span>
-                <h3 className="font-serif text-2xl leading-snug">{module.title}</h3>
-                <p className="text-sm leading-relaxed text-fg/60">{module.description}</p>
+                <h3 className="t-title">{module.title}</h3>
+                <p className="t-small text-fg/60">{module.description}</p>
               </m.li>
             );
           })}
@@ -135,7 +135,7 @@ export default function Services() {
 
         {/* Complementary services */}
         <div className="mt-16 flex flex-col gap-6">
-          <h3 className="font-mono text-xs tracking-widest text-fg/50 uppercase">Servicios complementarios</h3>
+          <h3 className="t-caption tracking-widest text-fg/50 uppercase">Servicios complementarios</h3>
           <m.ul
             initial="hidden"
             whileInView="show"
@@ -149,8 +149,8 @@ export default function Services() {
                 variants={rise}
                 className="flex flex-col gap-2 rounded-xl border border-fg/10 bg-fg/5 p-5"
               >
-                <span className="text-sm font-medium">{addon.title}</span>
-                <span className="text-xs leading-relaxed text-fg/50">{addon.detail}</span>
+                <span className="t-small font-medium">{addon.title}</span>
+                <span className="t-caption text-fg/50">{addon.detail}</span>
               </m.li>
             ))}
           </m.ul>

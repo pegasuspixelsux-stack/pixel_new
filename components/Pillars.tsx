@@ -59,18 +59,18 @@ export default function Pillars() {
           {/* Photos are shown clean, with no gradient overlays */}
           <span className="font-inter-display text-[8.55vw] relative z-10 leading-none font-medium tracking-[-0.03em] md:text-[min(4.6vw,4.5rem)]">{String(i + 1).padStart(2, "0")}</span>
           <div className="relative z-10 w-[45%]">
-            <h2 className="font-inter-display text-xl font-medium lg:text-2xl">
+            <h2 className="t-title">
               {/* The ::after stretches this link over the whole box, so the box itself is clickable */}
               <Link href={moreHref} className="after:absolute after:inset-0 after:content-['']">
                 {title}
               </Link>
             </h2>
-            <p className="mt-px max-w-sm text-sm leading-snug">{text}</p>
+            <p className="t-small mt-px max-w-sm">{text}</p>
             {/* Subtle divider, then the "Ver más" link (sits above the box-wide link) */}
             <hr className="mt-4 border-0 border-t border-black/25" />
             <Link
               href={moreHref}
-              className="relative mt-3 inline-flex items-center gap-1.5 text-sm font-medium transition-[gap] duration-200 hover:gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+              className="t-small relative mt-3 inline-flex items-center gap-1.5 font-medium transition-[gap] duration-200 hover:gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
             >
               Ver más
               <ArrowRight size={16} aria-hidden />

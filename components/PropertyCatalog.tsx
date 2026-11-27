@@ -14,7 +14,7 @@ const statusTone: Record<PropertyStatus, string> = {
 };
 
 const fieldClass =
-  "w-full rounded-full border border-fg/15 bg-surface/70 px-5 py-3 text-sm text-fg placeholder:text-fg/40 focus:border-fg/40 focus:outline-none";
+  "w-full rounded-full border border-fg/15 bg-surface/70 px-5 py-3 t-small text-fg placeholder:text-fg/40 focus:border-fg/40 focus:outline-none";
 
 const PAGE_SIZE = 12;
 
@@ -135,7 +135,7 @@ export default function PropertyCatalog({ initialArea = "" }: PropertyCatalogPro
             type="button"
             onClick={clearFilters}
             disabled={!hasFilters}
-            className="flex items-center justify-center gap-2 rounded-full border border-fg/30 px-5 py-3 text-sm font-medium transition-[background-color,opacity] duration-200 hover:bg-fg/10 disabled:cursor-not-allowed disabled:opacity-40"
+            className="t-small flex items-center justify-center gap-2 rounded-full border border-fg/30 px-5 py-3 font-medium transition-[background-color,opacity] duration-200 hover:bg-fg/10 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <X size={14} aria-hidden />
             Limpiar filtros
@@ -143,15 +143,15 @@ export default function PropertyCatalog({ initialArea = "" }: PropertyCatalogPro
         </div>
       </form>
 
-      <p className="mb-8 text-sm text-fg/60" aria-live="polite">
+      <p className="t-small mb-8 text-fg/60" aria-live="polite">
         {filtered.length} {filtered.length === 1 ? "propiedad" : "propiedades"}
         {totalPages > 1 && ` · página ${currentPage} de ${totalPages}`}
       </p>
 
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-fg/15 px-6 py-16 text-center">
-          <p className="font-serif text-2xl">No encontramos propiedades con esos filtros.</p>
-          <p className="mt-3 text-sm text-fg/60">Probá con otra zona o quitá algún filtro.</p>
+          <p className="t-h3">No encontramos propiedades con esos filtros.</p>
+          <p className="t-small mt-3 text-fg/60">Probá con otra zona o quitá algún filtro.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-12">
@@ -171,15 +171,15 @@ export default function PropertyCatalog({ initialArea = "" }: PropertyCatalogPro
               </div>
 
               <div className="flex flex-1 flex-col gap-3 p-6">
-                <div className="flex items-center justify-between text-xs text-fg/60">
+                <div className="t-caption flex items-center justify-between text-fg/60">
                   <span>{property.location}</span>
                   <span className={`shrink-0 rounded-full border px-3 py-1 ${statusTone[property.status]}`}>
                     {badgeLabel(property)}
                   </span>
                 </div>
-                <h2 className="font-serif text-2xl leading-snug">{property.name}</h2>
-                <p className="text-sm text-fg/60">{formatPrice(property.price)}</p>
-                <span className="mt-auto flex items-center gap-1.5 pt-4 text-sm font-medium text-fg/80 transition-colors duration-200 group-hover:text-fg">
+                <h2 className="t-title">{property.name}</h2>
+                <p className="t-small text-fg/60">{formatPrice(property.price)}</p>
+                <span className="t-small mt-auto flex items-center gap-1.5 pt-4 font-medium text-fg/80 transition-colors duration-200 group-hover:text-fg">
                   Ver propiedad
                   <ArrowRight size={14} aria-hidden />
                 </span>
@@ -195,7 +195,7 @@ export default function PropertyCatalog({ initialArea = "" }: PropertyCatalogPro
             type="button"
             onClick={() => setPage(currentPage - 1)}
             disabled={currentPage === 1}
-            className="flex items-center gap-1.5 rounded-full border border-fg/30 px-5 py-2.5 text-sm font-medium transition-[background-color,opacity] duration-200 hover:bg-fg/10 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-full border border-fg/30 px-5 py-2.5 t-small font-medium transition-[background-color,opacity] duration-200 hover:bg-fg/10 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronLeft size={14} aria-hidden />
             Anterior
@@ -207,7 +207,7 @@ export default function PropertyCatalog({ initialArea = "" }: PropertyCatalogPro
               type="button"
               onClick={() => setPage(number)}
               aria-current={number === currentPage ? "page" : undefined}
-              className={`h-10 w-10 rounded-full text-sm font-medium transition-colors duration-200 ${
+              className={`h-10 w-10 rounded-full t-small font-medium transition-colors duration-200 ${
                 number === currentPage ? "bg-fg text-canvas" : "text-fg/70 hover:bg-fg/10 hover:text-fg"
               }`}
             >
@@ -219,7 +219,7 @@ export default function PropertyCatalog({ initialArea = "" }: PropertyCatalogPro
             type="button"
             onClick={() => setPage(currentPage + 1)}
             disabled={currentPage === totalPages}
-            className="flex items-center gap-1.5 rounded-full border border-fg/30 px-5 py-2.5 text-sm font-medium transition-[background-color,opacity] duration-200 hover:bg-fg/10 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-full border border-fg/30 px-5 py-2.5 t-small font-medium transition-[background-color,opacity] duration-200 hover:bg-fg/10 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Siguiente
             <ChevronRight size={14} aria-hidden />

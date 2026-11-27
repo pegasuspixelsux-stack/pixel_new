@@ -41,7 +41,7 @@ const content: ProductLandingContent = {
   stats: [
     { value: "1 clic", text: "Para repetir el pedido habitual y ajustar solo lo que cambia." },
     { value: "24/7", text: "Recepción de pedidos, también fuera del horario de oficina." },
-    { value: "100%", text: "De los pedidos revisados por su equipo antes de facturar." },
+    { value: "100%", text: "De los pedidos revisados antes de facturar." },
   ],
   pillars: [
     {
@@ -71,7 +71,7 @@ const content: ProductLandingContent = {
     {
       id: "cliente",
       eyebrow: "Para sus clientes",
-      title: "El pedido de todos los días, en un par de clics.",
+      title: "El pedido de todos los días, en pocos clics.",
       items: [
         "Pedido habitual y favoritos guardados para repetir sin volver a buscar.",
         "Búsqueda ágil por rubro: frescos, cortes de carne, especialidades.",
@@ -98,13 +98,13 @@ const content: ProductLandingContent = {
   workflowEyebrow: "Cómo funciona",
   workflowTitle: "Cómo funciona para la distribuidora y sus clientes",
   workflowSubtitle:
-    "Una plataforma estándar para la distribución mayorista, puesta en marcha y acompañada por nuestro equipo local. Sin desarrollos a medida.",
+    "Una plataforma estándar para la distribución mayorista, puesta en marcha y acompañada de forma local y directa. Sin desarrollos a medida.",
   steps: [
     {
       role: "Pegasus Pixels / Distribuidora",
       title: "Puesta en Marcha Local",
-      text: "Nuestro equipo carga su catálogo, sus listas de precios y las cuentas de sus clientes, y capacita a su oficina.",
-      details: [{ label: "Después", text: "soporte local continuo para altas, cambios y dudas del día a día." }],
+      text: "Cargo su catálogo, sus listas de precios y las cuentas de sus clientes, y capacito a su oficina.",
+      details: [{ label: "Después", text: "atención local directa y continua para altas, cambios y dudas del día a día." }],
     },
     {
       role: "Cliente Horeca / Comercio",
@@ -121,16 +121,10 @@ const content: ProductLandingContent = {
     {
       role: "Oficina Central / Depósito",
       title: "Validación y Despacho",
-      text: "Su equipo revisa los pedidos en el panel, ajusta faltantes y confirma. El cliente recibe la actualización al instante.",
+      text: "Usted o su administración revisan los pedidos en el panel, ajustan faltantes y confirman. El cliente recibe la actualización al instante.",
       details: [{ label: "Resultado", text: "los datos validados pasan a su sistema de facturación para emitir la factura o el remito." }],
     },
   ],
-  objection: {
-    eyebrow: "Objeción clave resuelta",
-    title: "¿Inventario en tiempo real no automatizado? Ningún problema.",
-    highlight: "Merkado B2B no requiere que su depósito cuente con sensores automáticos ni integración de stock en tiempo real para empezar a operar.",
-    text: "La plataforma ordena la toma de pedidos de sus clientes. Su equipo administrativo mantiene el 100% del control para revisar el depósito físico, modificar unidades si no hay existencias completas y aprobar la orden antes de generar cualquier factura.",
-  },
   benefits: {
     eyebrow: "Capacidades clave",
     title: "Hecho para la Distribución Mayorista",
@@ -138,7 +132,7 @@ const content: ProductLandingContent = {
     items: [
       { icon: Tags, title: "Listas de Precios por Cliente", text: "Configure tarifas diferenciadas, descuentos por volumen y condiciones comerciales acordadas para cada hotel, restaurante o comercio minorista." },
       { icon: Repeat, title: "Repetición de Pedidos en 1 Clic", text: "Los jefes de cocina y encargados de compras guardan sus \"favoritos habituales\" para reordenar el insumo de la semana en segundos." },
-      { icon: PhoneOff, title: "Captura de Pedidos Confiable", text: "Adiós a las llamadas cruzadas, los audios y la transcripción manual. Cada pedido entra estructurado, con producto, cantidad y cliente." },
+      { icon: PhoneOff, title: "Captura de Pedidos Confiable", text: "Sin llamadas cruzadas, audios ni transcripción manual. Cada pedido entra estructurado, con producto, cantidad y cliente." },
       { icon: TrendingUp, title: "Precios Siempre al Día", text: "Actualice listas de precios por rubro o familia de productos al instante ante variaciones de costo en origen o frigorífico." },
       { icon: UsersRound, title: "Acceso Claro por Cuenta", text: "Usuarios y permisos para clientes, preventistas en calle y administradores de depósito, cada uno con lo que necesita ver." },
     ],
@@ -151,7 +145,7 @@ const content: ProductLandingContent = {
       {
         label: "Vista Cliente / Preventista",
         title: "Vista Cliente / Preventista",
-        text: "La app que usan sus clientes comerciales, y sus preventistas en la calle, para armar el pedido del día desde el celular con el catálogo y los precios de su propia cuenta.",
+        text: "La app que usan sus clientes comerciales y sus preventistas en la calle para armar el pedido del día desde el celular con el catálogo y los precios de su propia cuenta.",
         items: [
           "Catálogo por rubro con buscador y la lista de precios asignada a cada cuenta.",
           "Pedido habitual guardado: se repite en un clic y solo se ajustan cantidades o peso.",
@@ -165,7 +159,11 @@ const content: ProductLandingContent = {
       {
         label: "Panel Admin: Validación de Stock",
         title: "Panel Admin: Validación de Stock",
-        text: "Interfaz de escritorio para la oficina central donde se revisa el pedido, se confirman existencias físicas y se ajustan cantidades.",
+        text: "Vista de administración y depósito para revisar cada solicitud entrante antes de comprometer mercadería.",
+        items: [
+          "Compara lo pedido contra la disponibilidad real (por ejemplo, ajustar de 50 kg a 30 kg si hay faltante en depósito).",
+          "Permite editar cantidades o pesos y dejar notas internas o para el cliente.",
+        ],
         device: "desktop",
         placeholder: "Validación de stock en el panel: cantidad pedida frente a confirmada",
         image: "/merkado-b2b/sim-validacion-v2.webp",
@@ -173,7 +171,8 @@ const content: ProductLandingContent = {
       {
         label: "Confirmación y Facturación",
         title: "Confirmación y Facturación",
-        text: "Generación del pedido final validado listo para la emisión de factura legal y armado de ruta de entrega.",
+        text: "Al confirmar el pedido, el cliente ve el estado actualizado y el detalle final validado.",
+        items: ["Los datos aprobados quedan listos para pasar al sistema de facturación y emitir factura o remito."],
         device: "desktop",
         placeholder: "Pedido confirmado, enviado a facturación y asignado a una ruta de reparto",
         image: "/merkado-b2b/sim-confirmacion-v2.webp",
@@ -191,16 +190,16 @@ const content: ProductLandingContent = {
     eyebrow: "Preguntas frecuentes",
     title: "Preguntas Frecuentes",
     items: [
-      { q: "¿Es un desarrollo a medida?", a: "No. Merkado B2B es una plataforma estándar para la distribución mayorista que se licencia. Lo que se ajusta es la configuración: su catálogo, sus listas de precios y las cuentas de sus clientes. La puesta en marcha y el soporte los hace nuestro equipo local." },
-      { q: "¿Es necesario reemplazar nuestro sistema de facturación actual?", a: "No. Merkado B2B funciona como la capa de recepción y validación de pedidos. Una vez confirmada la orden, los datos se pasan a su sistema de facturación habitual." },
-      { q: "¿Qué sucede si un cliente pide 50 kg de un corte y solo tenemos 30 kg en depósito?", a: "En la validación, el administrador ajusta la cantidad a 30 kg. El cliente recibe una notificación con la actualización y la factura se emite únicamente por los 30 kg despachados." },
-      { q: "¿Mis clientes pueden ver los precios de otros clientes?", a: "No. Cada cuenta comercial accede con sus credenciales y visualiza exclusivamente la lista de precios y condiciones de pago asignadas a su razón social." },
-      { q: "¿Los preventistas pueden usar la plataforma en calle?", a: "Sí. Merkado B2B está optimizado para dispositivos móviles, permitiendo a los vendedores tomar pedidos en el local del cliente de manera ágil." },
+      { q: "¿Es un desarrollo a medida?", a: "No. Es una plataforma estándar para distribución mayorista, configurada para su operación con puesta en marcha y acompañamiento local directo." },
+      { q: "¿Es necesario reemplazar nuestro sistema de facturación actual?", a: "No. Usted valida y confirma los pedidos en el panel de Merkado B2B y los datos confirmados pasan a su sistema actual para emitir factura o remito." },
+      { q: "¿Qué sucede si un cliente pide 50 kg de un corte y solo tenemos 30 kg en depósito?", a: "El pedido ingresa como \"Solicitud Pendiente de Confirmación\". Desde el panel se ajusta la cantidad disponible a 30 kg antes de confirmar y el cliente ve la actualización." },
+      { q: "¿Mis clientes pueden ver los precios de otros clientes?", a: "No. Cada cuenta accede únicamente a su catálogo, listas de precios y condiciones comerciales asignadas." },
+      { q: "¿Los preventistas pueden usar la plataforma en calle?", a: "Sí. Pueden operar desde el celular con el catálogo y las condiciones correspondientes a cada cuenta." },
     ],
   },
   cta: {
     heading: "Dele a sus clientes un portal para el pedido de todos los días.",
-    body: "Licencie Merkado B2B: una plataforma estándar para distribuidoras y mayoristas, con puesta en marcha y soporte de nuestro equipo local.",
+    body: "Licencie Merkado B2B: una plataforma estándar para distribuidoras y mayoristas, con puesta en marcha y acompañamiento local directo.",
     label: "Solicitar Demostración de Merkado B2B",
     note: "Le mostramos el portal funcionando con productos y precios de su rubro.",
   },

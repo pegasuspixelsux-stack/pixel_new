@@ -47,7 +47,7 @@ export default function DeliverablesShowcase() {
         <div className="reveal-up">
           <p className={eyebrow}>Entregables</p>
           <h2 className={`${h2} mt-4 max-w-3xl`}>Así se ve el reporte que recibís</h2>
-          <p className="mt-6 inline-flex rounded-full border border-fg/20 px-4 py-1.5 text-xs tracking-wide text-fg/80">
+          <p className="t-caption mt-6 inline-flex rounded-full border border-fg/20 px-4 py-1.5 text-fg/80">
             Ejemplo ilustrativo con datos ficticios
           </p>
         </div>
@@ -55,18 +55,18 @@ export default function DeliverablesShowcase() {
         {/* 1. Semáforo de Margen */}
         <div className="reveal-up mt-14 flex items-center gap-3">
           <span className="size-2 rounded-full bg-accent" aria-hidden />
-          <h3 className="font-inter-display text-xl font-medium md:text-2xl">Semáforo de Margen</h3>
+          <h3 className="t-h3">Semáforo de Margen</h3>
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-3 md:gap-6">
           {dishes.map((dish) => (
             <div key={dish.name} className="reveal-up">
               <LitCard as="article" className={`${cardHover} h-full rounded-2xl border p-6 backdrop-blur-md ${dish.border}`}>
-                <div className="flex items-center gap-2 text-sm font-medium">
+                <div className="t-small flex items-center gap-2 font-medium">
                   <span aria-hidden>{dish.emoji}</span>
                   {dish.verdict}
                 </div>
-                <h4 className="font-inter-display mt-4 text-xl leading-snug font-medium">{dish.name}</h4>
-                <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
+                <h4 className="t-title mt-4">{dish.name}</h4>
+                <dl className="t-small mt-5 grid grid-cols-2 gap-3">
                   <div>
                     <dt className="text-fg/70">Food Cost</dt>
                     <dd className="font-inter-display text-2xl font-medium">{dish.foodCost}%</dd>
@@ -89,19 +89,19 @@ export default function DeliverablesShowcase() {
           <div className="reveal-up">
             <LitCard as="article" className={`${glass} ${cardHover} h-full rounded-2xl p-7 md:p-9`}>
               <div className="flex items-center justify-between gap-3">
-                <h3 className="font-inter-display text-xl font-medium md:text-2xl">Ficha Técnica para Cocina</h3>
+                <h3 className="t-h3">Ficha Técnica para Cocina</h3>
                 <Printer size={20} aria-hidden className="shrink-0 text-accent" />
               </div>
-              <p className="mt-2 text-sm text-fg/80">Smash Doble Cheddar · hoja imprimible para el equipo</p>
+              <p className="t-small mt-2 text-fg/80">Smash Doble Cheddar · hoja imprimible para el equipo</p>
               <ul className="mt-6 flex flex-col gap-3">
                 {portions.map(({ item, grams }) => (
                   <li key={item} className="flex items-baseline gap-3 border-b border-dashed border-fg/20 pb-3">
-                    <span className="text-base">{item}</span>
-                    <span className="ml-auto font-mono text-lg font-medium text-accent">{grams}</span>
+                    <span className="t-small">{item}</span>
+                    <span className="t-small ml-auto font-mono font-medium text-accent">{grams}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 text-xs text-fg/70">Las porciones exactas evitan que el margen cambie según quién cocine.</p>
+              <p className="t-caption mt-5 text-fg/70">Las porciones exactas evitan que el margen cambie según quién cocine.</p>
             </LitCard>
           </div>
 
@@ -109,17 +109,17 @@ export default function DeliverablesShowcase() {
           <div className="reveal-up">
             <LitCard as="article" className={`${glass} ${cardHover} h-full rounded-2xl p-7 md:p-9`}>
               <div className="flex items-center justify-between gap-3">
-                <h3 className="font-inter-display text-xl font-medium md:text-2xl">Plan de Acción y Precios Sugeridos</h3>
+                <h3 className="t-h3">Plan de Acción y Precios Sugeridos</h3>
                 <ClipboardList size={20} aria-hidden className="shrink-0 text-accent" />
               </div>
               <div className="mt-6 flex items-center gap-4 rounded-xl border border-accent/40 bg-accent/10 p-5">
                 <TrendingUp size={28} aria-hidden className="shrink-0 text-accent" />
                 <div>
-                  <p className="text-sm text-fg/80">Recupero estimado</p>
-                  <p className="font-inter-display text-3xl font-medium">$35.000/mes</p>
+                  <p className="t-small text-fg/80">Recupero estimado</p>
+                  <p className="t-h2">$35.000/mes</p>
                 </div>
               </div>
-              <ul className="mt-6 flex flex-col gap-3 text-sm leading-relaxed text-fg/90">
+              <ul className="t-small mt-6 flex flex-col gap-3 text-fg/90">
                 <li>🔴 Smash Doble Cheddar: ajustar el precio en $50.</li>
                 <li>🟡 Chivito al Pan: mantener y vigilar el costo del pan y la carne.</li>
                 <li>🟢 Milanesa Napolitana: destacarla en la carta como plato estrella.</li>

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif } from "next/font/google";
-import localFont from "next/font/local";
+import { Geist, Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
 import MotionProvider from "@/components/MotionProvider";
 import { siteUrl } from "@/config/site-url";
@@ -10,12 +9,12 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-// Inter Display at weight 500 (opsz 32), cut from the Inter variable font and subset to Latin (~18KB instead of
-// 73KB for the full variable file). It is only used for headlines; see .font-inter-display.
-const inter = localFont({
-  src: "./fonts/InterDisplay-500.woff2",
+// Inter variable font with the optical-size axis: real weights for the type scale (bold h1/h2, semibold h3 and card
+// titles) and the Display cut at large sizes. Used by the heading roles in globals.css (t-h1 ... t-title).
+const inter = Inter({
   variable: "--font-inter",
-  weight: "500",
+  subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
 });
 

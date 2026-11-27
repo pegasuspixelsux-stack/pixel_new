@@ -24,8 +24,8 @@ export default function ProcessGuide() {
     <section id="proceso" className="relative scroll-mt-24 border-t border-fg/10 py-12 md:py-14 lg:py-16">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-6 lg:gap-14 lg:px-16">
         <div className="flex max-w-3xl flex-col gap-6">
-          <span className="block text-xs font-medium tracking-widest text-accent uppercase">Cómo contratarnos</span>
-          <h2 className="font-inter-display text-4xl font-medium leading-tight tracking-[-0.03em] lg:text-5xl">
+          <span className="t-caption block font-medium tracking-widest text-accent uppercase">Cómo contratarnos</span>
+          <h2 className="t-h2">
             Tres pasos para tener tu infraestructura digital funcionando.
           </h2>
         </div>
@@ -38,7 +38,7 @@ export default function ProcessGuide() {
               </span>
               {/* Fixed-height text block: titles start at the same level; descriptions grow downward. */}
               <div className="flex min-h-[60%] flex-col gap-4">
-                <h3 className="font-serif text-2xl leading-snug lg:text-3xl">{step.title}</h3>
+                <h3 className="t-title">{step.title}</h3>
                 <p className="leading-relaxed text-fg/70">{step.description}</p>
               </div>
             </li>

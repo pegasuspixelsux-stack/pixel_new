@@ -86,10 +86,10 @@ const pegasus = [
 ];
 
 const glass = "border border-fg/15 bg-fg/[0.05] backdrop-blur-md";
-const eyebrow = "text-xs font-medium tracking-[0.18em] text-accent uppercase";
-const h2 = "font-inter-display text-3xl leading-tight font-medium tracking-[-0.03em] md:text-5xl";
+const eyebrow = "t-caption font-medium tracking-[0.18em] text-accent uppercase";
+const h2 = "t-h2"; // section title role (app/globals.css)
 const ctaButton =
-  "inline-flex items-center gap-2 rounded-full bg-brand px-8 py-4 text-sm font-semibold text-[color:var(--on-brand)] transition-[background-color,box-shadow,transform] duration-300 ease-out hover:bg-brand/90 hover:shadow-[0_0_40px_var(--brand-glow)] active:scale-[0.97]";
+  "inline-flex items-center gap-2 rounded-full bg-brand px-8 py-4 t-small font-semibold text-[color:var(--on-brand)] transition-[background-color,box-shadow,transform] duration-300 ease-out hover:bg-brand/90 hover:shadow-[0_0_40px_var(--brand-glow)] active:scale-[0.97]";
 // Same hover as the home page boxes: accent border, glow and a small lift (also on touch, via LitCard).
 const cardHover =
   "transition-[border-color,box-shadow,transform] duration-300 ease-out motion-safe:lit:-translate-y-1 lit:border-accent/70 lit:shadow-[0_0_35px_var(--accent-glow)]";
@@ -107,14 +107,14 @@ export default function DoorDashPage() {
 
         {/* Hero + option selector */}
         <section className="relative mx-auto flex w-full max-w-[1100px] flex-col items-center px-6 pt-20 pb-16 text-center md:pt-28 md:pb-24">
-          <span className="mb-8 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
+          <span className="t-caption mb-8 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 font-medium tracking-[0.18em] text-accent uppercase">
             <span aria-hidden className="size-1.5 rounded-full bg-accent" />
             Servicios DoorDash
           </span>
-          <h1 className="font-inter-display text-[2.4rem] leading-[1.05] font-medium tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+          <h1 className="t-h1">
             Registro y Optimización de Menú en <span className="text-brand">DoorDash</span>
           </h1>
-          <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-fg/85 md:text-lg">
+          <p className="t-body mx-auto mt-8 max-w-2xl text-fg/85">
             Dos servicios según dónde estés hoy, para restaurantes y food trucks de Maryland, Washington D.C., Virginia, Delaware y
             Pennsylvania: activamos tu tienda sin riesgo inicial, o auditamos tu menú actual para proteger tus márgenes.
           </p>
@@ -125,10 +125,10 @@ export default function DoorDashPage() {
               <span className="font-inter-display text-xl leading-snug font-medium md:text-2xl">
                 Para Nuevos Restaurantes y Food Trucks
               </span>
-              <span className="text-sm leading-relaxed text-fg/80">
+              <span className="t-small text-fg/80">
                 Todavía no estás en DoorDash: te hacemos el registro y la activación completos, sin riesgo inicial.
               </span>
-              <span className="mt-auto inline-flex items-center gap-2 text-sm font-medium text-accent">
+              <span className="t-small mt-auto inline-flex items-center gap-2 font-medium text-accent">
                 Ver el servicio
                 <ArrowDown size={14} aria-hidden className="transition-transform duration-200 group-hover:translate-y-0.5" />
               </span>
@@ -138,10 +138,10 @@ export default function DoorDashPage() {
               <span className="font-inter-display text-xl leading-snug font-medium md:text-2xl">
                 Para Restaurantes que Ya Están Vendiendo en DoorDash
               </span>
-              <span className="text-sm leading-relaxed text-fg/80">
+              <span className="t-small text-fg/80">
                 Ya vendes en DoorDash: auditamos tu menú para proteger tus márgenes y subir tus ganancias.
               </span>
-              <span className="mt-auto inline-flex items-center gap-2 text-sm font-medium text-accent">
+              <span className="t-small mt-auto inline-flex items-center gap-2 font-medium text-accent">
                 Ver el servicio
                 <ArrowDown size={14} aria-hidden className="transition-transform duration-200 group-hover:translate-y-0.5" />
               </span>
@@ -154,7 +154,7 @@ export default function DoorDashPage() {
           <div className="reveal-up">
             <p className={eyebrow}>Para Nuevos Restaurantes y Food Trucks</p>
             <h2 className={`${h2} mt-4 max-w-3xl`}>Servicio Llave en Mano: Registro y Configuración Sin Riesgo Inicial</h2>
-            <p className="mt-6 max-w-3xl text-base leading-relaxed text-fg/85 md:text-lg">
+            <p className="t-body mt-6 max-w-3xl text-fg/85">
               Nos encargamos de todo el proceso de registro, trámite de tableta, capacitación y configuración inicial del
               menú. Nuestros honorarios se pagan solo después de que recibes el bono de bienvenida de DoorDash.
             </p>
@@ -162,17 +162,17 @@ export default function DoorDashPage() {
 
           <div className="reveal-up">
             <div className="mt-10 flex flex-col items-center gap-6 rounded-3xl border border-accent/30 bg-accent/[0.06] p-8 text-center shadow-[0_0_60px_-20px_var(--accent-glow)] backdrop-blur-md md:flex-row md:gap-10 md:p-12 md:text-left">
-              <div className="font-inter-display text-5xl leading-[1.05] font-medium tracking-[-0.03em] text-accent md:text-6xl">
+              <div className="font-inter-display text-[2.125rem] leading-[1.1] font-semibold tracking-[-0.025em] text-accent md:text-[3rem]">
                 Sin
                 <br />
                 riesgo
               </div>
               <div>
-                <p className="flex items-center justify-center gap-2 text-xs font-medium tracking-[0.18em] text-accent uppercase md:justify-start">
+                <p className="t-caption flex items-center justify-center gap-2 font-medium tracking-[0.18em] text-accent uppercase md:justify-start">
                   <ShieldCheck size={16} aria-hidden />
                   Garantía libre de riesgo
                 </p>
-                <p className="mt-3 text-lg leading-relaxed text-fg/95 md:text-xl">
+                <p className="t-body mt-3 text-fg/95">
                   No pagas nada por adelantado. Nuestros honorarios se cubren{" "}
                   <strong className="text-fg">únicamente después</strong> de que recibes el bono de bienvenida oficial de
                   DoorDash: si tú no ganas, nosotros tampoco.
@@ -188,8 +188,8 @@ export default function DoorDashPage() {
                   <span aria-hidden className="text-3xl">
                     {feature.icon}
                   </span>
-                  <h3 className="font-inter-display mt-5 text-xl leading-snug font-medium md:text-2xl">{feature.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-fg/80 md:text-base">{feature.text}</p>
+                  <h3 className="t-title mt-5">{feature.title}</h3>
+                  <p className="t-body mt-3 text-fg/80">{feature.text}</p>
                 </LitCard>
               </div>
             ))}
@@ -200,9 +200,9 @@ export default function DoorDashPage() {
               <li key={step.title}>
                 <div className="reveal-up">
                   <LitCard className={`${glass} ${cardHover} relative h-full rounded-2xl p-6`}>
-                    <span className="font-mono text-sm text-accent">{String(index + 1).padStart(2, "0")}</span>
-                    <h3 className="font-inter-display mt-4 text-lg leading-snug font-medium">{step.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-fg/75">{step.text}</p>
+                    <span className="t-small font-mono text-accent">{String(index + 1).padStart(2, "0")}</span>
+                    <h3 className="t-title mt-4">{step.title}</h3>
+                    <p className="t-small mt-2 text-fg/75">{step.text}</p>
                     {index < steps.length - 1 && (
                       <span aria-hidden className="absolute top-1/2 -right-[14px] hidden h-px w-[14px] bg-accent/40 md:block" />
                     )}
@@ -226,7 +226,7 @@ export default function DoorDashPage() {
             <div className="reveal-up">
               <p className={eyebrow}>Para Restaurantes que Ya Están Vendiendo en DoorDash</p>
               <h2 className={`${h2} mt-4 max-w-3xl`}>Análisis Inteligente y Auditoría de Menú</h2>
-              <p className="mt-6 max-w-3xl text-base leading-relaxed text-fg/85 md:text-lg">
+              <p className="t-body mt-6 max-w-3xl text-fg/85">
                 Auditamos tu menú activo para asegurar que tus márgenes estén protegidos y tus precios sean competitivos
                 en el mercado local.
               </p>
@@ -239,8 +239,8 @@ export default function DoorDashPage() {
                     <span aria-hidden className="text-3xl">
                       {detail.icon}
                     </span>
-                    <h3 className="font-inter-display mt-5 text-xl leading-snug font-medium md:text-2xl">{detail.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-fg/80 md:text-base">{detail.text}</p>
+                    <h3 className="t-title mt-5">{detail.title}</h3>
+                    <p className="t-body mt-3 text-fg/80">{detail.text}</p>
                   </LitCard>
                 </div>
               ))}
@@ -265,11 +265,11 @@ export default function DoorDashPage() {
             <div className="mt-12 grid gap-4 md:grid-cols-2 md:gap-6">
               <div className="reveal-up">
                 <LitCard className={`${glass} ${cardHover} h-full rounded-2xl p-7 md:p-9`}>
-                  <h3 className="font-inter-display text-xl font-medium text-fg/90 md:text-2xl">Método Tradicional</h3>
-                  <p className="mt-2 text-sm text-fg/70">Pérdida de margen por comisiones</p>
+                  <h3 className="t-title text-fg/90">Método Tradicional</h3>
+                  <p className="t-small mt-2 text-fg/70">Pérdida de margen por comisiones</p>
                   <ul className="mt-6 flex flex-col gap-3.5">
                     {traditional.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-fg/75 md:text-base">
+                      <li key={item} className="t-small flex items-start gap-3 text-fg/75">
                         <X size={18} aria-hidden className="mt-0.5 shrink-0 text-fg/40" />
                         {item}
                       </li>
@@ -279,11 +279,11 @@ export default function DoorDashPage() {
               </div>
               <div className="reveal-up">
                 <LitCard className={`h-full rounded-2xl border border-accent/40 bg-accent/[0.06] p-7 shadow-[0_0_50px_-15px_var(--accent-glow)] backdrop-blur-md md:p-9 ${cardHover}`}>
-                  <h3 className="font-inter-display text-xl font-medium md:text-2xl">Método Pegasus Pixels</h3>
-                  <p className="mt-2 text-sm text-accent">Menú estructurado y ganancia limpia</p>
+                  <h3 className="t-title">Método Pegasus Pixels</h3>
+                  <p className="t-small mt-2 text-accent">Menú estructurado y ganancia limpia</p>
                   <ul className="mt-6 flex flex-col gap-3.5">
                     {pegasus.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-fg/95 md:text-base">
+                      <li key={item} className="t-small flex items-start gap-3 text-fg/95">
                         <Check size={18} aria-hidden className="mt-0.5 shrink-0 text-accent" />
                         {item}
                       </li>
@@ -300,7 +300,7 @@ export default function DoorDashPage() {
           <div className="reveal-up">
             <div className="rounded-3xl border border-accent/30 bg-gradient-to-b from-accent/[0.10] to-transparent p-10 text-center backdrop-blur-md md:p-16">
               <h2 className={`${h2} mx-auto max-w-2xl`}>Elige tu punto de partida</h2>
-              <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-fg/85">
+              <p className="t-body mx-auto mt-5 max-w-xl text-fg/85">
                 Si todavía no estás en DoorDash, el registro no tiene riesgo inicial. Si ya vendes ahí, empezamos con una
                 auditoría de tu menú.
               </p>
@@ -311,7 +311,7 @@ export default function DoorDashPage() {
                 </Link>
                 <Link
                   href={CTA_HREF}
-                  className="inline-flex items-center gap-2 rounded-full border border-fg/40 px-8 py-4 text-sm font-semibold transition-[background-color,transform] duration-200 ease-out hover:bg-fg/5 active:scale-[0.97]"
+                  className="t-small inline-flex items-center gap-2 rounded-full border border-fg/40 px-8 py-4 font-semibold transition-[background-color,transform] duration-200 ease-out hover:bg-fg/5 active:scale-[0.97]"
                 >
                   Solicitar Auditoría de Menú Actual
                   <ArrowRight size={16} aria-hidden />

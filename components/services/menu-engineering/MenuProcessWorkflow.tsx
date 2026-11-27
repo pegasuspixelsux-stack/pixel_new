@@ -30,7 +30,7 @@ export default function MenuProcessWorkflow() {
         <div className="reveal-up">
           <p className={eyebrow}>Protocolo de back-office</p>
           <h2 className={`${h2} mt-4 max-w-3xl`}>Tres pasos, cero trabajo técnico en tu salón</h2>
-          <p className="mt-6 flex max-w-3xl items-start gap-3 text-base leading-relaxed text-fg/85 md:text-lg">
+          <p className="t-body mt-6 flex max-w-3xl items-start gap-3 text-fg/85">
             <Building2 size={22} aria-hidden className="mt-1 shrink-0 text-accent" />
             No hay instalaciones ni tareas técnicas en tu local: todo se procesa de forma privada en nuestra oficina.
           </p>
@@ -40,11 +40,11 @@ export default function MenuProcessWorkflow() {
             <li key={step.title} className="reveal-up">
               <LitCard className={`${glass} ${cardHover} h-full rounded-2xl p-7`}>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-sm tracking-wider text-accent uppercase">{step.label}</span>
-                  <span className="rounded-full border border-fg/20 px-3 py-0.5 text-xs text-fg/80">{step.meta}</span>
+                  <span className="t-caption font-mono tracking-wider text-accent uppercase">{step.label}</span>
+                  <span className="t-caption rounded-full border border-fg/20 px-3 py-0.5 text-fg/80">{step.meta}</span>
                 </div>
-                <h3 className="font-inter-display mt-5 text-xl leading-snug font-medium">{step.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-fg/80">{step.text}</p>
+                <h3 className="t-title mt-5">{step.title}</h3>
+                <p className="t-small mt-3 text-fg/80">{step.text}</p>
               </LitCard>
             </li>
           ))}

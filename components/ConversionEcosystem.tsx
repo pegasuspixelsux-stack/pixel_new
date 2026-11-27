@@ -93,10 +93,10 @@ function ServiceCard({ item }: { item: (typeof services)[number] }) {
 
       <div className={`relative z-10 flex flex-col gap-1 lg:gap-2 ${split ? "w-1/2 self-center px-1.5 lg:px-2" : "w-full"}`}>
         <div className="flex flex-col gap-0 lg:gap-0.5">
-          <h3 className={`font-serif leading-tight lg:text-3xl lg:leading-snug ${split ? "text-3xl" : "text-4xl"}`}>{item.title}</h3>
+          <h3 className="t-h3">{item.title}</h3>
         </div>
 
-        <p className={`-mt-0.5 text-sm leading-snug lg:-mt-1 lg:text-base lg:leading-normal ${split ? "text-black/70" : "text-white"}`}>
+        <p className={`t-body -mt-0.5 lg:-mt-1 ${split ? "text-black/70" : "text-white"}`}>
           {item.description}
         </p>
         {item.href && (
@@ -104,7 +104,7 @@ function ServiceCard({ item }: { item: (typeof services)[number] }) {
             <hr className="mt-3 border-0 border-t border-black/15 lg:mt-4" />
             <Link
               href={item.href}
-              className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-black transition-[gap] duration-200 hover:gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+              className="t-small mt-2 inline-flex items-center gap-1.5 font-medium text-black transition-[gap] duration-200 hover:gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
             >
               Ver más
               <ArrowRight size={16} aria-hidden />
@@ -146,10 +146,10 @@ export default function ConversionEcosystem({ children }: { children: React.Reac
         className="mx-auto flex w-full max-w-[1440px] flex-col gap-12 px-6 lg:gap-16 lg:px-16"
       >
         <m.div variants={rise} className="flex max-w-3xl flex-col gap-6">
-          <span className="block text-xs font-medium tracking-widest text-accent uppercase">
+          <span className="t-caption block font-medium tracking-widest text-accent uppercase">
             Ecosistema digital de conversión
           </span>
-          <h2 className="font-serif text-4xl leading-tight tracking-[-0.01em] lg:text-5xl">
+          <h2 className="t-h2">
             <span className="italic">Infraestructura comercial</span> diseñada{" "}
             <br className="hidden md:block" />
             para tu industria.

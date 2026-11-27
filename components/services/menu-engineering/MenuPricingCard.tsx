@@ -39,15 +39,15 @@ export default function MenuPricingCard() {
           {plans.map((plan) => (
             <div key={plan.name} className="reveal-up">
               <LitCard as="article" className={`${glass} ${cardHover} h-full rounded-2xl p-7 md:p-9`}>
-                <h3 className="font-inter-display text-xl leading-snug font-medium md:text-2xl">{plan.name}</h3>
+                <h3 className="t-title">{plan.name}</h3>
                 {/* Starting price, shown small instead of a fixed price */}
-                <p className="mt-2 text-sm text-fg/80">
+                <p className="t-small mt-2 text-fg/80">
                   Desde <span className="font-medium text-accent">{plan.price}</span> {plan.period}
                 </p>
-                <p className="mt-5 text-xs tracking-wider text-fg/70 uppercase">Incluye</p>
+                <p className="t-caption mt-5 tracking-wider text-fg/70 uppercase">Incluye</p>
                 <ul className="mt-3 flex flex-col gap-3">
                   {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3 text-sm leading-relaxed text-fg/90 md:text-base">
+                    <li key={feature} className="t-small flex items-start gap-3 text-fg/90">
                       <Check size={18} aria-hidden className="mt-0.5 shrink-0 text-accent" />
                       {feature}
                     </li>
@@ -61,9 +61,9 @@ export default function MenuPricingCard() {
         <div className="reveal-up mt-6 flex flex-col items-center gap-6 rounded-3xl border border-accent/40 bg-accent/[0.08] p-8 text-center shadow-[0_0_60px_-20px_var(--accent-glow)] backdrop-blur-md md:flex-row md:gap-10 md:p-12 md:text-left">
           <ShieldCheck size={48} aria-hidden className="shrink-0 text-accent" />
           <div>
-            <p className="text-xs font-medium tracking-[0.18em] text-accent uppercase">Garantía risk-free</p>
-            <p className="font-inter-display mt-2 text-3xl font-medium tracking-[-0.03em] md:text-4xl">$0 de pago por adelantado</p>
-            <p className="mt-3 text-base leading-relaxed text-fg/90 md:text-lg">
+            <p className="t-caption font-medium tracking-[0.18em] text-accent uppercase">Garantía risk-free</p>
+            <p className="t-h2 mt-2">$0 de pago por adelantado</p>
+            <p className="t-body mt-3 text-fg/90">
               Primero procesamos el análisis. Abonás únicamente al momento de la entrega, y solo si la auditoría te
               aporta un valor claro.
             </p>

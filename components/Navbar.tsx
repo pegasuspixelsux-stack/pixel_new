@@ -40,8 +40,8 @@ export default function Navbar({ overHero = false }: { overHero?: boolean }) {
         <Link href="/" onClick={closeAll} className="flex items-center gap-2.5">
           <Feather size={18} strokeWidth={1.5} aria-hidden />
           <span className="flex items-baseline gap-1.5">
-            <span className="font-serif text-lg italic">{siteConfig.name.split(" ")[0]}</span>
-            <span className="text-[11px] font-medium uppercase tracking-[0.2em]">
+            <span className="font-inter-display text-[1.0625rem] font-semibold tracking-[-0.01em]">{siteConfig.name.split(" ")[0]}</span>
+            <span className="t-caption font-medium uppercase tracking-[0.2em]">
               {siteConfig.name.split(" ").slice(1).join(" ")}
             </span>
           </span>
@@ -70,7 +70,7 @@ export default function Navbar({ overHero = false }: { overHero?: boolean }) {
                     onClick={() => setOpenDropdown((current) => (current === item.label ? null : item.label))}
                     aria-expanded={openDropdown === item.label}
                     aria-haspopup="true"
-                    className={`flex items-center gap-1 text-sm font-medium transition-colors duration-200 ${linkTone}`}
+                    className={`flex items-center gap-1 t-caption font-medium transition-colors duration-200 ${linkTone}`}
                   >
                     {item.label}
                     <ChevronDown
@@ -99,7 +99,7 @@ export default function Navbar({ overHero = false }: { overHero?: boolean }) {
                   )}
                 </div>
               ) : (
-                <Link key={item.label} href={item.href} className={`text-sm font-medium transition-colors duration-200 ${linkTone}`}>
+                <Link key={item.label} href={item.href} className={`t-caption font-medium transition-colors duration-200 ${linkTone}`}>
                   {item.label}
                 </Link>
               ),
@@ -108,7 +108,7 @@ export default function Navbar({ overHero = false }: { overHero?: boolean }) {
 
           <a
             href="#contacto"
-            className={`hidden rounded-full border px-5 py-2 text-sm font-medium transition-[background-color,transform] duration-200 ease-out active:scale-[0.97] md:inline-flex ${
+            className={`hidden rounded-full border px-5 py-2 t-caption font-medium transition-[background-color,transform] duration-200 ease-out active:scale-[0.97] md:inline-flex ${
               overHero ? "border-fg/40 hover:bg-fg/5" : "border-fg/30 hover:bg-fg/10"
             }`}
           >
@@ -157,9 +157,9 @@ export default function Navbar({ overHero = false }: { overHero?: boolean }) {
                       <ul id={`mobile-section-${item.label}`} className="flex flex-col gap-3 border-l border-fg/15 pl-4">
                         {item.children.map((child) => (
                           <li key={child.href}>
-                            <Link href={child.href} onClick={closeAll} className={`block text-sm transition-colors duration-200 ${panelLinkTone}`}>
+                            <Link href={child.href} onClick={closeAll} className={`block t-caption font-medium transition-colors duration-200 ${panelLinkTone}`}>
                               {child.label}
-                              {child.description && <span className="mt-0.5 block text-xs text-fg/60">{child.description}</span>}
+                              {child.description && <span className="mt-0.5 block t-caption text-fg/60">{child.description}</span>}
                             </Link>
                           </li>
                         ))}
@@ -167,7 +167,7 @@ export default function Navbar({ overHero = false }: { overHero?: boolean }) {
                     )}
                   </>
                 ) : (
-                  <Link href={item.href} onClick={closeAll} className={`text-base font-medium transition-colors duration-200 ${panelLinkTone}`}>
+                  <Link href={item.href} onClick={closeAll} className={`t-small font-medium transition-colors duration-200 ${panelLinkTone}`}>
                     {item.label}
                   </Link>
                 )}
@@ -186,10 +186,10 @@ function DropdownLink({ item, onSelect }: { item: NavItem; onSelect: () => void 
       <Link
         href={item.href}
         onClick={onSelect}
-        className="block rounded-xl px-4 py-3 text-sm transition-colors duration-200 hover:bg-fg/10 focus-visible:bg-fg/10"
+        className="block rounded-xl px-4 py-3 t-small transition-colors duration-200 hover:bg-fg/10 focus-visible:bg-fg/10"
       >
         <span className="block font-medium">{item.label}</span>
-        {item.description && <span className="mt-0.5 block text-xs leading-snug text-fg/60">{item.description}</span>}
+        {item.description && <span className="mt-0.5 block t-caption text-fg/60">{item.description}</span>}
       </Link>
     </li>
   );

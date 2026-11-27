@@ -48,12 +48,12 @@ export default function About() {
             whileInView="show"
             viewport={viewport}
           >
-            <m.span variants={rise} className="mb-3 block text-xs font-medium tracking-widest text-yellow-500 uppercase">
+            <m.span variants={rise} className="t-caption mb-3 block font-medium tracking-widest text-yellow-500 uppercase">
               Quiénes Somos
             </m.span>
             <m.h2
               variants={rise}
-              className="mb-6 font-serif text-3xl leading-tight tracking-[-0.01em] lg:text-4xl"
+              className="t-h2 mb-6"
             >
               Tu Socio Tecnológico de Confianza.
             </m.h2>
@@ -75,9 +75,9 @@ export default function About() {
                 variants={rise}
                 className="rounded-xl border border-fg/10 bg-surface/70 p-6 backdrop-blur-md transition-colors duration-300 hover:border-fg/20"
               >
-                <div className="mb-4 font-mono text-sm text-yellow-500">[{String(index + 1).padStart(2, "0")}]</div>
-                <h3 className="mb-2 text-base font-medium">{pillar.title}</h3>
-                <p className="text-xs leading-relaxed text-fg/60">{pillar.description}</p>
+                <div className="t-small mb-4 font-mono text-yellow-500">[{String(index + 1).padStart(2, "0")}]</div>
+                <h3 className="t-title mb-2">{pillar.title}</h3>
+                <p className="t-caption text-fg/60">{pillar.description}</p>
               </m.div>
             ))}
           </m.div>

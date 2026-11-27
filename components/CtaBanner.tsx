@@ -47,15 +47,15 @@ export default function CtaBanner({
           className={`flex w-full flex-col items-center gap-10 rounded-3xl border px-8 transition-[border-color,box-shadow] duration-300 ease-out lit:border-accent/70 lit:shadow-[0_0_35px_var(--accent-glow)] py-14 text-center md:px-16 ${vars} ${themed ? "border-[var(--cta-fg)]/25 bg-[var(--cta-bg)] text-[var(--cta-fg)]" : "border-white/15 bg-[#000000] text-white"}`}
         >
           <div className="flex flex-col gap-4">
-            <h2 className="font-serif text-3xl leading-tight tracking-[-0.01em] lg:text-4xl">{heading}</h2>
-            <p className={`mx-auto max-w-xl text-sm leading-relaxed ${themed ? "text-[var(--cta-fg)]/75" : "text-white/60"}`}>{body}</p>
+            <h2 className="t-h2">{heading}</h2>
+            <p className={`t-body mx-auto max-w-xl ${themed ? "text-[var(--cta-fg)]/75" : "text-white/60"}`}>{body}</p>
           </div>
 
           <div className="flex w-full flex-col items-center gap-6">
             <div className="flex w-full flex-col justify-center gap-4 sm:w-auto sm:flex-row">
               <a
                 href={primaryHref}
-                className={`rounded-full px-8 py-3.5 text-center text-sm font-medium transition-[background-color,transform,box-shadow] duration-300 ease-out active:scale-[0.97] ${tone === "warm" ? "bg-accent text-space-indigo-950 hover:bg-neon-cyan-200 hover:shadow-[0_0_32px_var(--accent-glow)]" : themed ? "bg-[var(--cta-fg)] text-[var(--cta-bg)] hover:opacity-90 hover:shadow-[0_0_32px_var(--accent-glow)]" : "bg-white text-black hover:bg-white/90 hover:shadow-[0_0_32px_rgba(255,255,255,0.22)]"}`}
+                className={`t-small rounded-full px-8 py-3.5 text-center font-medium transition-[background-color,transform,box-shadow] duration-300 ease-out active:scale-[0.97] ${tone === "warm" ? "bg-accent text-space-indigo-950 hover:bg-neon-cyan-200 hover:shadow-[0_0_32px_var(--accent-glow)]" : themed ? "bg-[var(--cta-fg)] text-[var(--cta-bg)] hover:opacity-90 hover:shadow-[0_0_32px_var(--accent-glow)]" : "bg-white text-black hover:bg-white/90 hover:shadow-[0_0_32px_rgba(255,255,255,0.22)]"}`}
               >
                 {primaryLabel}
               </a>
@@ -63,14 +63,14 @@ export default function CtaBanner({
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex items-center justify-center gap-2 rounded-full border px-8 py-3.5 text-sm font-medium transition-[background-color,transform] duration-200 ease-out active:scale-[0.97] ${themed ? "border-[var(--cta-fg)]/50 text-[var(--cta-fg)] hover:bg-[var(--cta-fg)]/10" : "border-white/40 text-white hover:bg-white/10"}`}
+                className={`t-small flex items-center justify-center gap-2 rounded-full border px-8 py-3.5 font-medium transition-[background-color,transform] duration-200 ease-out active:scale-[0.97] ${themed ? "border-[var(--cta-fg)]/50 text-[var(--cta-fg)] hover:bg-[var(--cta-fg)]/10" : "border-white/40 text-white hover:bg-white/10"}`}
               >
                 <MessageCircle size={16} aria-hidden />
                 {secondaryLabel}
               </a>
             </div>
 
-            {note && <p className={`text-xs tracking-wider uppercase ${themed ? "text-[var(--cta-fg)]/60" : "text-white/50"}`}>{note}</p>}
+            {note && <p className={`t-caption tracking-wider uppercase ${themed ? "text-[var(--cta-fg)]/60" : "text-white/50"}`}>{note}</p>}
           </div>
         </m.div>
       </div>

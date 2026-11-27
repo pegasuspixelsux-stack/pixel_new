@@ -77,7 +77,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
     <dl className={`grid gap-8 border-t border-fg/10 pt-10 sm:grid-cols-3 sm:gap-6 ${sh ? "text-center" : "lg:col-span-2"}`}>
       {content.stats.map(({ value, text }) => (
         <div key={value} className="flex flex-col gap-2">
-          <dt className={`${figure} text-4xl text-accent md:text-5xl`}>{value}</dt>
+          <dt className={`${figure} text-[1.75rem] text-accent md:text-[2.25rem]`}>{value}</dt>
           <dd className={`max-w-xs ${subhead} text-fg/70 ${sh ? "mx-auto" : ""}`}>{text}</dd>
         </div>
       ))}
@@ -172,7 +172,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
               <ol className={`grid grid-cols-1 gap-6 lg:gap-8 ${steps.length === 4 ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
                 {steps.map((step, i) => (
                   <LitCard as="li" key={step.title} className={`flex flex-col gap-4 rounded-2xl p-6 lg:p-8 ${navy ? "border border-white/15 bg-surface text-white" : glass} ${cardHover}`}>
-                    <span className={`${figure} text-4xl text-accent`}>
+                    <span className={`${figure} text-[1.75rem] text-accent`}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     {step.role && (
@@ -206,7 +206,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
           <div className={`${container} grid items-center gap-12 ${sh ? "" : "lg:grid-cols-2 lg:gap-16"}`}>
             <div className={`flex flex-col gap-6 ${sh ? "mx-auto max-w-3xl items-center text-center" : ""} ${full ? "min-h-[calc(100svh-7.5rem)] justify-center md:min-h-[calc(100svh-9rem)] lg:min-h-0" : ""}`}>
               <span className={eyebrow}>{content.eyebrow}</span>
-              <h1 className="font-inter-display text-4xl leading-[1.05] font-medium tracking-[-0.03em] md:text-6xl">
+              <h1 className="t-h1">
                 {content.brand && <span className="mb-2 block text-accent">{content.brand}</span>}
                 {content.headline}
               </h1>
@@ -310,7 +310,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                     <h2 className={h2}>{feature.title}</h2>
                     <ul className="flex flex-col gap-3">
                       {feature.items.map((item) => (
-                        <li key={item} className={`flex items-start gap-3 ${body} text-fg/80`}>
+                        <li key={item} className={`flex items-start gap-3 ${subhead} text-fg/80`}>
                           <Check size={18} aria-hidden className="mt-1 shrink-0 text-accent" />
                           <span>{item}</span>
                         </li>
@@ -346,7 +346,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                 <h2 className={h2}>Problema resuelto, resultado comercial.</h2>
               </div>
               <div className="overflow-x-auto rounded-2xl border border-fg/15">
-                <table className={`w-full min-w-[34rem] border-collapse text-left ${body}`}>
+                <table className={`w-full min-w-[34rem] border-collapse text-left ${subhead}`}>
                   <caption className="sr-only">Problemas que resuelve la plataforma y el resultado comercial de cada uno</caption>
                   <thead>
                     <tr className="bg-fg/[0.06]">

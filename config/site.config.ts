@@ -14,7 +14,6 @@ export interface SiteConfig {
   contact: {
     email: string;
     phone: string;
-    usPhone: string;
     whatsapp: string;
   };
   assets: {
@@ -44,9 +43,9 @@ export const siteConfig: SiteConfig = {
   },
   contact: {
     email: "pegasus.pixels.ux@gmail.com",
+    // One number for calls and WhatsApp.
     phone: "+598 91 028 324",
-    usPhone: "+1 202 422 4760",
-    whatsapp: "+12024224760",
+    whatsapp: "+59891028324",
   },
   assets: {
     heroImage:

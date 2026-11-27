@@ -47,10 +47,10 @@ export default function ServicesSection() {
     <section id="servicios" className="relative scroll-mt-24 py-12 md:py-14 lg:py-16">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-6 lg:gap-14 lg:px-16">
         <div className="flex max-w-3xl flex-col gap-4">
-          <h2 className="font-inter-display text-4xl font-medium leading-tight tracking-[-0.03em] lg:text-5xl">
+          <h2 className="t-h2">
             Soluciones que impulsan<br className="hidden sm:block" /> el crecimiento de tu empresa.
           </h2>
-          <p className="max-w-2xl text-base leading-relaxed text-fg/70 md:text-lg">
+          <p className="t-body max-w-2xl text-fg/70">
             Acompañamos la evolución de tu negocio con infraestructura robusta, automatización de procesos y desarrollo web enfocado en la rentabilidad.
           </p>
         </div>
@@ -60,7 +60,7 @@ export default function ServicesSection() {
             <LitCard as="li" key={service.title} className={`flex w-[75vw] shrink-0 snap-start flex-col gap-5 rounded-2xl p-6 md:w-auto lg:p-8 ${glass} ${cardHover}`}>
               <span className="font-inter-display text-5xl leading-none font-medium tracking-[-0.03em] text-accent">{String(i + 1).padStart(2, "0")}</span>
               <div className="flex flex-col gap-2">
-                <h3 className="font-serif text-2xl leading-snug lg:text-3xl">{service.title}</h3>
+                <h3 className="t-title">{service.title}</h3>
                 <p className="leading-relaxed text-fg/70">{service.text}</p>
               </div>
               <ul className="flex flex-col gap-3 border-t border-fg/10 pt-5">

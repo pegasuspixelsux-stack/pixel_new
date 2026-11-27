@@ -39,12 +39,12 @@ export default async function PropertyDetailPage({
   return (
     <div className="flex min-h-screen w-full flex-col bg-canvas text-fg">
       <nav className="fixed top-0 right-0 left-0 z-50 flex items-center justify-between border-b border-fg/10 bg-canvas/80 px-6 py-4 backdrop-blur-md">
-        <Link href="/" className="font-serif text-xl italic">
+        <Link href="/" className="font-inter-display text-[1.0625rem] font-semibold tracking-[-0.01em]">
           {siteConfig.name}
         </Link>
         <Link
           href="/properties"
-          className="inline-flex items-center gap-2 text-xs font-medium tracking-wider text-fg/60 uppercase transition-colors duration-200 hover:text-fg"
+          className="t-caption inline-flex items-center gap-2 font-medium tracking-wider text-fg/60 uppercase transition-colors duration-200 hover:text-fg"
         >
           <ArrowLeft size={14} aria-hidden />
           Volver al catálogo
@@ -54,19 +54,19 @@ export default async function PropertyDetailPage({
       <PropertyGallery images={property.images} alt={property.name}>
         <div className="absolute inset-x-0 bottom-8 z-20 mx-auto w-full max-w-[1440px] px-6 text-white md:px-12">
         <div className="max-w-2xl">
-          <span className="mb-3 inline-block rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-xs tracking-widest text-white/80 uppercase backdrop-blur-md">
+          <span className="t-caption mb-3 inline-block rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono tracking-widest text-white/80 uppercase backdrop-blur-md">
             {property.area}
           </span>
-          <h1 className="mb-3 font-serif text-4xl leading-tight font-normal lg:text-6xl">
+          <h1 className="t-h1 mb-3">
             {property.name}
           </h1>
           <div className="mb-3 flex flex-wrap items-center gap-3">
-            <span className="font-serif text-2xl">{formatPrice(property.price)}</span>
-            <span className={`rounded-full px-3 py-1 text-xs font-medium ${badgeTone[property.status]}`}>
+            <span className="t-h3">{formatPrice(property.price)}</span>
+            <span className={`t-caption rounded-full px-3 py-1 font-medium ${badgeTone[property.status]}`}>
               {badgeLabel(property)}
             </span>
           </div>
-          <p className="flex items-center gap-1.5 text-xs text-white/70">
+          <p className="t-caption flex items-center gap-1.5 text-white/70">
             <MapPin size={14} aria-hidden />
             {property.location}
           </p>
@@ -82,8 +82,8 @@ export default async function PropertyDetailPage({
                 <Icon size={20} strokeWidth={1.5} aria-hidden />
               </div>
               <div className="flex flex-col">
-                <span className="font-mono text-xs tracking-wider text-fg/50 uppercase">{label}</span>
-                <span className="text-sm font-semibold">{value}</span>
+                <span className="t-caption font-mono tracking-wider text-fg/50 uppercase">{label}</span>
+                <span className="t-small font-semibold">{value}</span>
               </div>
             </div>
           ))}
@@ -92,19 +92,19 @@ export default async function PropertyDetailPage({
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
           <div className="flex flex-col gap-16 lg:col-span-2">
             <section className="flex flex-col gap-6">
-              <h2 className="font-serif text-3xl">Descripción de la Propiedad</h2>
+              <h2 className="t-h2">Descripción de la Propiedad</h2>
               {property.description.map((paragraph) => (
-                <p key={paragraph.slice(0, 32)} className="max-w-prose text-base leading-relaxed text-fg/70">
+                <p key={paragraph.slice(0, 32)} className="t-body max-w-prose text-fg/70">
                   {paragraph}
                 </p>
               ))}
             </section>
 
             <section className="flex flex-col gap-6">
-              <h2 className="font-serif text-3xl">Características y Amenities</h2>
+              <h2 className="t-h2">Características y Amenities</h2>
               <ul className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
                 {property.amenities.map((amenity) => (
-                  <li key={amenity} className="flex items-center gap-3 border-b border-fg/10 pb-4 text-sm text-fg/80">
+                  <li key={amenity} className="t-small flex items-center gap-3 border-b border-fg/10 pb-4 text-fg/80">
                     <Check size={14} aria-hidden className="shrink-0" />
                     {amenity}
                   </li>
@@ -113,12 +113,12 @@ export default async function PropertyDetailPage({
             </section>
 
             <section className="flex flex-col gap-6">
-              <h2 className="font-serif text-3xl">Ubicación y Entorno</h2>
-              <p className="flex items-center gap-2 text-sm text-fg/70">
+              <h2 className="t-h2">Ubicación y Entorno</h2>
+              <p className="t-small flex items-center gap-2 text-fg/70">
                 <MapPin size={16} aria-hidden />
                 {property.location}
               </p>
-              <p className="text-sm text-fg/50">
+              <p className="t-small text-fg/50">
                 El mapa y las distancias a puntos de interés se publicarán cuando estén confirmadas las coordenadas de la propiedad.
               </p>
             </section>

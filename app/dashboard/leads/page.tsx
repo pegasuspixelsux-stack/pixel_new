@@ -17,6 +17,10 @@ const typeLabels: Record<string, string> = {
   oikos: "Plataforma Oikos (Inmobiliaria)",
   nomos: "Plataforma Nomos (Corporativo)",
   custom: "Desarrollo Web & Sistemas a Medida",
+  // Current contact form options (the entries above stay for leads sent with older versions of the form).
+  "merkado-b2b": "Merkado B2B (Distribuidoras y Mayoristas)",
+  merkado: "Plataforma Merkado (Catálogos)",
+  nauta: "Plataforma Nauta (Náutica)",
 };
 
 const dateFormat = new Intl.DateTimeFormat("es", { dateStyle: "medium", timeStyle: "short" });

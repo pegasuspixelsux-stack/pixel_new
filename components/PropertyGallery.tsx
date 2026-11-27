@@ -57,7 +57,7 @@ export default function PropertyGallery({ images, alt, children }: PropertyGalle
         {children}
 
         <div className="absolute right-6 bottom-6 z-20 flex items-center gap-3">
-          <span className="rounded-full border border-white/15 bg-black/50 px-3 py-1.5 font-mono text-xs text-white backdrop-blur-md">
+          <span className="t-caption rounded-full border border-white/15 bg-black/50 px-3 py-1.5 font-mono text-white backdrop-blur-md">
             {counter}
           </span>
           <button
@@ -115,7 +115,7 @@ export default function PropertyGallery({ images, alt, children }: PropertyGalle
             >
               <X size={18} aria-hidden />
             </button>
-            <span className="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-xs text-white/70">
+            <span className="t-caption absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-white/70">
               {counter}
             </span>
           </m.div>

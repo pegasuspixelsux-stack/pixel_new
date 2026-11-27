@@ -45,7 +45,7 @@ const platforms: Platform[] = [
     subtitle: "Plataforma de Gestión para Concesionarios",
     text: "Gestión integral de inventario vehicular y embudo de prospectos para automotoras. Publicá unidades con fichas completas, filtrá compradores por intención real y ordená el seguimiento comercial desde un solo tablero.",
     image: "/plataformas/dealio.webp",
-    alt: "Dealio con el tema Aero: inventario de autos usados con kilometraje, transmisión y precio, panel de consultas con su estado, y en el celular la ficha de un auto con la consulta enviada",
+    alt: "Dealio en Tu Próximo Auto: inventario de autos usados con fotos, año, combustible, kilometraje y precio, y en el celular la ficha de una Volkswagen Amarok con cuotas de financiación",
     href: "/dealio",
   },
 ];
@@ -55,9 +55,9 @@ export default function ProductsSection() {
     <section id="plataformas" className="relative scroll-mt-24 py-12 md:py-14 lg:py-16">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-6 lg:gap-14 lg:px-16">
         <div className="flex max-w-3xl flex-col gap-4">
-          <span className="block text-xs font-medium tracking-widest text-accent uppercase">Plataformas especializadas</span>
-          <h2 className="font-inter-display text-[2.1375rem] font-medium leading-[1] tracking-[-0.03em] lg:text-[2.85rem]">Sistemas comerciales diseñados para cada industria.</h2>
-          <p className="max-w-2xl text-base leading-relaxed text-fg/70 md:text-lg">
+          <span className="t-caption block font-medium tracking-widest text-accent uppercase">Plataformas especializadas</span>
+          <h2 className="t-h2">Sistemas comerciales diseñados para cada industria.</h2>
+          <p className="t-body max-w-2xl text-fg/70">
             Tres plataformas probadas, cada una operando sobre su propia base de datos independiente, con captura estructurada de operaciones y puesta en marcha directa para Latinoamérica y Estados Unidos.
           </p>
         </div>
@@ -74,19 +74,19 @@ export default function ProductsSection() {
               <div className="relative aspect-[4/3] w-full">
                 <Image src={p.image} alt={p.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 100vw, 82vw" quality={75} className="object-cover" />
                 {p.featured && (
-                  <span className="absolute bottom-3 left-4 rounded-full bg-accent px-3 py-1 text-[11px] font-semibold tracking-widest text-bright-lemon-950 uppercase">
+                  <span className="absolute bottom-3 left-4 rounded-full bg-accent px-3 py-1 t-caption font-semibold tracking-widest text-bright-lemon-950 uppercase">
                     Plataforma principal
                   </span>
                 )}
               </div>
               <div className="flex flex-1 flex-col gap-4 p-6 lg:p-8">
-                <span className="self-start rounded-full border border-fg/15 px-3 py-1 text-xs font-medium text-fg/70">{p.tag}</span>
+                <span className="t-caption self-start rounded-full border border-fg/15 px-3 py-1 font-medium text-fg/70">{p.tag}</span>
                 <div className="flex flex-col gap-2">
-                  <h3 className="font-inter-display text-4xl leading-none font-medium tracking-[-0.03em] text-accent">{p.name}</h3>
-                  <p className="text-lg leading-snug font-medium text-fg/90">{p.subtitle}</p>
+                  <h3 className="t-h3 text-accent">{p.name}</h3>
+                  <p className="t-body font-medium text-fg/90">{p.subtitle}</p>
                 </div>
                 <p className="leading-relaxed text-fg/70">{p.text}</p>
-                <Link href={p.href} className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-medium text-accent transition-[gap] duration-200 hover:gap-2.5">
+                <Link href={p.href} className="t-small mt-auto inline-flex items-center gap-1.5 pt-2 font-medium text-accent transition-[gap] duration-200 hover:gap-2.5">
                   Explorar {p.name}
                   <ArrowRight size={16} aria-hidden />
                 </Link>

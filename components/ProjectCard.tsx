@@ -25,29 +25,29 @@ export default function ProjectCard({ project, index }: { project: Project; inde
 
       {index !== undefined && (
         <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between">
-          <span className="rounded-md border border-slate-700/60 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">
+          <span className="t-caption rounded-md border border-slate-700/60 bg-slate-900/80 px-2.5 py-1 font-mono text-slate-300">
             {String(index + 1).padStart(2, "0")}
           </span>
         </div>
       )}
 
       <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end gap-3 p-6 md:p-8">
-        <p className="font-mono text-xs font-semibold tracking-wider text-blue-300 uppercase">
+        <p className="t-caption font-mono font-semibold tracking-wider text-blue-300 uppercase">
           {project.category} · {project.client}
         </p>
-        <h3 className="text-xl leading-tight font-bold text-white md:text-2xl">{project.title}</h3>
-        <p className="line-clamp-2 text-xs leading-relaxed text-slate-200 md:text-sm">{project.summary}</p>
+        <h3 className="t-title text-white">{project.title}</h3>
+        <p className="t-caption line-clamp-2 text-slate-200">{project.summary}</p>
 
         <ul className="flex flex-col gap-1.5">
           {project.deliverables.slice(0, CARD_DELIVERABLES).map((item) => (
-            <li key={item} className="flex items-center gap-2.5 text-xs text-slate-200">
+            <li key={item} className="t-caption flex items-center gap-2.5 text-slate-200">
               <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-300" />
               {item}
             </li>
           ))}
         </ul>
 
-        <span className="mt-1 flex items-center justify-between border-t border-slate-700/60 pt-3 text-sm font-medium text-white">
+        <span className="t-small mt-1 flex items-center justify-between border-t border-slate-700/60 pt-3 font-medium text-white">
           Ver Caso
           <ArrowRight size={14} aria-hidden />
         </span>

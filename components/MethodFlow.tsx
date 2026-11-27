@@ -42,13 +42,13 @@ export default function MethodFlow() {
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
           className="flex flex-col gap-6"
         >
-          <m.span variants={rise} className="block text-xs font-medium tracking-widest text-accent uppercase">
+          <m.span variants={rise} className="t-caption block font-medium tracking-widest text-accent uppercase">
             Proceso y metodología
           </m.span>
-          <m.h2 variants={rise} className="font-inter-display text-4xl font-medium leading-tight tracking-[-0.03em] lg:text-5xl">
+          <m.h2 variants={rise} className="t-h2">
             Un flujo estandarizado para transformar tu operación digital.
           </m.h2>
-          <m.p variants={rise} className="max-w-xl text-base leading-relaxed text-fg/70 md:text-lg">
+          <m.p variants={rise} className="t-body max-w-xl text-fg/70">
             Desplegamos un método paso a paso que minimiza la fricción, asegura la adopción de tu equipo y deja tu
             infraestructura funcionando bajo un mismo estándar desde el primer día.
           </m.p>
@@ -74,7 +74,7 @@ export default function MethodFlow() {
                 >
                   {step.number}
                 </span>
-                <h3 className="text-base font-medium">{step.title}</h3>
+                <h3 className="t-title">{step.title}</h3>
               </li>
             );
           })}
