@@ -11,8 +11,12 @@ const solutions: { label: string; href: string; file?: boolean }[] = [
   // Promo videos open their player page (config/videos.ts), which links back to the landing page after playing.
   { label: "Merkado B2B — Video", href: "/videos/merkado-b2b" },
   { label: "Merkado — Video", href: "/videos/merkado" },
+  { label: "Dealio — Video", href: "/videos/dealio" },
+  { label: "Oikos — Video", href: "/videos/oikos" },
+  { label: "Nostos — Video", href: "/videos/nostos" },
   { label: "Dealio — Automotriz", href: "/dealio" },
   { label: "Oikos — Inmobiliario", href: "/oikos" },
+  { label: "Nostos — Alquileres", href: "/nostos" },
   { label: "Merkado — Catálogos", href: "/merkado" },
   { label: "Nauta — Náutica", href: "/proyectos/nauta-pde-directorio" },
   { label: "Consultoría Tecnológica", href: "/#servicios" },

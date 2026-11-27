@@ -204,6 +204,7 @@ export default function Contact() {
                       <option value="merkado-b2b">Merkado B2B (Distribuidoras y Mayoristas)</option>
                       <option value="dealio">Plataforma Dealio (Automotriz)</option>
                       <option value="oikos">Plataforma Oikos (Inmobiliaria)</option>
+                      <option value="nostos">Plataforma Nostos (Alquileres)</option>
                       <option value="merkado">Plataforma Merkado (Catálogos)</option>
                       <option value="nauta">Plataforma Nauta (Náutica)</option>
                       <option value="other">Otro / Consulta general</option>

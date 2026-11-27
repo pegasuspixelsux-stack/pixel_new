@@ -16,6 +16,23 @@ export const palettes = {
     bg: "#1a0609", glowA: "rgba(168, 38, 60, 0.55)", glowA2: "rgba(110, 22, 38, 0.24)", glowB: "rgba(214, 96, 110, 0.32)", glowB2: "rgba(150, 50, 64, 0.15)",
     center: "rgba(18, 3, 6, 0.85)", center2: "rgba(18, 3, 6, 0.5)", text: "#fdf2f3", textMuted: "rgba(253, 242, 243, 0.74)", accent: "#ffd2b8", accentRgb: "255, 210, 184",
   },
+  // Dealio page (app/globals.css .theme-dealio): black base, deep blue glows, orange accent.
+  dealio: {
+    bg: "#04060b", glowA: "rgba(30, 90, 220, 0.5)", glowA2: "rgba(18, 50, 140, 0.22)", glowB: "rgba(60, 140, 255, 0.3)", glowB2: "rgba(30, 80, 180, 0.14)",
+    center: "rgba(2, 3, 7, 0.9)", center2: "rgba(2, 3, 7, 0.55)", text: "#f4f6fa", textMuted: "rgba(244, 246, 250, 0.74)", accent: "#ff8a3d", accentRgb: "255, 138, 61",
+  },
+  // Oikos page (app/globals.css .theme-oikos): warm charcoal base, stone glows, champagne-gold accent.
+  oikos: {
+    bg: "#121214", glowA: "rgba(150, 132, 104, 0.45)", glowA2: "rgba(96, 84, 66, 0.2)", glowB: "rgba(214, 186, 130, 0.28)", glowB2: "rgba(140, 118, 80, 0.12)",
+    center: "rgba(10, 10, 12, 0.88)", center2: "rgba(10, 10, 12, 0.5)", text: "#f5f2ec", textMuted: "rgba(245, 242, 236, 0.74)", accent: "#e6c88a", accentRgb: "230, 200, 138",
+  },
+  // Nostos page (app/globals.css .theme-nostos): the only light palette. Ivory base, turquoise and coral corner
+  // glows, dark ink text, deep teal accent with white text on it.
+  nostos: {
+    bg: "#fbf7ef", glowA: "rgba(120, 206, 214, 0.5)", glowA2: "rgba(150, 216, 222, 0.18)", glowB: "rgba(244, 170, 140, 0.4)", glowB2: "rgba(246, 196, 170, 0.16)",
+    center: "rgba(251, 247, 239, 0.6)", center2: "rgba(251, 247, 239, 0.25)", text: "#14232b", textMuted: "rgba(20, 35, 43, 0.72)", accent: "#0f7c87", accentRgb: "15, 124, 135",
+    onAccent: "#ffffff", line: "rgba(20, 35, 43, 0.25)",
+  },
 } as const;
 export type Palette = (typeof palettes)[keyof typeof palettes];
 
@@ -24,6 +41,8 @@ export const paletteVars = (p: Palette) =>
   ({
     "--p-bg": p.bg, "--p-glow-a": p.glowA, "--p-glow-a2": p.glowA2, "--p-glow-b": p.glowB, "--p-glow-b2": p.glowB2,
     "--p-center": p.center, "--p-center2": p.center2, "--p-text": p.text, "--p-text-muted": p.textMuted, "--p-accent": p.accent, "--p-accent-rgb": p.accentRgb,
+    // Optional: text on the accent (default the app ink) and outline color for chips (default white 30%).
+    "--p-on-accent": "onAccent" in p ? p.onAccent : "#161320", "--p-line": "line" in p ? p.line : "rgba(255,255,255,0.3)",
   }) as React.CSSProperties;
 
 /** Accent with alpha, from the palette's RGB triplet (works inside any CSS color). */

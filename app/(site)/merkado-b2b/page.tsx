@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { ClipboardCheck, Clock, MapPin, Receipt, Repeat, Tags } from "lucide-react";
 import ProductLanding, { type ProductLandingContent } from "@/components/ProductLanding";
-import { siteConfig } from "@/config/site.config";
-
-const whatsappHref = `https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}`;
 
 export const metadata: Metadata = {
   title: "Merkado B2B | Portal de pedidos diarios para distribuidoras y mayoristas | Pegasus Pixels",
@@ -39,7 +36,9 @@ const content: ProductLandingContent = {
   headline: "Pedidos diarios sin llamadas, audios ni transcripción manual.",
   subheadline:
     "Sus clientes comerciales piden desde el celular o la computadora con su catálogo y sus precios. Usted recibe cada pedido completo y listo para preparar.",
-  secondaryCta: { label: "Hablar por WhatsApp", href: whatsappHref, external: true },
+  // Second hero button: full-screen video on phones, the player page on desktop (config/videos.ts). WhatsApp stays
+  // in the closing CTA and contact.
+  secondaryCta: { label: "▶ Ver video", href: "/videos/merkado-b2b", video: "/video/merkado-b2b-promo-v2.mp4" },
   heroPlaceholder: "Panel de pedidos de Merkado B2B en escritorio y catálogo del cliente en el celular",
   // Code-rendered mockups: scripts/mockups/merkado-b2b/*.html -> public/merkado-b2b/*.webp (npm run mockups -- merkado-b2b; filenames carry the version, see MERKADO_VERSION).
   heroImage: "/merkado-b2b/hero-v2.webp",

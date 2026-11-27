@@ -19,12 +19,19 @@ const MERKADO_VERSION = "v2";
 const merkado = (name, width, height) => ({ group: "merkado-b2b", name, file: `${name}-${MERKADO_VERSION}`, dir: "merkado-b2b", out: "merkado-b2b", width, height, transparent: true });
 // Merkado (restaurants) page: scenes live next to the B2B ones (shared screens.js and photos), output to public/merkado.
 const retail = (name, width, height) => ({ group: "merkado-retail", name, file: `${name}-v1`, dir: "merkado-b2b", out: "merkado", width, height, transparent: true });
+// Dealio (car dealers) page: same shared screens.js and photos, output to public/dealio.
+const dealio = (name, width, height) => ({ group: "dealio-page", name, file: `${name}-v1`, dir: "merkado-b2b", out: "dealio", width, height, transparent: true });
+// Oikos (real estate) page: shared screens.js and photos, output to public/oikos.
+const oikos = (name, width, height) => ({ group: "oikos-page", name, file: `${name}-v1`, dir: "merkado-b2b", out: "oikos", width, height, transparent: true });
+// Nostos (coastal rentals) page: shared screens.js and photos, output to public/nostos.
+const nostos = (name, width, height) => ({ group: "nostos-page", name, file: `${name}-v1`, dir: "merkado-b2b", out: "nostos", width, height, transparent: true });
 const plataformas = (name) => ({ group: "plataformas", name, dir: "", out: "plataformas", width: 560, height: 420, transparent: false });
 
 const scenes = [
   plataformas("fresco"),
   plataformas("merkadob2b"), // home card for Merkado B2B (the Fresco scene with the Merkado B2B name)
   plataformas("dealio"),
+  plataformas("dealio-v2"), // home card v2: coded dealer catalog with car photos
   plataformas("oikos"),
   merkado("hero", 560, 560),
   merkado("pillar-catalogo", 240, 478),
@@ -42,6 +49,18 @@ const scenes = [
   retail("merkado-burger", 240, 478),
   retail("merkado-pizza", 240, 478),
   retail("merkado-pastas", 240, 478),
+  dealio("dealio-hero", 560, 560),
+  dealio("dealio-suv", 240, 478),
+  dealio("dealio-sedan", 240, 478),
+  dealio("dealio-pickup", 240, 478),
+  oikos("oikos-hero", 560, 560),
+  oikos("oikos-apto", 240, 478),
+  oikos("oikos-casa", 240, 478),
+  oikos("oikos-desarrollo", 240, 478),
+  nostos("nostos-hero", 560, 560),
+  nostos("nostos-pde", 240, 478),
+  nostos("nostos-canelones", 240, 478),
+  nostos("nostos-rocha", 240, 478),
 ];
 
 const args = process.argv.slice(2);

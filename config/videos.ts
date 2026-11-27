@@ -25,6 +25,27 @@ export const promoVideos: PromoVideo[] = [
     src: "/video/merkado-promo-v1.mp4",
     themeClass: "theme-merkado",
   },
+  {
+    slug: "dealio",
+    title: "Dealio",
+    landing: { href: "/dealio", label: "Dealio" },
+    src: "/video/dealio-promo-v1.mp4",
+    themeClass: "theme-dealio",
+  },
+  {
+    slug: "oikos",
+    title: "Oikos",
+    landing: { href: "/oikos", label: "Oikos" },
+    src: "/video/oikos-promo-v1.mp4",
+    themeClass: "theme-oikos",
+  },
+  {
+    slug: "nostos",
+    title: "Nostos",
+    landing: { href: "/nostos", label: "Nostos" },
+    src: "/video/nostos-promo-v1.mp4",
+    themeClass: "theme-nostos",
+  },
 ];
 
 export const getPromoVideo = (slug: string) => promoVideos.find((v) => v.slug === slug);

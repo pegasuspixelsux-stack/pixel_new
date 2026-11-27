@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import { Clock, MapPin, MessageSquareOff, Repeat, Smartphone, Sparkles } from "lucide-react";
 import ProductLanding, { type ProductLandingContent } from "@/components/ProductLanding";
-import { siteConfig } from "@/config/site.config";
 
 // Merkado (always with K): online ordering for restaurants and neighborhood shops (pizzerías, hamburgueserías,
 // pastas, rotiserías, sushi, cafeterías, minimercados). Same structure as the Merkado B2B page, in a wine/bordó theme.
-const whatsappHref = `https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}`;
-
 const description =
   "Pedidos online para locales gastronómicos y comercios de cercanía: catálogo con fotos y precios, pedidos rápidos desde el celular y acompañamiento local en Punta del Este.";
 
@@ -40,7 +37,9 @@ const content: ProductLandingContent = {
   headline: "Pedidos rápidos para su local, sin llamadas ni audios.",
   subheadline:
     "Sus clientes eligen del catálogo con fotos y precios, desde el celular o la computadora, y envían el pedido listo. Usted lo recibe completo y ordenado.",
-  secondaryCta: { label: "Hablar por WhatsApp", href: whatsappHref, external: true },
+  // Second hero button: full-screen video on phones, the player page on desktop (config/videos.ts). WhatsApp stays
+  // in the closing CTA and contact.
+  secondaryCta: { label: "▶ Ver video", href: "/videos/merkado", video: "/video/merkado-promo-v1.mp4" },
   heroPlaceholder: "Catálogos de Merkado en el celular: una hamburguesería y una pizzería con sus ofertas y productos",
   // Code-rendered mockups: scripts/mockups/merkado-b2b/merkado-*.html -> public/merkado/*.webp (npm run mockups -- merkado-retail).
   heroImage: "/merkado/merkado-hero-v1.webp",

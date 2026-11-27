@@ -197,6 +197,81 @@ const desktops = {
 // Example storefronts (examples section): one catalog per line of business, each with its own color and logo.
 // Fictional businesses and prices.
 const stores = {
+  // Nostos (coastal rentals): a rental agency in Punta del Este, one in Canelones, and an individual owner in Rocha.
+  rentPde: {
+    name: "Brisa Alquileres", tag: "Punta del Este", color: "#0f8a96", soft: "#d8f1f3", logo: "🏖️", screen: undefined,
+    search: "Zona, fechas, huéspedes…",
+    hero: { kicker: "Temporada · Punta del Este", title: "Casa de verano frente al mar", deal: "US$ 320/noche", sub: "8 huéspedes · mín. 7 noches" },
+    photo: "coast-hero-casa",
+    words: { cta: "Consultar fechas", list: "Disponibles", cart: "♡", add: "→" },
+    products: [["prop-casa-piscina", "Casa con piscina", "Pinares · 8 huésp.", "US$ 280/n"], ["prop-villa", "Casa en La Barra", "6 huésp. · 3 dorm.", "US$ 240/n"], ["coast-living", "Apartamento Brava", "4 huésp. · 2 dorm.", "US$ 150/n"], ["coast-dormitorio", "Loft Península", "2 huésp. · 1 dorm.", "US$ 95/n"]],
+  },
+  rentCanelones: {
+    name: "Costa Atlántida", tag: "Canelones", color: "#2c5d7c", soft: "#dce8f0", logo: "🌊", screen: "sand",
+    search: "Balneario, fechas, huéspedes…",
+    hero: { kicker: "Escapada de temporada", title: "Apartamento con vista al mar", deal: "US$ 110/noche", sub: "Atlántida · 4 huéspedes" },
+    photo: "coast-hero-apto",
+    words: { cta: "Consultar fechas", list: "Disponibles", cart: "♡", add: "→" },
+    products: [["coast-balcon", "Apto. Parque del Plata", "4 huésp. · balcón", "US$ 90/n"], ["coast-dormitorio-2", "Apto. La Floresta", "2 huésp. · 1 dorm.", "US$ 70/n"], ["coast-living", "Apto. Atlántida", "5 huésp. · 2 dorm.", "US$ 120/n"], ["coast-playa", "Casa en Las Toscas", "6 huésp. · a la playa", "US$ 140/n"]],
+  },
+  rentRocha: {
+    name: "Cabaña Mar de Fondo", tag: "Rocha · propietario", color: "#d0643f", soft: "#fbe4da", logo: "🌾", screen: undefined,
+    search: "Fechas y huéspedes…",
+    hero: { kicker: "Propietario · La Pedrera", title: "Cabaña entre dunas", deal: "US$ 85/noche", sub: "4 huéspedes · a 200 m del mar" },
+    photo: "coast-hero-cabana",
+    words: { cta: "Consultar fechas", list: "Disponibles", cart: "♡", add: "→" },
+    products: [["coast-dunas", "El entorno", "Dunas y playa", "a 200 m"], ["coast-dormitorio", "Dormitorio", "Cama doble", "2 huésp."], ["coast-casitas", "La cabaña", "Madera · deck", "4 huésp."], ["coast-playa", "Playa La Pedrera", "Temporada", "ene–mar"]],
+  },
+  // Oikos (real estate): fictional agencies in Punta del Este, prices in US dollars.
+  propApto: {
+    name: "Mansa Propiedades", tag: "Apartamentos", color: "#b08a3e", soft: "#f4ead3", logo: "🌊", screen: "charcoal",
+    search: "Zona, dormitorios, precio…",
+    hero: { kicker: "Vista al mar", title: "Apartamento 3 dorm.", deal: "US$ 385.000", sub: "Playa Mansa · 120 m²" },
+    photo: "prop-hero-apto",
+    words: { cta: "Consultar", list: "Propiedades destacadas", cart: "♡", add: "→" },
+    products: [["prop-living", "Apartamento 2 dorm.", "Península · 85 m²", "US$ 245.000"], ["prop-edificio", "Monoambiente", "Aidy Grill · 42 m²", "US$ 118.000"], ["prop-living-moderno", "Penthouse 4 dorm.", "Brava · 210 m²", "US$ 690.000"], ["prop-estar", "Apartamento 1 dorm.", "Roosevelt · 55 m²", "US$ 139.000"]],
+  },
+  propCasa: {
+    name: "Lomas Inmobiliaria", tag: "Casas", color: "#2f5d50", soft: "#dfeae6", logo: "🏡", screen: undefined,
+    search: "Barrio, dormitorios, precio…",
+    hero: { kicker: "Venta", title: "Residencia con piscina", deal: "US$ 890.000", sub: "Pinares · 4 dorm. · 380 m²" },
+    photo: "prop-hero-casa",
+    words: { cta: "Consultar", list: "Propiedades destacadas", cart: "♡", add: "→" },
+    products: [["prop-casa-piscina", "Casa 4 dorm.", "Lugano · 320 m²", "US$ 980.000"], ["prop-casa-arbol", "Casa 3 dorm.", "Beverly Hills · 240 m²", "US$ 640.000"], ["prop-casa-noche", "Casa de diseño", "Punta Ballena · 280 m²", "US$ 890.000"], ["prop-casa-ladrillo", "Casa 3 dorm.", "Cantegril · 190 m²", "US$ 425.000"]],
+  },
+  propDesarrollo: {
+    name: "Faro Desarrollos", tag: "Desarrollos", color: "#b08a3e", soft: "#f4ead3", logo: "🏗️", screen: "stone",
+    search: "Proyecto, zona, entrega…",
+    hero: { kicker: "En pozo · desde", title: "Torre Faro", deal: "US$ 169.000", sub: "Entrega 2028 · financiación" },
+    photo: "prop-hero-desarrollo",
+    words: { cta: "Consultar", list: "Propiedades destacadas", cart: "♡", add: "→" },
+    products: [["prop-edificio", "Torre Faro", "Desde · 1 a 3 dorm.", "US$ 169.000"], ["prop-villa", "Villas del Este", "Desde · casas 2027", "US$ 420.000"], ["prop-apto-piscina", "Altos de Brava", "Desde · amenities", "US$ 210.000"], ["prop-living-moderno", "Bahía Lofts", "Desde · lofts 2027", "US$ 135.000"]],
+  },
+  // Dealio (car dealers): fictional dealers, prices in US dollars. Words differ from food stores (t.words).
+  autosSuv: {
+    name: "Andes Autos", tag: "SUV y camionetas", color: "#ff7a1a", soft: "#ffe9d6", logo: "🚙", screen: "black",
+    search: "Buscar marca, modelo, año…",
+    hero: { kicker: "Unidad destacada", title: "SUV 4x4 2022", deal: "US$ 34.900", sub: "Financiación en 36 cuotas" },
+    photo: "car-hero-suv",
+    words: { cta: "Consultar", list: "Unidades destacadas", cart: "♡", add: "→" },
+    products: [["car-suv", "SUV automática", "2021 · 48.000 km", "US$ 31.500"], ["car-crossover", "Crossover 1.6", "2020 · 62.000 km", "US$ 21.900"], ["car-pickup", "Pick-up doble cabina", "2019 · 85.000 km", "US$ 29.800"], ["car-sedan", "Sedán full", "2022 · 31.000 km", "US$ 24.500"]],
+  },
+  autosSedan: {
+    name: "Punta Motors", tag: "Sedanes y compactos", color: "#1f6fff", soft: "#dce8ff", logo: "🚗", screen: undefined,
+    search: "Buscar marca, modelo, año…",
+    hero: { kicker: "Oportunidad", title: "Sedán automático 2021", deal: "US$ 22.400", sub: "Recibimos su usado" },
+    photo: "car-hero-sedan",
+    words: { cta: "Consultar", list: "Unidades destacadas", cart: "♡", add: "→" },
+    products: [["car-sedan", "Sedán full", "2022 · 31.000 km", "US$ 24.500"], ["car-hatch", "Compacto 5 puertas", "2021 · 40.000 km", "US$ 18.900"], ["car-crossover", "Crossover 1.6", "2020 · 62.000 km", "US$ 21.900"], ["car-suv", "SUV automática", "2021 · 48.000 km", "US$ 31.500"]],
+  },
+  autosPickup: {
+    name: "Campo Utilitarios", tag: "Pick-ups y utilitarios", color: "#ff7a1a", soft: "#ffe9d6", logo: "🚚", screen: "lightBlue",
+    search: "Buscar pick-ups, furgones…",
+    hero: { kicker: "Lista para trabajar", title: "Pick-up 4x4 diésel", deal: "US$ 29.800", sub: "Entrega inmediata" },
+    photo: "car-hero-pickup",
+    words: { cta: "Consultar", list: "Unidades destacadas", cart: "♡", add: "→" },
+    products: [["car-van", "Furgón de carga", "2020 · 70.000 km", "US$ 19.900"], ["car-suv-white", "SUV 7 asientos", "2021 · 55.000 km", "US$ 36.500"], ["car-hatch", "Compacto 5 puertas", "2021 · 40.000 km", "US$ 18.900"], ["car-sedan-beige", "Sedán familiar", "2018 · 98.000 km", "US$ 13.900"]],
+  },
   // Merkado (restaurants): fictional places, prices in Uruguayan pesos.
   burger: {
     name: "La Brasa Burgers", tag: "Hamburguesas", color: "#e8871e", soft: "#fdebd6", logo: "🍔", screen: undefined,
@@ -251,10 +326,15 @@ const storefront = (key) => {
     darkGreen: { bg: "#0f2a1b", text: "#f2fbf5", muted: "#9cc3ab", tile: "#15361f", line: "#24503a", soft: "#1d4430", accent: "#5fd38a" },
     lightBlue: { bg: "#c6e6f8", text: "var(--ink)", muted: "#45677f", tile: "#ffffff", line: "#a6d3ee", soft: "#d7eefb", accent: "#11679a" },
     darkRed: { bg: "#2a0a10", text: "#fdf2f3", muted: "#d3a5ad", tile: "#3a1118", line: "#5a1e29", soft: "#4a1720", accent: "#ff8a8a" },
+    black: { bg: "#0b0d12", text: "#f4f6fa", muted: "#9aa3b2", tile: "#151922", line: "#252b38", soft: "#1d2330", accent: "#ff9a4d" },
+    charcoal: { bg: "#17171a", text: "#f5f2ec", muted: "#a8a196", tile: "#222226", line: "#34343a", soft: "#2a2a2f", accent: "#e6c88a" },
+    stone: { bg: "#f1ede6", text: "var(--ink)", muted: "#766f63", tile: "#ffffff", line: "#e0d9cc", soft: "#e8e1d4", accent: "#8a6a2a" },
+    sand: { bg: "#f6efe3", text: "var(--ink)", muted: "#6e6656", tile: "#ffffff", line: "#e6dccb", soft: "#ece3d3", accent: "#2c5d7c" },
     cream: { bg: "#fbf4e6", text: "var(--ink)", muted: "#7a6a52", tile: "#ffffff", line: "#eadcc0", soft: "#f3e7cc", accent: "#9a6410" },
   };
+  const w = { cta: "Agregar al pedido", list: "Más pedidos", cart: "🛒", add: "+", ...t.words };
   const ui = screens[t.screen] ?? { bg: "#ffffff", text: "var(--ink)", muted: "var(--muted)", tile: "#ffffff", line: "var(--line)", soft: t.soft, accent: t.color };
-  const cart = `<span style="position:relative;width:24px;height:24px;border-radius:5px;background:${ui.soft};display:grid;place-items:center;font-size:11px">🛒<b style="position:absolute;top:-4px;right:-4px;min-width:12px;height:12px;border-radius:6px;background:${t.color};color:#fff;font-size:7px;display:grid;place-items:center;padding:0 2px">3</b></span>`;
+  const cart = `<span style="position:relative;width:24px;height:24px;border-radius:5px;background:${ui.soft};display:grid;place-items:center;font-size:11px">${w.cart}<b style="position:absolute;top:-4px;right:-4px;min-width:12px;height:12px;border-radius:6px;background:${t.color};color:#fff;font-size:7px;display:grid;place-items:center;padding:0 2px">3</b></span>`;
   return `<div style="position:absolute;inset:0;background:${ui.bg};color:${ui.text};display:flex;flex-direction:column">${status}
     <div style="padding:2px 6px 6px;display:flex;align-items:center;justify-content:space-between">
       <span style="display:flex;align-items:center;gap:6px">
@@ -268,15 +348,15 @@ const storefront = (key) => {
       <b style="font-size:15px;line-height:1.1;margin-top:4px;letter-spacing:-.01em">${t.hero.title}</b>
       <span style="margin-top:6px;align-self:flex-start;background:#fff;color:${t.color};font-weight:800;font-size:11px;padding:3px 8px;border-radius:4px">${t.hero.deal}</span>
       <span style="font-size:7px;margin-top:4px;opacity:.9">${t.hero.sub}</span>
-      <span style="position:absolute;left:12px;bottom:12px;background:#fff;color:${t.color};font-size:7px;font-weight:700;padding:4px 9px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.25)">Agregar al pedido</span>
+      <span style="position:absolute;left:12px;bottom:12px;background:#fff;color:${t.color};font-size:7px;font-weight:700;padding:4px 9px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.25)">${w.cta}</span>
     </div>
-    <div style="padding:6px 6px 0;display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:9px">Más pedidos</b><span style="font-size:6.5px;color:${ui.accent};font-weight:600">Ver todo</span></div>
-    <div style="padding:6px 6px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+    <div style="padding:6px 6px 0;display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:9px">${w.list}</b><span style="font-size:6.5px;color:${ui.accent};font-weight:600">Ver todo</span></div>
+    <div style="padding:6px 6px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px">
       ${t.products.map(([e, n, f, pr]) => `<div style="border:1px solid ${ui.line};background:${ui.tile};border-radius:6px;padding:6px;display:flex;flex-direction:column;gap:3px">
         <img src="photos/${e}.webp" alt="" style="height:44px;width:100%;border-radius:4px;object-fit:cover;display:block;background:${ui.soft}">
         <b style="font-size:7.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${n}</b>
         <span style="font-size:6px;color:${ui.muted}">${f}</span>
-        <span style="display:flex;justify-content:space-between;align-items:center"><b class="num" style="font-size:7.5px">${pr}</b><span style="width:15px;height:15px;border-radius:4px;background:${t.color};color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700;line-height:1">+</span></span>
+        <span style="display:flex;justify-content:space-between;align-items:center"><b class="num" style="font-size:7.5px">${pr}</b><span style="width:15px;height:15px;border-radius:4px;background:${t.color};color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700;line-height:1">${w.add}</span></span>
       </div>`).join("")}
     </div>
     </div>`;

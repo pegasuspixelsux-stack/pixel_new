@@ -2,6 +2,12 @@
 //   node scripts/make-music.mjs b2b     -> src/audio/house-120bpm.wav  (Merkado B2B: A minor, pads, offbeat bass)
 //   node scripts/make-music.mjs retail  -> src/audio/house-retail.wav  (Merkado: F minor, chord stabs, bouncing
 //                                          octave bass, swung 16th hats, snare roll into the drop)
+//   node scripts/make-music.mjs dealio  -> src/audio/house-dealio.wav  (Dealio: G minor, rolling 16th bass,
+//                                          plucked arpeggio, straight 16th hats, ride on the offbeats)
+//   node scripts/make-music.mjs oikos   -> src/audio/house-oikos.wav   (Oikos: D minor deep house, warm stabs,
+//                                          offbeat bass, soft rim-style claps)
+//   node scripts/make-music.mjs nostos  -> src/audio/house-nostos.wav  (Nostos: C major tropical house, plucked
+//                                          arpeggio, offbeat bass, light hats)
 // No samples or third-party music: every sound is generated here, and the noise is seeded, so the output is identical
 // on every run. 120 BPM: one bar = 2 s, so the drop at bar 3 lands exactly on the 0:04 scene cut.
 //   bars 1-2  (0-4 s)   intro: filtered pads opening up, light hats, noise riser into the drop
@@ -11,8 +17,11 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const VARIANT = process.argv[2] === "retail" ? "retail" : "b2b";
+const VARIANT = ["retail", "dealio", "oikos", "nostos"].includes(process.argv[2]) ? process.argv[2] : "b2b";
 const RETAIL = VARIANT === "retail";
+const DEALIO = VARIANT === "dealio";
+const OIKOS = VARIANT === "oikos";
+const NOSTOS = VARIANT === "nostos";
 const SR = 44100;
 const BPM = 120;
 const BEAT = 60 / BPM; // 0.5 s
@@ -24,7 +33,7 @@ const L = new Float32Array(N);
 const R = new Float32Array(N);
 
 // Seeded noise (mulberry32) so every render is the same.
-let seed = RETAIL ? 0x7a11c0de : 0x5eed1234;
+let seed = NOSTOS ? 0x2057052a : OIKOS ? 0x0d1c0500 : DEALIO ? 0x0dea1100 : RETAIL ? 0x7a11c0de : 0x5eed1234;
 const rand = () => {
   seed |= 0;
   seed = (seed + 0x6d2b79f5) | 0;
@@ -78,6 +87,24 @@ function clap(t0) {
   }
 }
 
+// Quieter clap for the Oikos and Nostos tracks (same sound as clap(), scaled).
+function clapSoft(t0, gain) {
+  const start = Math.round(t0 * SR);
+  let lp = 0, prev = 0;
+  const a = lpCoef(2200);
+  for (let j = 0; j < 0.25 * SR; j++) {
+    const t = j / SR;
+    const bursts = [0, 0.011, 0.022].reduce((s, o) => s + (t >= o && t < o + 0.009 ? Math.exp(-(t - o) * 300) : 0), 0);
+    const env = bursts + (t >= 0.022 ? Math.exp(-(t - 0.022) * 18) * 0.7 : 0);
+    const x = noise();
+    lp += a * (x - lp);
+    const band = lp - prev;
+    prev = lp;
+    const v = band * env * 1.6 * gain;
+    add(start + j, v * 0.95, v);
+  }
+}
+
 function hat(t0, open, gain, pan) {
   const start = Math.round(t0 * SR);
   let lp = 0;
@@ -112,7 +139,22 @@ function bass(t0, note, len) {
 }
 
 // Chord progression, one chord per bar. B2B: Am7 - Fmaj7 - Cmaj7 - G (A minor). Retail: Fm7 - Dbmaj7 - Eb - Cm7 (F minor).
-const chords = RETAIL ? [
+const chords = OIKOS ? [
+  { root: 38, notes: [53, 57, 60, 64] }, // Dm9 (no root)
+  { root: 46, notes: [53, 57, 58, 62] }, // Bbmaj7
+  { root: 43, notes: [53, 55, 58, 62] }, // Gm7
+  { root: 45, notes: [52, 55, 57, 61] }, // A7
+] : NOSTOS ? [
+  { root: 48, notes: [55, 59, 60, 64] }, // Cmaj7
+  { root: 45, notes: [55, 57, 60, 64] }, // Am7
+  { root: 41, notes: [53, 57, 60, 64] }, // Fmaj7
+  { root: 43, notes: [55, 59, 62, 67] }, // G
+] : DEALIO ? [
+  { root: 43, notes: [55, 58, 62, 65] }, // Gm7
+  { root: 39, notes: [55, 58, 62, 63] }, // Ebmaj7
+  { root: 46, notes: [53, 58, 62, 65] }, // Bb
+  { root: 41, notes: [53, 57, 60, 65] }, // F
+] : RETAIL ? [
   { root: 41, notes: [56, 60, 63, 65] }, // Fm7
   { root: 37, notes: [56, 60, 61, 65] }, // Dbmaj7
   { root: 39, notes: [55, 58, 63, 67] }, // Eb
@@ -152,7 +194,7 @@ function pads() {
     const inBar = t % BAR;
     const edge = Math.min(1, inBar / 0.02, (BAR - inBar) / 0.02);
     const d = t >= DROP ? 1 - 0.65 * duck[i] : 1;
-    const g = 0.11 * edge * d * (t < DROP ? 0.85 + 0.15 * (t / DROP) : RETAIL ? 0.35 : 1);
+    const g = 0.11 * edge * d * (t < DROP ? 0.85 + 0.15 * (t / DROP) : RETAIL ? 0.35 : DEALIO ? 0.5 : OIKOS ? 0.6 : NOSTOS ? 0.45 : 1);
     add(i, lpL * g, lpR * g);
   }
 }
@@ -195,6 +237,33 @@ function snare(t0, gain) {
   }
 }
 
+// Dealio: plucked arpeggio note (bright saw, fast filter decay), panned by step.
+function pluck(t0, note, gain, pan) {
+  const start = Math.round(t0 * SR);
+  const f = midi(note);
+  let ph = 0, lp = 0;
+  for (let j = 0; j < 0.22 * SR; j++) {
+    const t = j / SR;
+    ph = (ph + f / SR) % 1;
+    lp += lpCoef(700 + 4200 * Math.exp(-t * 22)) * (ph * 2 - 1 - lp);
+    const v = lp * Math.min(1, t / 0.002) * Math.exp(-t * 11) * gain;
+    add(start + j, v * (1 - pan), v * (1 + pan));
+  }
+}
+
+// Dealio: ride cymbal (bright noise, long tail) on the offbeats after the drop.
+function ride(t0, gain) {
+  const start = Math.round(t0 * SR);
+  let lp = 0;
+  for (let j = 0; j < 0.4 * SR; j++) {
+    const t = j / SR;
+    const x = noise();
+    lp += lpCoef(9000) * (x - lp);
+    const v = (x - lp) * Math.exp(-t * 7) * gain;
+    add(start + j, v * 0.8, v);
+  }
+}
+
 // Noise riser over the last 1.5 s of the intro.
 function riser() {
   let lp = 0;
@@ -217,9 +286,47 @@ for (let b = 0; b < bars; b++) {
     const t = b * BAR + beat * BEAT;
     const drop = t >= DROP;
     if (drop) kick(t);
-    if (drop && (beat === 1 || beat === 3)) clap(t);
+    if (drop && (beat === 1 || beat === 3)) {
+      if (OIKOS || NOSTOS) {
+        // softer backbeat: a quieter clap (scaled after the fact would change others, so a reduced copy here)
+        clapSoft(t, OIKOS ? 0.55 : 0.7);
+      } else clap(t);
+    }
     hat(t + BEAT / 2, true, drop ? 0.16 : 0.11, 0.25); // offbeat open hat
-    if (drop && !RETAIL) {
+    if (drop && DEALIO) {
+      // straight 16th closed hats, ride on the offbeat
+      hat(t + BEAT / 4, false, 0.06, -0.3);
+      hat(t + (3 * BEAT) / 4, false, 0.06, -0.3);
+      ride(t + BEAT / 2, 0.05);
+      // rolling bass: root on the 2nd, 3rd and 4th 16th of every beat
+      for (let k = 1; k < 4; k++) bass(t + (k * BEAT) / 4, chordAt(t).root + (k === 3 && beat === 3 ? 12 : 0), BEAT / 4 - 0.015);
+    }
+    // Dealio: plucked arpeggio over the chord, 16ths, from the second intro bar (filtered intro) through the drop
+    if (DEALIO && b >= 1) {
+      const n = chordAt(t).notes;
+      const order = [0, 2, 1, 3];
+      for (let k = 0; k < 4; k++) pluck(t + (k * BEAT) / 4, n[order[(beat + k) % 4]] + 12, drop ? 0.05 : 0.035, k % 2 ? 0.3 : -0.3);
+    }
+    if (drop && OIKOS) {
+      // deep house: offbeat bass with an octave pickup, warm chord stab on the offbeat of beats 1 and 3
+      hat(t + (3 * BEAT) / 4, false, 0.045, -0.3);
+      bass(t + BEAT / 2, chordAt(t).root, BEAT / 2 - 0.03);
+      if (beat === 3) bass(t + (3 * BEAT) / 4, chordAt(t).root + 12, BEAT / 4 - 0.02);
+      if (beat === 0 || beat === 2) stab(t + BEAT / 2, chordAt(t).notes);
+    }
+    if (drop && NOSTOS) {
+      // tropical house: offbeat bass, light 16th hats
+      hat(t + BEAT / 4, false, 0.04, -0.3);
+      hat(t + (3 * BEAT) / 4, false, 0.04, -0.3);
+      bass(t + BEAT / 2, chordAt(t).root - 12 + 12, BEAT / 2 - 0.03);
+    }
+    // Nostos: plucked arpeggio (bright, major) from the second intro bar
+    if (NOSTOS && b >= 1) {
+      const n = chordAt(t).notes;
+      const order = [0, 1, 2, 3];
+      for (let k = 0; k < 4; k++) pluck(t + (k * BEAT) / 4, n[order[(beat + k) % 4]] + 12, drop ? 0.055 : 0.04, k % 2 ? 0.25 : -0.25);
+    }
+    if (drop && !RETAIL && !DEALIO && !OIKOS && !NOSTOS) {
       hat(t + BEAT / 4, false, 0.06, -0.3);
       hat(t + (3 * BEAT) / 4, false, 0.06, -0.3);
       // offbeat bass: root, octave on the last offbeat of the bar
@@ -284,6 +391,6 @@ header.writeUInt32LE(data.length, 40);
 
 const outDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "audio");
 await mkdir(outDir, { recursive: true });
-const out = path.join(outDir, RETAIL ? "house-retail.wav" : "house-120bpm.wav");
+const out = path.join(outDir, NOSTOS ? "house-nostos.wav" : OIKOS ? "house-oikos.wav" : DEALIO ? "house-dealio.wav" : RETAIL ? "house-retail.wav" : "house-120bpm.wav");
 await writeFile(out, Buffer.concat([header, data]));
 console.log(`Wrote ${path.relative(process.cwd(), out)} (${VARIANT}): ${DURATION} s, ${BPM} BPM, ${(data.length / 1048576).toFixed(1)} MB`);

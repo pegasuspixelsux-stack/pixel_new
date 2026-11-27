@@ -44,8 +44,8 @@ const platforms: Platform[] = [
     tag: "Automotoras · Tema Aero",
     subtitle: "Plataforma de Gestión para Concesionarios",
     text: "Gestión integral de inventario vehicular y embudo de prospectos para automotoras. Publicá unidades con fichas completas, filtrá compradores por intención real y ordená el seguimiento comercial desde un solo tablero.",
-    image: "/plataformas/dealio.webp",
-    alt: "Dealio en Tu Próximo Auto: inventario de autos usados con fotos, año, combustible, kilometraje y precio, y en el celular la ficha de una Volkswagen Amarok con cuotas de financiación",
+    image: "/plataformas/dealio-v2.webp",
+    alt: "Dealio: catálogo de una automotora con autos publicados, fotos, año, kilómetros, precio y botón de consulta, y en el celular una SUV con su ficha y la consulta guiada por presupuesto y usado",
     href: "/dealio",
   },
 ];

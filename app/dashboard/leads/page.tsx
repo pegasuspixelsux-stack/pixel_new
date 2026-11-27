@@ -21,6 +21,7 @@ const typeLabels: Record<string, string> = {
   "merkado-b2b": "Merkado B2B (Distribuidoras y Mayoristas)",
   merkado: "Plataforma Merkado (Catálogos)",
   nauta: "Plataforma Nauta (Náutica)",
+  nostos: "Plataforma Nostos (Alquileres)",
 };
 
 const dateFormat = new Intl.DateTimeFormat("es", { dateStyle: "medium", timeStyle: "short" });

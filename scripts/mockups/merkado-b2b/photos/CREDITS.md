@@ -47,3 +47,41 @@ Mockup photos in this folder, plus the business-type photos in public/merkado/ru
 | rubros/sushi.webp | Christopher Chung | https://unsplash.com/photos/a-variety-of-sushi-rolls-and-nigiri-arranged-on-platters-Avi5cKHSLw8 |
 | rubros/helado.webp | Courtney Cook | https://unsplash.com/photos/ice-cream-cone-with-colorful-sprinkles-xtVjWVCiE-U |
 | rubros/minimercado.webp | Bruno BD | https://unsplash.com/photos/inside-a-small-grocery-store-filled-with-produce-HptP2DTMT1g |
+
+## Dealio (car dealers)
+
+Car photos for the Dealio storefront mockups. Same Unsplash License. Picked for small or unreadable badges.
+
+| File | Photographer | Source |
+|---|---|---|
+| car-hero-suv.webp, car-suv-white.webp | Eduard Galitskiy | https://unsplash.com/photos/white-suv-in-parking-lot-2xqFLkR0f4Y |
+| car-suv.webp | J Z | https://unsplash.com/photos/a-white-suv-parked-in-a-parking-lot-c6bNuelbLvQ |
+| car-crossover.webp | Nick Jones | https://unsplash.com/photos/brown-suv-parked-on-parking-lot-during-daytime-pu0WrpoiLGU |
+| car-sedan.webp | Thein Than Zaw | https://unsplash.com/photos/white-sedan-on-wet-road-beside-green-grass-kb9dTYzZuiQ |
+| car-hero-sedan.webp, car-sedan-beige.webp | Karthik Vadlamani | https://unsplash.com/photos/a-beige-sedan-parked-against-a-green-hedge-EsVrwFuIZNI |
+| car-hatch.webp | Jakub Pabis | https://unsplash.com/photos/a-grey-car-parked-in-front-of-a-building-3WNp3V8P-UQ |
+| car-hero-pickup.webp, car-pickup.webp | Landon Liedtke | https://unsplash.com/photos/dark-pickup-truck-parked-on-a-grassy-roadside-BlYuzQG7wLE |
+| car-van.webp | Till Daling | https://unsplash.com/photos/a-white-van-parked-on-a-dirt-road--BnvBSUOQHM |
+
+## Oikos (real estate)
+
+prop-*.webp are square crops of property photos already on the site in public/photos/ (Unsplash photos, named by
+their Unsplash image id): 1600596542815, 1580587771525, 1545324418, 1560448204, 1600607687939, 1502672260266,
+1598228723793, 1600566753376, 1600585154340, 1613977257363, 1512917774080.
+
+## Nostos (coastal rentals)
+
+Same Unsplash License. Plus prop-casa-piscina.webp and prop-villa.webp from the Oikos section above.
+
+| File | Photographer | Source |
+|---|---|---|
+| coast-hero-cabana.webp | Carl Nenzen Loven | https://unsplash.com/photos/brown-wooden-house-near-seashore-under-white-and-blue-skies-during-daytime-sRDONIi66rQ |
+| coast-casitas.webp | Chloe Frost-Smith | https://unsplash.com/photos/blue-and-white-wooden-house-on-brown-sand-during-daytime-iMFHZwFwKaU |
+| coast-hero-casa.webp | Rafale | https://unsplash.com/photos/a-view-of-the-ocean-from-a-beach-house-FqXYIevdhV4 |
+| coast-hero-apto.webp | David Kuvaev | https://unsplash.com/photos/a-balcony-with-a-view-of-the-ocean-jm0xDXPJURc |
+| coast-balcon.webp | noelle | https://unsplash.com/photos/a-chair-and-a-lamp-on-a-balcony-overlooking-the-ocean-rTsEfReVxSo |
+| coast-living.webp | Alex Tyson | https://unsplash.com/photos/a-living-room-filled-with-furniture-and-white-walls-HZWCsh7KjrU |
+| coast-dunas.webp | Dan Loftus | https://unsplash.com/photos/a-sandy-beach-with-grass-and-a-blue-sky-UZ8r6U1V6lw |
+| coast-playa.webp | Iryna Mykhailova | https://unsplash.com/photos/sandy-beach-with-dunes-ocean-waves-and-blue-sky-iI8vNH-M0qA |
+| coast-dormitorio.webp | amelia elite | https://unsplash.com/photos/a-bright-coastal-themed-bedroom-with-a-large-bed-d6jN8t0GUF4 |
+| coast-dormitorio-2.webp | Kikki Starr | https://unsplash.com/photos/white-wooden-bed-frame-with-white-bed-pillow-VdlmEwIQIp0 |

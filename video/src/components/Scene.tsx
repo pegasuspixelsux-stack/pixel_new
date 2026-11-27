@@ -30,7 +30,7 @@ export const ProductRow: React.FC<{ photo: string; name: string; pack: string; r
     <Img src={staticFile(photo)} style={{ width: 84, height: 84, borderRadius: 12, objectFit: "cover", flex: "none" }} />
     <div style={{ flex: 1, minWidth: 0 }}>
       <div style={{ fontSize: 25, fontWeight: 700, letterSpacing: "-0.01em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{name}</div>
-      <div style={{ fontSize: 20, color: colors.inkMuted, marginTop: 4 }}>{pack}</div>
+      <div style={{ fontSize: 20, color: colors.inkMuted, marginTop: 4, whiteSpace: "nowrap" }}>{pack}</div>
     </div>
     <div style={{ flex: "none" }}>{right}</div>
   </div>

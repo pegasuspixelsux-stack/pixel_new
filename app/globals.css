@@ -34,21 +34,34 @@
   color-scheme: light;
 }
 
-/* Oikos landing: dark blue surfaces with a light blue accent, fixed whatever theme the visitor picked.
-   Applied by wrapping a page in .theme-oikos. */
+/* Oikos (real estate) page: warm charcoal base with soft stone glows and a champagne-gold accent.
+   Same structure as the Merkado and Dealio themes (fixed layer over the shared page gradient). */
 .theme-oikos {
-  --canvas: #0a1628;
-  --surface: #11233f;
-  --section: #0d1c34;
-  --fg: #eaf3fc;
-  --accent: #7cc4ff;
-  --accent-glow: rgba(124, 196, 255, 0.28);
-  /* Call-to-action banner: the page colors reversed, a light blue panel with dark blue text */
-  --cta-bg: #7cc4ff;
-  --cta-fg: #0a1628;
-  color-scheme: dark;
-  background: var(--canvas);
-  color: var(--fg);
+  --canvas: #121214;
+  --surface: #1d1d20;
+  --section: #1d1d20;
+  --accent: #e6c88a;
+  --accent-glow: rgba(230, 200, 138, 0.3);
+  --on-accent: #121214;
+  --cta-bg: #24221f;
+  --cta-fg: #ffffff;
+}
+.theme-oikos::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: translateZ(0);
+  background:
+    radial-gradient(ellipse 95% 120% at 0% 0%, rgba(150, 132, 104, 0.42) 0%, rgba(96, 84, 66, 0.2) 40%, transparent 75%),
+    radial-gradient(ellipse 75% 85% at 50% 50%, rgba(10, 10, 12, 0.88) 0%, rgba(10, 10, 12, 0.5) 55%, transparent 100%),
+    radial-gradient(ellipse 85% 110% at 100% 100%, rgba(214, 186, 130, 0.26) 0%, rgba(140, 118, 80, 0.12) 40%, transparent 75%),
+    #121214;
+}
+html:has(.theme-oikos),
+body:has(.theme-oikos) {
+  background: #121214;
 }
 
 /* Merkado (restaurants and neighborhood shops) page: dark wine / bordo base with lighter wine glows and a warm
@@ -509,4 +522,72 @@ body:has(.body_gradient) {
 html:has(.theme-merkado-b2b),
 body:has(.theme-merkado-b2b) {
   background: #061a12;
+}
+
+/* Dealio (car dealers) page: black base with deep blue gradient glows and a sporty orange accent.
+   Same structure as the Merkado themes (fixed layer over the shared page gradient). */
+.theme-dealio {
+  --canvas: #04060b;
+  --surface: #0b1220;
+  --section: #0b1220;
+  --accent: #ff8a3d;
+  --accent-glow: rgba(255, 138, 61, 0.32);
+  --on-accent: #04060b;
+  --cta-bg: #0b1730;
+  --cta-fg: #ffffff;
+}
+.theme-dealio::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: translateZ(0);
+  background:
+    radial-gradient(ellipse 95% 120% at 0% 0%, rgba(30, 90, 220, 0.5) 0%, rgba(18, 50, 140, 0.22) 40%, transparent 75%),
+    radial-gradient(ellipse 75% 85% at 50% 50%, rgba(2, 3, 7, 0.9) 0%, rgba(2, 3, 7, 0.55) 55%, transparent 100%),
+    radial-gradient(ellipse 85% 110% at 100% 100%, rgba(60, 140, 255, 0.3) 0%, rgba(30, 80, 180, 0.14) 40%, transparent 75%),
+    #04060b;
+}
+html:has(.theme-dealio),
+body:has(.theme-dealio) {
+  background: #04060b;
+}
+
+/* Nostos (coastal rentals) page: the site's only light page. Ivory/sand base with soft corner gradients
+   (pale turquoise top-left, warm coral breeze bottom-right), dark ink text and a deep teal accent. Overrides the
+   dark tokens of .body_gradient (text color and the forced light heading color) for everything inside it. */
+.theme-nostos {
+  --canvas: #fbf7ef;
+  --surface: #ffffff;
+  --section: #f6efe3;
+  --fg: #14232b;
+  --accent: #0f7c87;
+  --accent-glow: rgba(15, 124, 135, 0.28);
+  --on-accent: #ffffff;
+  --cta-bg: #0f5f68;
+  --cta-fg: #ffffff;
+  color-scheme: light;
+  color: var(--fg);
+}
+/* Headings take the color of their context: dark ink on the page, white inside the teal CTA banner. */
+.theme-nostos :is(h1, h2, h3, h4) {
+  color: inherit;
+}
+.theme-nostos::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: translateZ(0);
+  background:
+    radial-gradient(ellipse 85% 100% at 0% 0%, rgba(120, 206, 214, 0.42) 0%, rgba(150, 216, 222, 0.16) 45%, transparent 75%),
+    radial-gradient(ellipse 80% 95% at 100% 100%, rgba(244, 170, 140, 0.34) 0%, rgba(246, 196, 170, 0.14) 45%, transparent 75%),
+    #fbf7ef;
+}
+html:has(.theme-nostos),
+body:has(.theme-nostos),
+.body_gradient:has(.theme-nostos) {
+  background: #fbf7ef;
 }

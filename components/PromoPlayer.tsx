@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, RotateCcw } from "lucide-react";
+import { ArrowLeft, RotateCcw, Volume2 } from "lucide-react";
 import { ctaButton, secondaryButton } from "@/components/landing-styles";
 
 // Vertical promo player. When the video ends, an overlay offers the way back to the landing page, a demo request
@@ -10,6 +10,29 @@ import { ctaButton, secondaryButton } from "@/components/landing-styles";
 export default function PromoPlayer({ src, title, landing }: { src: string; title: string; landing: { href: string; label: string } }) {
   const video = useRef<HTMLVideoElement>(null);
   const [ended, setEnded] = useState(false);
+
+  const [muted, setMuted] = useState(false);
+
+  // Start playing as soon as the page opens (visitors arrive by clicking "Ver video"). If the browser blocks
+  // autoplay with sound, start muted (always allowed) and offer a button to turn the sound on.
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    v.play().catch(() => {
+      v.muted = true;
+      setMuted(true);
+      v.play().catch(() => {});
+    });
+  }, []);
+
+  const unmute = () => {
+    const v = video.current;
+    if (v) {
+      v.muted = false;
+      void v.play();
+    }
+    setMuted(false);
+  };
 
   const replay = () => {
     setEnded(false);
@@ -33,12 +56,23 @@ export default function PromoPlayer({ src, title, landing }: { src: string; titl
           src={src}
           controls
           playsInline
-          preload="metadata"
+          preload="auto"
           onEnded={() => setEnded(true)}
           onPlay={() => setEnded(false)}
+          onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
           className="absolute inset-0 h-full w-full object-cover"
           aria-label={`Video promocional de ${title}`}
         />
+        {muted && !ended && (
+          <button
+            type="button"
+            onClick={unmute}
+            className="t-small absolute top-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/70 px-4 py-2.5 font-semibold text-white backdrop-blur-sm"
+          >
+            <Volume2 size={18} aria-hidden />
+            Activar sonido
+          </button>
+        )}
         {ended && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/75 p-8 text-center backdrop-blur-sm">
             <p className="t-h3 text-white">¿Le interesa {title}?</p>

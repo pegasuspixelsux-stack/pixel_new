@@ -8,6 +8,7 @@ import Contact from "@/components/Contact";
 import Reveal from "@/components/Reveal";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
 import FlowSimulator, { type FlowSimulatorTab } from "@/components/FlowSimulator";
+import VideoButton from "@/components/VideoButton";
 import LitCard from "@/components/LitCard";
 import { body, caption, cardHover, ctaButton, eyebrow, figure, glass, h2, lead, mockupFrame, secondaryButton, subhead, title2, title3 } from "@/components/landing-styles";
 
@@ -31,7 +32,8 @@ export interface ProductLandingContent {
   /** An empty list hides the "Cómo funciona" section. */
   steps: { title: string; text: string; role?: string; details?: { label: string; text: string }[] }[];
   /** Second hero button (default: "Ver Cómo Funciona" to #como-funciona). External links open in a new tab. */
-  secondaryCta?: { label: string; href: string; external?: boolean };
+  /** `video`: MP4 path; on phones the button plays it full screen on the page (VideoButton), on desktop it links to `href`. */
+  secondaryCta?: { label: string; href: string; external?: boolean; video?: string };
   matrix: { problem: string; result: string }[];
   cta: { heading: string; body: string; label: string; /** Optional micro-copy under the buttons. */ note?: string };
   /** Optional class from globals.css (e.g. "theme-oikos") that fixes the page's palette. */
@@ -287,13 +289,17 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                   Solicitar Demo
                   <ArrowRight size={16} aria-hidden />
                 </a>
-                <a
-                  href={content.secondaryCta?.href ?? "#como-funciona"}
-                  {...(content.secondaryCta?.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className={`${secondaryButton} justify-center ${sh ? "sm:flex-1" : ""}`}
-                >
-                  {content.secondaryCta?.label ?? "Ver Cómo Funciona"}
-                </a>
+                {content.secondaryCta?.video ? (
+                  <VideoButton href={content.secondaryCta.href} src={content.secondaryCta.video} label={content.secondaryCta.label} className={`${secondaryButton} justify-center ${sh ? "sm:flex-1" : ""}`} />
+                ) : (
+                  <a
+                    href={content.secondaryCta?.href ?? "#como-funciona"}
+                    {...(content.secondaryCta?.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className={`${secondaryButton} justify-center ${sh ? "sm:flex-1" : ""}`}
+                  >
+                    {content.secondaryCta?.label ?? "Ver Cómo Funciona"}
+                  </a>
+                )}
               </div>
             </div>
             {content.heroImage ? (

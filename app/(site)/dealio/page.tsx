@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bot, CalendarCheck, FileText, LayoutDashboard, SlidersHorizontal, Smartphone } from "lucide-react";
+import { CarFront, ClipboardList, MapPin, MessageSquareText, UserCheck } from "lucide-react";
 import { siteUrl } from "@/config/site-url";
 import ProductLanding, { type ProductLandingContent } from "@/components/ProductLanding";
 
@@ -12,7 +12,7 @@ const ogImage = `${siteUrl}/og/dealio.jpg`;
 export const metadata: Metadata = {
   title: "Dealio | Plataforma comercial para concesionarias | Pegasus Pixels",
   description:
-    "Catálogo digital ultra rápido, asistente virtual 24/7 que califica clientes y panel de control para gestionar inventario y cerrar más operaciones.",
+    "Publique sus unidades en un catálogo rápido y capte interesados calificados las 24 horas, listos para hacer el seguimiento. Puesta en marcha y soporte local en Punta del Este.",
   openGraph: {
     title: ogTitle,
     description: ogDescription,
@@ -25,92 +25,59 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: ogTitle, description: ogDescription, images: [ogImage] },
 };
 
+// Dealio: car dealers publish their units and capture qualified leads to follow up (no orders). Same structure as
+// the Merkado pages, in a black + blue theme with an orange accent (app/globals.css .theme-dealio).
+
 const content: ProductLandingContent = {
   desktopCards: true,
-  navySteps: true,
-  eyebrow: "⚡ La plataforma comercial para concesionarias",
+  framelessMockups: true,
+  fullHeightHero: true,
+  boxless: true,
+  themeClass: "theme-dealio",
+  ctaTone: "theme",
+  eyebrow: "⚡ La plataforma comercial para concesionarias y automotoras",
   brand: "Dealio",
-  headline: "Convierte las visitas de tu web en ventas reales — 24/7.",
+  headline: "Publique sus autos y capte interesados reales, las 24 horas.",
   subheadline:
-    "Dealio dota a tu concesionaria de un catálogo digital ultra rápido, un asistente virtual 24/7 que califica clientes y un panel de control para gestionar inventario y cerrar más operaciones.",
-  heroPlaceholder: "HÉROE VISUAL: Catálogo Móvil + Tablero Talos",
-  heroImage: "/services_images/dealio_web_2.webp",
-  pillars: [
-    {
-      icon: Smartphone,
-      title: "Showroom Digital Moderno",
-      text: "Catálogo móvil de alta velocidad, fotos en alta resolución y fichas limpias.",
-      placeholder: "CAPTURA: Catálogo móvil",
-      image: "/services_images/dealio_mobile.webp",
-    },
-    {
-      icon: Bot,
-      title: "Asistente de Ventas 24/7",
-      text: "Atención continua, respuestas automáticas a dudas frecuentes y captura de datos.",
-      placeholder: "CAPTURA: Chat del asistente",
-    },
-    {
-      icon: LayoutDashboard,
-      title: "Panel de Control Comercial",
-      text: "Control de stock, seguimiento de conversaciones y gestión del pipeline de ventas.",
-      placeholder: "CAPTURA: Panel de control",
-      stacked: true,
-      image: "/services_images/dealio_panel.webp",
-    },
-  ],
-  features: [
-    {
-      id: "comprador",
-      eyebrow: "Experiencia del comprador",
-      title: "Encontrar el auto correcto, sin fricción.",
-      items: [
-        "Filtros por marca, modelo y precio.",
-        "Fichas de impacto con fotos en alta resolución.",
-        "Guiado interactivo por preguntas: presupuesto, permuta y más.",
-      ],
-      placeholder: "CAPTURA: Catálogo con filtros y ficha de vehículo",
-      reverse: false,
-    },
-    {
-      id: "concesionaria",
-      eyebrow: "Gestión para la concesionaria",
-      title: "Todo tu negocio, bajo control.",
-      items: [
-        "Control de inventario: disponible, reservado y vendido.",
-        "Registro de leads calificados en tiempo real.",
-        "Historial de interacciones de cada cliente.",
-      ],
-      placeholder: "CAPTURA: Panel de inventario y leads",
-      reverse: true,
-    },
-  ],
+    "Un catálogo rápido para mostrar cada unidad y consultas que llegan calificadas, con presupuesto, permuta y unidad de interés, listas para hacer el seguimiento.",
+  // Second hero button: full-screen video on phones, the player page on desktop (config/videos.ts). WhatsApp stays
+  // in the closing CTA and contact.
+  secondaryCta: { label: "▶ Ver video", href: "/videos/dealio", video: "/video/dealio-promo-v1.mp4" },
+  heroPlaceholder: "Catálogos de Dealio en el celular: una automotora de sedanes y una de SUV, con su unidad destacada y sus autos publicados",
+  // Code-rendered mockups: scripts/mockups/merkado-b2b/dealio-*.html -> public/dealio/*.webp (npm run mockups -- dealio-page).
+  heroImage: "/dealio/dealio-hero-v1.webp",
+  pillars: [],
+  features: [],
+  // No step-by-step walkthrough: an empty list hides the "Cómo funciona" section.
+  workflowTitle: "",
+  steps: [],
   benefits: {
-    eyebrow: "Funcionalidades clave",
-    title: "Lo que Dealio hace por tu concesionaria.",
-    subtitle: "Gestión de inventario y agendamiento de visitas diseñados para concesionarios y automotoras.",
+    eyebrow: "Beneficios",
+    title: "Lo que gana su concesionaria",
     items: [
-      { icon: CalendarCheck, title: "Agendamiento directo", text: "Convierte el interés en visitas presenciales al concesionario integrando canales de comunicación inmediata." },
-      { icon: FileText, title: "Catálogo y fichas técnicas", text: "Presentación clara de vehículos con imágenes de alta velocidad y especificaciones técnicas detalladas." },
-      { icon: SlidersHorizontal, title: "Filtros de búsqueda ágiles", text: "Navegación optimizada por marca, modelo, precio y año para acelerar la decisión del comprador." },
+      { icon: CarFront, title: "Catálogo ágil y siempre al día", text: "Fichas limpias con fotos, año, kilómetros y precio, y filtros rápidos para que el comprador explore sin fricción." },
+      { icon: UserCheck, title: "Interesados calificados 24/7", text: "Cada consulta llega con presupuesto, permuta y unidad buscada, también fuera de hora. Usted sabe con quién hablar primero." },
+      { icon: ClipboardList, title: "Inventario ordenado", text: "El estado de cada unidad, claro, para no ofrecer autos ya señados o vendidos." },
+      { icon: MessageSquareText, title: "Seguimiento comercial simple", text: "Contactos y consultas en un solo lugar para agilizar llamadas, visitas y cierres." },
+      { icon: MapPin, title: "Acompañamiento local directo", text: "Puesta en marcha y soporte cercano en Punta del Este, Maldonado, Uruguay. Sin desarrollos a medida." },
     ],
   },
-  workflowTitle: "De tu stock a la venta, en tres pasos.",
-  steps: [
-    { title: "Carga tu stock", text: "Sube tus vehículos con fotos y datos. Tu catálogo queda publicado al instante." },
-    { title: "Capta interés 24/7 con el asistente", text: "Responde dudas, califica al cliente y captura sus datos a cualquier hora." },
-    { title: "Cierra la venta desde el panel", text: "Sigue cada conversación, prioriza los leads calientes y cierra más operaciones." },
-  ],
-  matrix: [
-    { problem: "Consultas nocturnas perdidas", result: "Captura de intención de compra 24/7" },
-    { problem: "Catálogo lento o desactualizado", result: "Showroom móvil rápido, siempre al día" },
-    { problem: "Clientes que preguntan lo mismo una y otra vez", result: "Respuestas automáticas a dudas frecuentes" },
-    { problem: "Leads sin calificar ni seguimiento", result: "Leads calificados y pipeline ordenado" },
-    { problem: "Stock en planillas y mensajes sueltos", result: "Inventario centralizado: disponible, reservado, vendido" },
-  ],
+  examples: {
+    eyebrow: "Ejemplos",
+    title: "Un catálogo con la marca de cada automotora",
+    subtitle: "Así se ve Dealio en tres perfiles de concesionaria: sus colores, su logo y sus unidades destacadas.",
+    items: [
+      { image: "/dealio/dealio-suv-v1.webp", alt: "Catálogo de una automotora de SUV en negro y naranja, con una SUV 4x4 destacada y unidades con año, kilómetros y precio", title: "SUV y camionetas", text: "Andes Autos: unidades destacadas y financiación." },
+      { image: "/dealio/dealio-sedan-v1.webp", alt: "Catálogo de una automotora de sedanes en blanco y azul, con un sedán automático destacado y compactos publicados", title: "Sedanes y compactos", text: "Punta Motors: oportunidades y toma de usados." },
+      { image: "/dealio/dealio-pickup-v1.webp", alt: "Catálogo de una automotora de utilitarios en celeste y naranja, con una pick-up 4x4 destacada y furgones publicados", title: "Pick-ups y utilitarios", text: "Campo Utilitarios: unidades listas para trabajar." },
+    ],
+  },
+  matrix: [],
   cta: {
-    heading: "Agenda una presentación de Dealio.",
-    body: "Te mostramos el catálogo, el asistente y el panel funcionando con el stock de tu concesionaria.",
-    label: "Agendar presentación",
+    heading: "Véalo funcionando con unidades de su automotora.",
+    body: "Le muestro Dealio con sus autos de ejemplo y cómo llegan las consultas, en una demo breve y sin compromiso.",
+    label: "Solicitar Demostración",
+    note: "Respuesta directa, sin intermediarios.",
   },
 };
 
