@@ -193,9 +193,67 @@ const desktops = {
       </section></div>`,
 };
 
+
+// Example storefronts (examples section): one catalog per line of business, each with its own color and logo.
+// Fictional businesses and prices.
+const stores = {
+  carnes: {
+    name: "El Corral", tag: "Frigorífico", color: "#d6363a", soft: "#fde8e8", logo: "🐂",
+    search: "Buscar cortes, embutidos…",
+    hero: { kicker: "Oferta de la semana", title: "Asado de tira", deal: "15% OFF", sub: "por caja de 10 kg" },
+    photo: "hero-carnes",
+    products: [["bife", "Bife de chorizo", "Caja 10 kg", "$ 520/kg"], ["vacio", "Asado de tira", "Caja 12 kg", "$ 432/kg"], ["chorizo", "Chorizo parrillero", "Caja 6 kg", "$ 278/kg"], ["pollo", "Pollo entero", "Caja 15 kg", "$ 189/kg"]],
+  },
+  huerta: {
+    name: "La Huerta", tag: "Frutas y verduras", color: "#2f9e4f", soft: "#e3f6e8", logo: "🌿",
+    search: "Buscar frutas, verduras…",
+    hero: { kicker: "Cosecha de hoy", title: "Tomate perita", deal: "2x1", sub: "en cajones de 18 kg" },
+    photo: "hero-huerta",
+    products: [["lechuga", "Lechuga", "Jaula 12 u.", "$ 38/u."], ["zanahoria", "Zanahoria", "Bolsa 20 kg", "$ 640"], ["limon", "Limón", "Cajón 18 kg", "$ 1.050"], ["banana", "Banana", "Caja 20 kg", "$ 1.380"]],
+  },
+  agua: {
+    name: "Aguas del Este", tag: "Bebidas", color: "#2b9bd6", soft: "#e2f3fc", logo: "💧",
+    search: "Buscar bidones, packs…",
+    hero: { kicker: "Reparto semanal", title: "Bidón 20 L", deal: "Envío gratis", sub: "desde 6 bidones" },
+    photo: "hero-agua",
+    products: [["bidon-20l", "Bidón 20 L", "Retornable", "$ 190"], ["bidon-5l", "Bidón 5 L", "Pack 4 u.", "$ 320"], ["con-gas", "Agua con gas", "Pack 6 × 1,5 L", "$ 310"], ["hielo", "Hielo en cubos", "Bolsa 5 kg", "$ 150"]],
+  },
+};
+
+const storefront = (key) => {
+  const t = stores[key];
+  if (!t) throw new Error(`Unknown store: ${key}`);
+  const cart = `<span style="position:relative;width:24px;height:24px;border-radius:5px;background:${t.soft};display:grid;place-items:center;font-size:11px">🛒<b style="position:absolute;top:-4px;right:-4px;min-width:12px;height:12px;border-radius:6px;background:${t.color};color:#fff;font-size:7px;display:grid;place-items:center;padding:0 2px">3</b></span>`;
+  return `${status}
+    <div style="padding:2px 12px 8px;display:flex;align-items:center;justify-content:space-between">
+      <span style="display:flex;align-items:center;gap:6px">
+        <span style="width:24px;height:24px;border-radius:5px;background:${t.color};display:grid;place-items:center;font-size:13px">${t.logo}</span>
+        <b style="font-size:10.5px;color:${t.color}">${t.name}</b>
+      </span>${cart}
+    </div>
+    <div style="padding:0 12px 8px"><div class="search" style="border-radius:6px">${searchIcon}${t.search}</div></div>
+    <div style="margin:0 12px;aspect-ratio:1;border-radius:8px;background:linear-gradient(165deg, ${t.color} 0%, ${t.color}e6 30%, ${t.color}55 58%, transparent 80%), url(photos/${t.photo}.webp) center/cover;color:#fff;position:relative;overflow:hidden;padding:12px;display:flex;flex-direction:column;flex:none">
+      <span style="font-size:6.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85">${t.hero.kicker}</span>
+      <b style="font-size:15px;line-height:1.1;margin-top:4px;letter-spacing:-.01em">${t.hero.title}</b>
+      <span style="margin-top:6px;align-self:flex-start;background:#fff;color:${t.color};font-weight:800;font-size:11px;padding:3px 8px;border-radius:4px">${t.hero.deal}</span>
+      <span style="font-size:7px;margin-top:4px;opacity:.9">${t.hero.sub}</span>
+      <span style="position:absolute;left:12px;bottom:12px;background:#fff;color:${t.color};font-size:7px;font-weight:700;padding:4px 9px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.25)">Agregar al pedido</span>
+    </div>
+    <div style="padding:10px 12px 0;display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:9px">Más pedidos</b><span style="font-size:6.5px;color:${t.color};font-weight:600">Ver todo</span></div>
+    <div style="padding:6px 12px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      ${t.products.map(([e, n, f, pr]) => `<div style="border:1px solid var(--line);border-radius:6px;padding:6px;display:flex;flex-direction:column;gap:3px">
+        <img src="photos/${e}.webp" alt="" style="height:44px;width:100%;border-radius:4px;object-fit:cover;display:block;background:${t.soft}">
+        <b style="font-size:7.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${n}</b>
+        <span class="muted" style="font-size:6px">${f}</span>
+        <span style="display:flex;justify-content:space-between;align-items:center"><b class="num" style="font-size:7.5px">${pr}</b><span style="width:15px;height:15px;border-radius:4px;background:${t.color};color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700;line-height:1">+</span></span>
+      </div>`).join("")}
+    </div>`;
+};
+
 for (const el of document.querySelectorAll("[data-screen]")) {
   const name = el.dataset.screen;
-  if (phones[name]) el.innerHTML = `<div class="inner">${phones[name]()}</div>`;
+  if (name === "store") el.innerHTML = `<div class="inner">${storefront(el.dataset.store)}</div>`;
+  else if (phones[name]) el.innerHTML = `<div class="inner">${phones[name]()}</div>`;
   else if (desktops[name]) el.innerHTML = desktops[name]();
   else throw new Error(`Unknown screen: ${name}`);
 }

@@ -32,6 +32,9 @@ const scenes = [
   merkado("sim-cliente-pair", 480, 480),
   merkado("sim-validacion", 640, 400),
   merkado("sim-confirmacion", 640, 400),
+  merkado("example-carnes", 240, 478),
+  merkado("example-huerta", 240, 478),
+  merkado("example-agua", 240, 478),
 ];
 
 const args = process.argv.slice(2);

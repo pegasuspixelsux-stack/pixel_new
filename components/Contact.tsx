@@ -96,10 +96,10 @@ export default function Contact() {
                 Contacto
               </span>
               <h2 className="t-h2 mb-4">
-                Inicia tu transformación digital.
+                Hablemos de su operación.
               </h2>
               <p className="t-small text-fg/60">
-                Analicemos la estructura de tu negocio para definir la solución ideal. Ponte en contacto directamente o agenda una consulta estratégica.
+                Cuénteme cómo trabaja hoy y le muestro la plataforma indicada para su rubro. Escríbame por WhatsApp o complete el formulario.
               </p>
             </m.div>
 

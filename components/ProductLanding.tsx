@@ -54,6 +54,8 @@ export interface ProductLandingContent {
   boxless?: boolean;
   /** Closing CTA banner palette: "warm" (default, dark plum) or "theme" (the page theme's --cta-bg / --cta-fg). */
   ctaTone?: "warm" | "theme";
+  /** Optional examples row (rendered right after the benefits): one phone mockup per line of business, with a caption. */
+  examples?: { eyebrow: string; title: string; subtitle?: string; items: { image: string; alt: string; title: string; text: string }[] };
   /** Optional two-column objection-handling section, rendered right after the workflow section. */
   /** Optional benefits grid, rendered just before the value matrix. */
   benefits?: { eyebrow: string; title: string; subtitle?: string; items: { icon: LucideIcon; title: string; text: string }[] };
@@ -119,14 +121,42 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
             <h2 className={h2}>{content.benefits.title}</h2>
             {content.benefits.subtitle && <p className={`max-w-2xl ${lead} text-fg/70`}>{content.benefits.subtitle}</p>}
           </div>
-          {/* 6-column grid: first row three cards, second row two wider cards, so five items fill both rows. */}
-          <ul className="grid grid-cols-1 gap-6 md:grid-cols-6 lg:gap-8">
-            {content.benefits.items.map(({ icon: Icon, title, text }, i) => (
-              <LitCard as="li" key={title} className={`flex flex-col gap-4 ${i < 3 ? "md:col-span-2" : "md:col-span-3"} ${card}`}>
+          {/* 6-column grid: five items = three cards then two wider ones; any other count = three per row. */}
+          <ul className={`grid grid-cols-1 gap-6 md:grid-cols-6 lg:gap-8 ${boxless ? "gap-y-10 lg:gap-y-14" : ""}`}>
+            {content.benefits.items.map(({ icon: Icon, title, text }, i, all) => (
+              <LitCard as="li" key={title} className={`flex flex-col gap-4 ${all.length === 5 && i >= 3 ? "md:col-span-3" : "md:col-span-2"} ${card}`}>
                 <Icon size={28} aria-hidden className="text-accent" />
                 <h3 className={title3}>{title}</h3>
                 <p className={`${body} text-fg/70`}>{text}</p>
               </LitCard>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </Reveal>
+  );
+  const examples = content.examples && (
+    <Reveal>
+      <section className={section}>
+        <div className={`${container} flex flex-col gap-10 lg:gap-14`}>
+          <div className="flex max-w-3xl flex-col gap-4">
+            <span className={eyebrow}>{content.examples.eyebrow}</span>
+            <h2 className={h2}>{content.examples.title}</h2>
+            {content.examples.subtitle && <p className={`max-w-2xl ${lead} text-fg/70`}>{content.examples.subtitle}</p>}
+          </div>
+          {/* One row: three phones side by side from md; on phones the row scrolls sideways (snap) instead of stacking. */}
+          <ul className="-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0 lg:gap-8">
+            {content.examples.items.map(({ image, alt, title, text }) => (
+              <li key={title} className="flex w-[66%] shrink-0 snap-center flex-col items-center gap-4 text-center md:w-auto">
+                {/* Phones capped at 18rem wide (about 36rem tall) so the row reads as a set of examples, not full-size screens. */}
+                <div className="relative aspect-[240/478] w-full max-w-[18rem]">
+                  <Image src={image} alt={alt} fill sizes="(min-width: 768px) 18rem, 66vw" className="object-contain object-top" />
+                </div>
+                <div className="flex max-w-[18rem] flex-col gap-1">
+                  <h3 className={title3}>{title}</h3>
+                  <p className={`${subhead} text-fg/70`}>{text}</p>
+                </div>
+              </li>
             ))}
           </ul>
         </div>
@@ -353,6 +383,8 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
         {!workflowFirst && objection}
 
         {benefits}
+
+        {examples}
 
         {simulator}
 
