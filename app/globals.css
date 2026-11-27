@@ -468,3 +468,32 @@ body:has(.body_gradient) {
     }
   }
 }
+
+/* Merkado B2B page only (ProductLanding themeClass): dark green base with lighter green glows, in place of the
+   site-wide indigo/orchid gradient. The fixed layer sits above the shared .body_gradient::before (same stacking
+   context, later in the page), and the tokens recolor the navbar bar, surfaces and the CTA banner. */
+.theme-merkado-b2b {
+  --canvas: #061a12;
+  --surface: #0b2419;
+  --section: #0b2419;
+  --cta-bg: #0d2c1f;
+  --cta-fg: #ffffff;
+}
+.theme-merkado-b2b::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: translateZ(0);
+  background:
+    radial-gradient(ellipse 95% 120% at 0% 0%, rgba(56, 176, 112, 0.5) 0%, rgba(30, 112, 72, 0.22) 40%, transparent 75%),
+    radial-gradient(ellipse 75% 85% at 50% 50%, rgba(3, 16, 10, 0.85) 0%, rgba(3, 16, 10, 0.5) 55%, transparent 100%),
+    radial-gradient(ellipse 85% 110% at 100% 100%, rgba(126, 214, 152, 0.36) 0%, rgba(62, 150, 96, 0.16) 40%, transparent 75%),
+    #061a12;
+}
+/* Overscroll and the strip behind the navbar on phones stay green on this page. */
+html:has(.theme-merkado-b2b),
+body:has(.theme-merkado-b2b) {
+  background: #061a12;
+}

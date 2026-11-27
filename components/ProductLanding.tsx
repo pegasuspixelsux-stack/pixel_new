@@ -49,6 +49,8 @@ export interface ProductLandingContent {
   fullHeightHero?: boolean;
   /** No cards or panels: steps, pillars, benefits, FAQ, simulator and table sit directly on the page (text and images only). */
   boxless?: boolean;
+  /** Closing CTA banner palette: "warm" (default, dark plum) or "theme" (the page theme's --cta-bg / --cta-fg). */
+  ctaTone?: "warm" | "theme";
   /** Optional two-column objection-handling section, rendered right after the workflow section. */
   /** Optional benefits grid, rendered just before the value matrix. */
   benefits?: { eyebrow: string; title: string; subtitle: string; items: { icon: LucideIcon; title: string; text: string }[] };
@@ -389,7 +391,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
 
         {/* CTA final */}
         <Reveal>
-          <CtaBanner heading={content.cta.heading} body={content.cta.body} primaryHref="#contacto" primaryLabel={content.cta.label} note={content.cta.note} tone="warm" />
+          <CtaBanner heading={content.cta.heading} body={content.cta.body} primaryHref="#contacto" primaryLabel={content.cta.label} note={content.cta.note} tone={content.ctaTone ?? "warm"} />
         </Reveal>
 
         {/* Same contact section as the home page (id="contacto"), so the CTA buttons and the header button scroll to it. */}

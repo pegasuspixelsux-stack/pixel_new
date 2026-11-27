@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import * as m from "motion/react-m";
-import { ChevronDown, Feather, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
 import { mainNav, type NavItem } from "@/config/navigation";
 
@@ -38,7 +38,6 @@ export default function Navbar({ overHero = false }: { overHero?: boolean }) {
     >
       <nav className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-6 lg:px-16">
         <Link href="/" onClick={closeAll} className="flex items-center gap-2.5">
-          <Feather size={18} strokeWidth={1.5} aria-hidden />
           <span className="flex items-baseline gap-1.5">
             <span className="font-inter-display text-[1.0625rem] font-semibold tracking-[-0.01em]">{siteConfig.name.split(" ")[0]}</span>
             <span className="t-caption font-medium uppercase tracking-[0.2em]">

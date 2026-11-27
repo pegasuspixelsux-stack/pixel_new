@@ -32,6 +32,9 @@ const content: ProductLandingContent = {
   fullHeightHero: true,
   // No cards or panels: text and images sit directly on the page.
   boxless: true,
+  // Dark green page background with lighter green glows (app/globals.css), and a matching CTA banner.
+  themeClass: "theme-merkado-b2b",
+  ctaTone: "theme",
   eyebrow: "⚡ Portal de pedidos B2B para distribuidoras y mayoristas",
   brand: "Merkado B2B",
   headline: "El portal de pedidos diarios para uso de sus clientes.",
