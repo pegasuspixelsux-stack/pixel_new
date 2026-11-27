@@ -56,7 +56,7 @@ export interface ProductLandingContent {
   ctaTone?: "warm" | "theme";
   /** Optional two-column objection-handling section, rendered right after the workflow section. */
   /** Optional benefits grid, rendered just before the value matrix. */
-  benefits?: { eyebrow: string; title: string; subtitle: string; items: { icon: LucideIcon; title: string; text: string }[] };
+  benefits?: { eyebrow: string; title: string; subtitle?: string; items: { icon: LucideIcon; title: string; text: string }[] };
   /** Optional interactive tabbed simulator, rendered just before the value matrix (after the benefits). */
   simulator?: { eyebrow: string; title: string; subtitle: string; tabs: FlowSimulatorTab[] };
   /** Optional FAQ accordion, rendered between the value matrix and the final CTA. */
@@ -117,7 +117,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
           <div className="flex max-w-3xl flex-col gap-4">
             <span className={eyebrow}>{content.benefits.eyebrow}</span>
             <h2 className={h2}>{content.benefits.title}</h2>
-            <p className={`max-w-2xl ${lead} text-fg/70`}>{content.benefits.subtitle}</p>
+            {content.benefits.subtitle && <p className={`max-w-2xl ${lead} text-fg/70`}>{content.benefits.subtitle}</p>}
           </div>
           {/* 6-column grid: first row three cards, second row two wider cards, so five items fill both rows. */}
           <ul className="grid grid-cols-1 gap-6 md:grid-cols-6 lg:gap-8">
@@ -265,7 +265,8 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
         {workflowFirst && workflow}
         {workflowFirst && objection}
 
-        {/* Pilares */}
+        {/* Pilares (skipped when empty) */}
+        {pillars.length > 0 && (
         <Reveal>
           <section className={section}>
             <div className={`${container} flex flex-col gap-10 lg:gap-14`}>
@@ -313,8 +314,10 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
             </div>
           </section>
         </Reveal>
+        )}
 
-        {/* Funcionalidades */}
+        {/* Funcionalidades (skipped when empty) */}
+        {features.length > 0 && (
         <Reveal>
           <section className={section}>
             <div className={`${container} flex flex-col gap-16 lg:gap-24`}>
@@ -344,6 +347,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
             </div>
           </section>
         </Reveal>
+        )}
 
         {!workflowFirst && workflow}
         {!workflowFirst && objection}
@@ -352,7 +356,8 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
 
         {simulator}
 
-        {/* Matriz de valor */}
+        {/* Matriz de valor (skipped when empty) */}
+        {matrix.length > 0 && (
         <Reveal>
           <section className={section}>
             <div className={`${container} flex flex-col gap-10 lg:gap-14`}>
@@ -393,6 +398,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
             </div>
           </section>
         </Reveal>
+        )}
 
         {faq}
 
