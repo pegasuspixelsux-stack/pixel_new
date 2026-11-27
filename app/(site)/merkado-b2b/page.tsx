@@ -26,7 +26,7 @@ const content: ProductLandingContent = {
   workflowFirst: true,
   // Pillar cards on the dark surface (white text, cyan icons) instead of white cards.
   warmPillars: true,
-  eyebrow: "⚡ Portal de pedidos B2B para distribuidoras y mayoristas de alimentos",
+  eyebrow: "⚡ Portal de pedidos B2B para distribuidoras y mayoristas",
   brand: "Merkado B2B",
   headline: "El portal de pedidos diarios para uso de sus clientes.",
   subheadline:

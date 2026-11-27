@@ -74,7 +74,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
             <h2 className={h2}>{content.objection.title}</h2>
           </div>
           <div className="flex flex-col gap-6">
-            <p className="font-serif text-2xl leading-snug text-accent lg:text-3xl">{content.objection.highlight}</p>
+            <p className="font-inter-display text-2xl leading-snug font-medium tracking-[-0.03em] text-accent lg:text-3xl">{content.objection.highlight}</p>
             <p className="text-base leading-relaxed text-fg/70 md:text-lg">{content.objection.text}</p>
           </div>
         </div>
@@ -129,7 +129,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
           <div className="flex flex-col gap-4">
             {content.faq.items.map(({ q, a }) => (
               <details key={q} className={`group rounded-2xl p-5 lg:p-6 ${glass}`}>
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-serif text-xl leading-snug lg:text-2xl [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-inter-display text-xl leading-snug font-medium tracking-[-0.03em] lg:text-2xl [&::-webkit-details-marker]:hidden">
                   {q}
                   <Plus size={22} aria-hidden className="mt-1 shrink-0 text-accent transition-transform group-open:rotate-45" />
                 </summary>
