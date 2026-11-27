@@ -18,16 +18,16 @@ type Platform = {
   featured?: boolean;
 };
 
-// The three flagship platforms, Fresco first. Each links to its own landing page.
+// The three flagship platforms, Merkado B2B first. Each links to its own landing page.
 const platforms: Platform[] = [
   {
-    name: "Fresco",
+    name: "Merkado B2B",
     tag: "Distribuidoras & Mayoristas B2B",
-    subtitle: "Portal Privado de Pedidos B2B · Tecnología Merkado",
+    subtitle: "Portal Privado de Pedidos B2B",
     text: "Plataforma privada de abastecimiento para distribuidoras y proveedores de restaurantes y comercios. Tus clientes ingresan con su teléfono y PIN de 4 dígitos para cargar pedidos recurrentes en segundos, ordenando tu despacho y facturación diaria.",
-    image: "/plataformas/fresco.webp",
-    alt: "Fresco: tablero de pedidos de la distribuidora con nivel de precio y responsable de cada pedido, y en el celular la lista de favoritos de un restaurante con cantidades del día y el pedido confirmado",
-    href: "/fresco",
+    image: "/plataformas/merkadob2b.webp",
+    alt: "Merkado B2B: tablero de pedidos de la distribuidora con nivel de precio y responsable de cada pedido, y en el celular la lista de favoritos de un restaurante con cantidades del día y el pedido confirmado",
+    href: "/merkado-b2b",
     featured: true,
   },
   {

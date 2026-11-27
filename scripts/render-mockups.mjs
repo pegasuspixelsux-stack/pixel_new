@@ -21,6 +21,7 @@ const plataformas = (name) => ({ group: "plataformas", name, dir: "", out: "plat
 
 const scenes = [
   plataformas("fresco"),
+  plataformas("merkadob2b"), // home card for Merkado B2B (the Fresco scene with the Merkado B2B name)
   plataformas("dealio"),
   plataformas("oikos"),
   merkado("hero", 560, 560),
