@@ -17,7 +17,7 @@ export interface NavItem {
 const systems: NavItem[] = [
   { label: "Dealio", href: "/dealio", description: "Plataforma comercial y catálogo para automotoras." },
   { label: "Oikos", href: "/oikos", description: "Catálogo digital y gestión para inmobiliarias." },
-  { label: "Merkado", href: "/merkado", description: "Pedidos por WhatsApp y catálogo para alimentos y distribuidores." },
+  { label: "Merkado", href: "/merkado", description: "Pedidos online para locales gastronómicos y comercios de cercanía." },
   { label: "Merkado B2B", href: "/merkado-b2b", description: "Portal de pedidos diarios que las distribuidoras le dan a sus clientes." },
 ];
 

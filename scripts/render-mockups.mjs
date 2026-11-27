@@ -17,6 +17,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // CDNs cannot keep serving an old image under the same URL, then update the paths in app/(site)/merkado-b2b/page.tsx.
 const MERKADO_VERSION = "v2";
 const merkado = (name, width, height) => ({ group: "merkado-b2b", name, file: `${name}-${MERKADO_VERSION}`, dir: "merkado-b2b", out: "merkado-b2b", width, height, transparent: true });
+// Merkado (restaurants) page: scenes live next to the B2B ones (shared screens.js and photos), output to public/merkado.
+const retail = (name, width, height) => ({ group: "merkado-retail", name, file: `${name}-v1`, dir: "merkado-b2b", out: "merkado", width, height, transparent: true });
 const plataformas = (name) => ({ group: "plataformas", name, dir: "", out: "plataformas", width: 560, height: 420, transparent: false });
 
 const scenes = [
@@ -36,6 +38,10 @@ const scenes = [
   merkado("example-carnes", 240, 478),
   merkado("example-huerta", 240, 478),
   merkado("example-agua", 240, 478),
+  retail("merkado-hero", 560, 560),
+  retail("merkado-burger", 240, 478),
+  retail("merkado-pizza", 240, 478),
+  retail("merkado-pastas", 240, 478),
 ];
 
 const args = process.argv.slice(2);

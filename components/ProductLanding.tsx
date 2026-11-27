@@ -56,6 +56,8 @@ export interface ProductLandingContent {
   ctaTone?: "warm" | "theme";
   /** Optional examples row (rendered right after the benefits): one phone mockup per line of business, with a caption. */
   examples?: { eyebrow: string; title: string; subtitle?: string; items: { image: string; alt: string; title: string; text: string }[] };
+  /** Optional grid of other business types (photo, name, example items), rendered right after the examples. */
+  categories?: { eyebrow: string; title: string; subtitle?: string; items: { image: string; alt: string; title: string; text: string }[] };
   /** Optional two-column objection-handling section, rendered right after the workflow section. */
   /** Optional benefits grid, rendered just before the value matrix. */
   benefits?: { eyebrow: string; title: string; subtitle?: string; items: { icon: LucideIcon; title: string; text: string }[] };
@@ -153,6 +155,32 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                   <Image src={image} alt={alt} fill sizes="(min-width: 768px) 18rem, 66vw" className="object-contain object-top" />
                 </div>
                 <div className="flex max-w-[18rem] flex-col gap-1">
+                  <h3 className={title3}>{title}</h3>
+                  <p className={`${subhead} text-fg/70`}>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </Reveal>
+  );
+  const categories = content.categories && (
+    <Reveal>
+      <section className={section}>
+        <div className={`${container} flex flex-col gap-10 lg:gap-14`}>
+          <div className="flex max-w-3xl flex-col gap-4">
+            <span className={eyebrow}>{content.categories.eyebrow}</span>
+            <h2 className={h2}>{content.categories.title}</h2>
+            {content.categories.subtitle && <p className={`max-w-2xl ${lead} text-fg/70`}>{content.categories.subtitle}</p>}
+          </div>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-5 lg:gap-x-8">
+            {content.categories.items.map(({ image, alt, title, text }) => (
+              <li key={title} className="flex flex-col gap-4">
+                <div className="relative aspect-square w-full overflow-hidden rounded-2xl">
+                  <Image src={image} alt={alt} fill sizes="(min-width: 1024px) 18vw, (min-width: 768px) 30vw, 45vw" className="object-cover" />
+                </div>
+                <div className="flex flex-col gap-1">
                   <h3 className={title3}>{title}</h3>
                   <p className={`${subhead} text-fg/70`}>{text}</p>
                 </div>
@@ -385,6 +413,8 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
         {benefits}
 
         {examples}
+
+        {categories}
 
         {simulator}
 

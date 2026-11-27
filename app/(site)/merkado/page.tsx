@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
-import { LayoutDashboard, MessageCircle, Smartphone } from "lucide-react";
+import { Clock, MapPin, MessageSquareOff, Repeat, Smartphone, Sparkles } from "lucide-react";
 import ProductLanding, { type ProductLandingContent } from "@/components/ProductLanding";
+import { siteConfig } from "@/config/site.config";
+
+// Merkado (always with K): online ordering for restaurants and neighborhood shops (pizzerías, hamburgueserías,
+// pastas, rotiserías, sushi, cafeterías, minimercados). Same structure as the Merkado B2B page, in a wine/bordó theme.
+const whatsappHref = `https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}`;
+
+const description =
+  "Pedidos online para locales gastronómicos y comercios de cercanía: catálogo con fotos y precios, pedidos rápidos desde el celular y acompañamiento local en Punta del Este.";
 
 export const metadata: Metadata = {
-  title: "Merkado | Catálogo digital y pedidos por WhatsApp | Pegasus Pixels",
-  description:
-    "Catálogo digital intuitivo para pedidos directos por WhatsApp y panel de control para administrar productos, precios y stock en tiempo real.",
+  title: "Merkado | Pedidos online para locales gastronómicos y comercios | Pegasus Pixels",
+  description,
   // Own title and URL for the share card; the image falls back to the site default (/og/default.jpg) until this page gets its own.
   openGraph: {
-    title: "Merkado | Catálogo digital y pedidos por WhatsApp | Pegasus Pixels",
-    description:
-      "Catálogo digital intuitivo para pedidos directos por WhatsApp y panel de control para administrar productos, precios y stock en tiempo real.",
+    title: "Merkado | Pedidos online para locales gastronómicos y comercios | Pegasus Pixels",
+    description,
     url: "/merkado",
     siteName: "Pegasus Pixels",
     type: "website",
@@ -21,76 +27,68 @@ export const metadata: Metadata = {
 };
 
 const content: ProductLandingContent = {
-  eyebrow: "⚡ La plataforma de pedidos y catálogo para carnicerías, panaderías, pastas, verdulerías y distribuidores",
+  // Same blocks as Merkado B2B: hero, one benefits grid, examples, other business types, closing CTA + contact.
+  desktopCards: true,
+  framelessMockups: true,
+  fullHeightHero: true,
+  boxless: true,
+  // Dark wine / bordó background with a warm cream accent (app/globals.css .theme-merkado), matching CTA banner.
+  themeClass: "theme-merkado",
+  ctaTone: "theme",
+  eyebrow: "⚡ Pedidos online para locales gastronómicos y comercios de cercanía",
   brand: "Merkado",
-  headline: "Tu catálogo digital y pedidos por WhatsApp en un solo lugar.",
+  headline: "Pedidos rápidos para su local, sin llamadas ni audios.",
   subheadline:
-    "Merkado dota a carnicerías, panaderías, fábricas de pasta, verdulerías, almacenes, minimarkets y distribuidores de alimentos de un catálogo digital intuitivo para pedidos directos y un panel de control para administrar productos, precios y stock en tiempo real.",
-  heroPlaceholder: "HÉROE VISUAL: Catálogo Móvil + Pedido WhatsApp + Panel de Administración",
-  pillars: [
-    {
-      icon: Smartphone,
-      title: "Catálogo Móvil Intuitivo",
-      text: "Navegación ultra rápida por categorías (carnes, pastas, panadería, verduras, secos), buscador integrado y visualización limpia de productos.",
-      placeholder: "CAPTURA: Catálogo móvil por categorías",
-    },
-    {
-      icon: MessageCircle,
-      title: "Pedido Directo a WhatsApp",
-      text: "Generación de carrito preconfigurado que envía el detalle del pedido directamente al WhatsApp del comercio, sin fricción.",
-      placeholder: "CAPTURA: Carrito y pedido por WhatsApp",
-    },
-    {
-      icon: LayoutDashboard,
-      title: "Panel de Gestión en Tiempo Real",
-      text: "Actualiza precios, agrega o elimina ítems, marca productos sin stock y gestiona usuarios de forma instantánea.",
-      placeholder: "CAPTURA: Panel de administración",
-      stacked: true,
-    },
-  ],
-  features: [
-    {
-      id: "cliente",
-      eyebrow: "Experiencia del cliente",
-      title: "Armar el pedido, en un par de toques.",
-      items: [
-        "Búsqueda ágil por rubro: frescos, cortes de carne, especialidades.",
-        "Selección de cantidades o peso.",
-        "Checkout en un clic a WhatsApp.",
-      ],
-      placeholder: "CAPTURA: Catálogo, selección de cantidades y checkout",
-      reverse: false,
-    },
-    {
-      id: "comercio",
-      eyebrow: "Gestión para el comercio y el distribuidor",
-      title: "Tu catálogo, siempre al día.",
-      items: [
-        "Dashboard intuitivo para ajustar precios rápidamente.",
-        "Control de inventario: en stock o agotado.",
-        "Alta de nuevos productos y asignación de roles y usuarios.",
-      ],
-      placeholder: "CAPTURA: Dashboard de precios y stock",
-      reverse: true,
-    },
-  ],
-  workflowTitle: "De tu catálogo al pedido listo, en tres pasos.",
-  steps: [
-    { title: "Configura tu catálogo", text: "Carga tus productos y ajusta tus precios desde el panel." },
-    { title: "Tus clientes arman su pedido", text: "Navegan el catálogo, eligen cantidades y envían el pedido a tu WhatsApp." },
-    { title: "Recibes la orden lista", text: "La orden llega lista para preparar, cobrar y despachar." },
-  ],
-  matrix: [
-    { problem: "Listas de precios desactualizadas", result: "Catálogo siempre al día, por rubro" },
-    { problem: "Chat caótico con pedidos desordenados", result: "Pedidos estructurados, con detalle y cantidades" },
-    { problem: "Productos agotados que se siguen ofreciendo", result: "Stock marcado en tiempo real: en stock o agotado" },
-    { problem: "Clientes que preguntan precios uno por uno", result: "Catálogo móvil con buscador y categorías, 24/7" },
-    { problem: "Cambios de precio que tardan en llegar a todos", result: "Precios actualizados al instante desde el panel" },
-  ],
+    "Sus clientes eligen del catálogo con fotos y precios, desde el celular o la computadora, y envían el pedido listo. Usted lo recibe completo y ordenado.",
+  secondaryCta: { label: "Hablar por WhatsApp", href: whatsappHref, external: true },
+  heroPlaceholder: "Catálogos de Merkado en el celular: una hamburguesería y una pizzería con sus ofertas y productos",
+  // Code-rendered mockups: scripts/mockups/merkado-b2b/merkado-*.html -> public/merkado/*.webp (npm run mockups -- merkado-retail).
+  heroImage: "/merkado/merkado-hero-v1.webp",
+  pillars: [],
+  features: [],
+  // No step-by-step walkthrough: an empty list hides the "Cómo funciona" section.
+  workflowTitle: "",
+  steps: [],
+  benefits: {
+    eyebrow: "Beneficios",
+    title: "Lo que gana su local",
+    items: [
+      { icon: Smartphone, title: "Pedidos en pocos toques", text: "Sus clientes arman el pedido desde el celular o la computadora, a su ritmo, sin esperar que atiendan el teléfono." },
+      { icon: MessageSquareOff, title: "Menos errores, sin audios", text: "Cada pedido llega escrito y completo: productos, cantidades, aclaraciones y forma de entrega." },
+      { icon: Sparkles, title: "Catálogo claro y tentador", text: "Fotos, precios y descripciones siempre al día. Lo que no hay se pausa en un momento." },
+      { icon: Repeat, title: "El pedido de siempre, rápido", text: "Los clientes habituales repiten su pedido favorito o lo arman en segundos." },
+      { icon: Clock, title: "Promos y combos destacados", text: "La oferta del día aparece primero, en la portada del catálogo, para vender más en cada pedido." },
+      { icon: MapPin, title: "Acompañamiento local", text: "Puesta en marcha y soporte directo en Punta del Este, Maldonado, Uruguay. Sin desarrollos a medida." },
+    ],
+  },
+  examples: {
+    eyebrow: "Ejemplos",
+    title: "Un catálogo con la identidad de cada local",
+    subtitle: "Así se ve Merkado en tres rubros: sus colores, su logo y sus promos.",
+    items: [
+      { image: "/merkado/merkado-burger-v1.webp", alt: "Catálogo de una hamburguesería en naranja, con combo del día y hamburguesas, papas y aros de cebolla", title: "La Brasa Burgers", text: "Hamburguesas: combos, extras y papas." },
+      { image: "/merkado/merkado-pizza-v1.webp", alt: "Catálogo de una pizzería en rojo sobre fondo oscuro, con promo 2x1 y pizzas por tamaño", title: "Lo de Nino", text: "Pizzería: promos del día y pizzas por tamaño." },
+      { image: "/merkado/merkado-pastas-v1.webp", alt: "Catálogo de una fábrica de pastas en dorado sobre fondo crema, con ravioles caseros y pastas por kilo", title: "Pastas La Nonna", text: "Pastas frescas: por kilo, con salsas." },
+    ],
+  },
+  categories: {
+    eyebrow: "Otros rubros",
+    title: "Para los pedidos de todos los días",
+    subtitle: "Los rubros que más se piden por delivery y para llevar en Punta del Este.",
+    items: [
+      { image: "/merkado/rubros/empanadas.webp", alt: "Empanadas doradas en un plato", title: "Empanadas y rotisería", text: "Por docena, platos del día y minutas." },
+      { image: "/merkado/rubros/chivito.webp", alt: "Sándwich de carne con queso", title: "Chivitos y sándwiches", text: "Chivitos, sándwiches y milanesas al pan." },
+      { image: "/merkado/rubros/sushi.webp", alt: "Bandeja de sushi con rolls y nigiris", title: "Sushi", text: "Piezas, combinados y promos por cantidad." },
+      { image: "/merkado/rubros/helado.webp", alt: "Cucurucho de helado con bochas de colores", title: "Cafetería y heladería", text: "Helados por kilo, café y pastelería." },
+      { image: "/merkado/rubros/minimercado.webp", alt: "Interior de un minimercado con frutas y verduras", title: "Minimercado y bebidas", text: "Almacén, bebidas y pedidos para el fin de semana." },
+    ],
+  },
+  matrix: [],
   cta: {
-    heading: "Agenda una presentación de Merkado.",
-    body: "Te mostramos el catálogo, el pedido por WhatsApp y el panel funcionando con los productos de tu comercio.",
-    label: "Agendar presentación",
+    heading: "Véalo funcionando con el menú de su local.",
+    body: "Le muestro Merkado con sus productos y precios de ejemplo, en una demo breve y sin compromiso.",
+    label: "Solicitar Demostración",
+    note: "Respuesta directa, sin intermediarios.",
   },
 };
 

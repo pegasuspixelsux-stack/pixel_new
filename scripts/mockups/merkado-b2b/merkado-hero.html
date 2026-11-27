@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Merkado hero: 560x560 CSS px, two storefront phones side by side. Rendered to public/merkado/merkado-hero-v1.webp. -->
+<link rel="stylesheet" href="merkado.css">
+<style>
+  html, body { width: 560px; height: 560px; }
+  .pair { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 22px; }
+  .pair .phone { position: relative; zoom: 1.18; }
+  .pair .phone:first-child { margin-top: 40px; }
+  .pair .phone:last-child { margin-top: -40px; }
+</style>
+</head>
+<body class="clear">
+<div class="pair"><div class="phone" data-screen="store" data-store="burger"></div><div class="phone" data-screen="store" data-store="pizza"></div></div>
+<script src="screens.js"></script>
+</body>
+</html>

@@ -197,6 +197,28 @@ const desktops = {
 // Example storefronts (examples section): one catalog per line of business, each with its own color and logo.
 // Fictional businesses and prices.
 const stores = {
+  // Merkado (restaurants): fictional places, prices in Uruguayan pesos.
+  burger: {
+    name: "La Brasa Burgers", tag: "Hamburguesas", color: "#e8871e", soft: "#fdebd6", logo: "🍔", screen: undefined,
+    search: "Buscar hamburguesas, combos…",
+    hero: { kicker: "Combo del día", title: "Doble cheddar + papas", deal: "$ 490", sub: "hasta las 23:00" },
+    photo: "hero-burger",
+    products: [["burger-doble", "Doble cheddar", "Con pickles", "$ 390"], ["burger-pollo", "Crispy chicken", "Con lechuga", "$ 360"], ["papas", "Papas fritas", "Porción grande", "$ 180"], ["aros", "Aros de cebolla", "8 unidades", "$ 190"]],
+  },
+  pizza: {
+    name: "Lo de Nino", tag: "Pizzería", color: "#d32f2f", soft: "#fde3e3", logo: "🍕", screen: "darkRed",
+    search: "Buscar pizzas, fainá…",
+    hero: { kicker: "Promo martes", title: "Muzzarella grande", deal: "2x1", sub: "retiro o delivery" },
+    photo: "hero-pizza",
+    products: [["muzzarella", "Muzzarella", "Grande · 8 porciones", "$ 520"], ["pepperoni", "Pepperoni", "Grande", "$ 610"], ["fugazzeta", "Fugazzeta", "Grande", "$ 590"], ["calzone", "Calzone", "Jamón y queso", "$ 450"]],
+  },
+  pastas: {
+    name: "Pastas La Nonna", tag: "Pastas frescas", color: "#b07d1c", soft: "#f6ead0", logo: "🍝", screen: "cream",
+    search: "Buscar pastas, salsas…",
+    hero: { kicker: "Hecho hoy", title: "Ravioles caseros", deal: "20% OFF", sub: "por kilo, retiro o delivery" },
+    photo: "hero-pastas",
+    products: [["ravioles", "Ravioles de ricota", "Por kilo", "$ 690"], ["noquis", "Ñoquis", "Por kilo", "$ 480"], ["tallarines", "Tallarines", "Con salsa", "$ 420"], ["lasagna", "Lasagna", "Porción", "$ 390"]],
+  },
   carnes: {
     name: "El Corral", tag: "Mercado de carnes", color: "#d6363a", soft: "#fde8e8", logo: "🐂",
     search: "Buscar cortes, embutidos…",
@@ -228,6 +250,8 @@ const storefront = (key) => {
   const screens = {
     darkGreen: { bg: "#0f2a1b", text: "#f2fbf5", muted: "#9cc3ab", tile: "#15361f", line: "#24503a", soft: "#1d4430", accent: "#5fd38a" },
     lightBlue: { bg: "#c6e6f8", text: "var(--ink)", muted: "#45677f", tile: "#ffffff", line: "#a6d3ee", soft: "#d7eefb", accent: "#11679a" },
+    darkRed: { bg: "#2a0a10", text: "#fdf2f3", muted: "#d3a5ad", tile: "#3a1118", line: "#5a1e29", soft: "#4a1720", accent: "#ff8a8a" },
+    cream: { bg: "#fbf4e6", text: "var(--ink)", muted: "#7a6a52", tile: "#ffffff", line: "#eadcc0", soft: "#f3e7cc", accent: "#9a6410" },
   };
   const ui = screens[t.screen] ?? { bg: "#ffffff", text: "var(--ink)", muted: "var(--muted)", tile: "#ffffff", line: "var(--line)", soft: t.soft, accent: t.color };
   const cart = `<span style="position:relative;width:24px;height:24px;border-radius:5px;background:${ui.soft};display:grid;place-items:center;font-size:11px">🛒<b style="position:absolute;top:-4px;right:-4px;min-width:12px;height:12px;border-radius:6px;background:${t.color};color:#fff;font-size:7px;display:grid;place-items:center;padding:0 2px">3</b></span>`;
