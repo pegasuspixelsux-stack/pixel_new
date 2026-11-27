@@ -6,6 +6,7 @@ import { Hook } from "./scenes/Hook";
 import { Orders } from "./scenes/Orders";
 import { Pricing } from "./scenes/Pricing";
 import { Reorder } from "./scenes/Reorder";
+import { palettes, paletteVars } from "./theme";
 
 // Scene lengths in frames at 30 fps (total 720 = 24 s). Each scene fades its own content in and out over the
 // shared animated background, so cuts read as soft dissolves.
@@ -20,7 +21,7 @@ export const SCENES = [
 export const TOTAL_FRAMES = SCENES.reduce((sum, s) => sum + s.frames, 0);
 
 export const MerkadoPromo: React.FC = () => (
-  <AbsoluteFill>
+  <AbsoluteFill style={paletteVars(palettes.b2b)}>
     {/* Original house track (scripts/make-music.mjs), 120 BPM: the drop lands on the 0:04 cut. 80% volume so it sits
         near the -14 LUFS that social platforms normalize to. */}
     <Audio src={music} volume={0.8} />

@@ -4,7 +4,7 @@ import { rise, useEnter } from "../components/anim";
 import { colors, fontFamily, layout, type } from "../theme";
 
 // 0:19-0:24. Local touch + call to action: who is behind it, where, and how to ask for a demo.
-export const Cta: React.FC<{ duration: number }> = ({ duration }) => {
+export const Cta: React.FC<{ duration: number; brand?: string }> = ({ duration, brand: brandName = "Merkado B2B" }) => {
   const frame = useCurrentFrame();
   const local = useEnter(0);
   const brand = useEnter(10);
@@ -27,7 +27,7 @@ export const Cta: React.FC<{ duration: number }> = ({ duration }) => {
       {/* Brand, button and contact centered in the space below the location line. */}
       <div style={{ fontFamily, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 34, textAlign: "center", alignSelf: "stretch", width: "100%", paddingBottom: 80 }}>
         <div style={{ ...rise(brand) }}>
-          <div style={{ fontSize: 132, fontWeight: 800, letterSpacing: "-0.035em", lineHeight: 1, color: colors.accent }}>Merkado B2B</div>
+          <div style={{ fontSize: 132, fontWeight: 800, letterSpacing: "-0.035em", lineHeight: 1, color: colors.accent }}>{brandName}</div>
         </div>
         <div style={{ fontSize: 36, fontWeight: 500, color: colors.text, ...rise(by, 20) }}>por Pegasus Pixels · pegasuspixels.com</div>
         <div
@@ -39,7 +39,7 @@ export const Cta: React.FC<{ duration: number }> = ({ duration }) => {
             background: colors.accent,
             borderRadius: 999,
             padding: "30px 72px",
-            boxShadow: `0 0 ${20 + pulse * 40}px rgba(102,255,255,${0.25 + pulse * 0.3})`,
+            boxShadow: `0 0 ${20 + pulse * 40}px rgba(var(--p-accent-rgb), ${0.25 + pulse * 0.3})`,
             ...rise(button, 30),
           }}
         >

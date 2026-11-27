@@ -43,11 +43,11 @@ export const Phone: React.FC<{ children: React.ReactNode; style?: React.CSSPrope
 );
 
 /** App top bar inside the phone: distributor logo + name, and a right-side slot. */
-export const AppBar: React.FC<{ title: string; right?: React.ReactNode }> = ({ title, right }) => (
+export const AppBar: React.FC<{ title: string; right?: React.ReactNode; logo?: React.ReactNode; titleColor?: string }> = ({ title, right, logo, titleColor }) => (
   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "4px 28px 18px" }}>
     <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-      <div style={{ width: 44, height: 44, borderRadius: 12, background: `linear-gradient(135deg, ${colors.accent}, #c46bd8)`, display: "grid", placeItems: "center", fontWeight: 800, fontSize: 22 }}>M</div>
-      <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>{title}</span>
+      {logo ?? <div style={{ width: 44, height: 44, borderRadius: 12, background: `linear-gradient(135deg, ${colors.accent}, #c46bd8)`, display: "grid", placeItems: "center", fontWeight: 800, fontSize: 22 }}>M</div>}
+      <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.01em", whiteSpace: "nowrap", color: titleColor }}>{title}</span>
     </div>
     {right}
   </div>

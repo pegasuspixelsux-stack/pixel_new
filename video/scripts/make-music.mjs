@@ -1,4 +1,7 @@
-// Synthesizes an original 24 s house track for the promo: src/audio/house-120bpm.wav (44.1 kHz, 16-bit stereo).
+// Synthesizes the original 24 s house tracks for the promos (44.1 kHz, 16-bit stereo):
+//   node scripts/make-music.mjs b2b     -> src/audio/house-120bpm.wav  (Merkado B2B: A minor, pads, offbeat bass)
+//   node scripts/make-music.mjs retail  -> src/audio/house-retail.wav  (Merkado: F minor, chord stabs, bouncing
+//                                          octave bass, swung 16th hats, snare roll into the drop)
 // No samples or third-party music: every sound is generated here, and the noise is seeded, so the output is identical
 // on every run. 120 BPM: one bar = 2 s, so the drop at bar 3 lands exactly on the 0:04 scene cut.
 //   bars 1-2  (0-4 s)   intro: filtered pads opening up, light hats, noise riser into the drop
@@ -8,6 +11,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+const VARIANT = process.argv[2] === "retail" ? "retail" : "b2b";
+const RETAIL = VARIANT === "retail";
 const SR = 44100;
 const BPM = 120;
 const BEAT = 60 / BPM; // 0.5 s
@@ -19,7 +24,7 @@ const L = new Float32Array(N);
 const R = new Float32Array(N);
 
 // Seeded noise (mulberry32) so every render is the same.
-let seed = 0x5eed1234;
+let seed = RETAIL ? 0x7a11c0de : 0x5eed1234;
 const rand = () => {
   seed |= 0;
   seed = (seed + 0x6d2b79f5) | 0;
@@ -106,8 +111,13 @@ function bass(t0, note, len) {
   }
 }
 
-// Chord progression, one chord per bar: Am7 - Fmaj7 - Cmaj7 - G (A minor).
-const chords = [
+// Chord progression, one chord per bar. B2B: Am7 - Fmaj7 - Cmaj7 - G (A minor). Retail: Fm7 - Dbmaj7 - Eb - Cm7 (F minor).
+const chords = RETAIL ? [
+  { root: 41, notes: [56, 60, 63, 65] }, // Fm7
+  { root: 37, notes: [56, 60, 61, 65] }, // Dbmaj7
+  { root: 39, notes: [55, 58, 63, 67] }, // Eb
+  { root: 36, notes: [55, 58, 60, 63] }, // Cm7
+] : [
   { root: 45, notes: [57, 60, 64, 67] }, // Am7
   { root: 41, notes: [53, 57, 60, 64] }, // Fmaj7
   { root: 48, notes: [55, 60, 64, 71] }, // Cmaj7 (voiced around C)
@@ -142,8 +152,46 @@ function pads() {
     const inBar = t % BAR;
     const edge = Math.min(1, inBar / 0.02, (BAR - inBar) / 0.02);
     const d = t >= DROP ? 1 - 0.65 * duck[i] : 1;
-    const g = 0.11 * edge * d * (t < DROP ? 0.85 + 0.15 * (t / DROP) : 1);
+    const g = 0.11 * edge * d * (t < DROP ? 0.85 + 0.15 * (t / DROP) : RETAIL ? 0.35 : 1);
     add(i, lpL * g, lpR * g);
+  }
+}
+
+// Retail: short chord stabs (saw + square, filtered, quick decay), classic house piano/organ hits.
+function stab(t0, notes) {
+  const start = Math.round(t0 * SR);
+  const len = 0.16;
+  const ph = new Float64Array(notes.length * 2);
+  let lpL = 0, lpR = 0;
+  for (let j = 0; j < len * SR; j++) {
+    const t = j / SR;
+    let sL = 0, sR = 0;
+    notes.forEach((n, k) => {
+      const f = midi(n + 12);
+      ph[k * 2] = (ph[k * 2] + (f * 0.997) / SR) % 1;
+      ph[k * 2 + 1] = (ph[k * 2 + 1] + (f * 1.003) / SR) % 1;
+      sL += ph[k * 2] * 2 - 1 + (ph[k * 2 + 1] < 0.5 ? 0.4 : -0.4);
+      sR += ph[k * 2 + 1] * 2 - 1 + (ph[k * 2] < 0.5 ? 0.4 : -0.4);
+    });
+    const a = lpCoef(900 + 2600 * Math.exp(-t * 18));
+    lpL += a * (sL - lpL);
+    lpR += a * (sR - lpR);
+    const env = Math.min(1, t / 0.003) * Math.exp(-t * 16);
+    add(start + j, lpL * env * 0.085, lpR * env * 0.085);
+  }
+}
+
+// Retail: snare (noise + body) for the roll into the drop.
+function snare(t0, gain) {
+  const start = Math.round(t0 * SR);
+  let lp = 0, ph = 0;
+  for (let j = 0; j < 0.18 * SR; j++) {
+    const t = j / SR;
+    ph = (ph + 190 / SR) % 1;
+    const x = noise();
+    lp += lpCoef(5000) * (x - lp);
+    const v = (lp * 0.8 + Math.sin(2 * Math.PI * ph) * 0.35 * Math.exp(-t * 30)) * Math.exp(-t * 22) * gain;
+    add(start + j, v, v * 0.95);
   }
 }
 
@@ -171,11 +219,28 @@ for (let b = 0; b < bars; b++) {
     if (drop) kick(t);
     if (drop && (beat === 1 || beat === 3)) clap(t);
     hat(t + BEAT / 2, true, drop ? 0.16 : 0.11, 0.25); // offbeat open hat
-    if (drop) {
+    if (drop && !RETAIL) {
       hat(t + BEAT / 4, false, 0.06, -0.3);
       hat(t + (3 * BEAT) / 4, false, 0.06, -0.3);
       // offbeat bass: root, octave on the last offbeat of the bar
       bass(t + BEAT / 2, chordAt(t).root + (beat === 3 ? 12 : 0), BEAT / 2 - 0.02);
+    }
+    if (drop && RETAIL) {
+      // swung 16th closed hats (even 16ths pushed late)
+      const swing = 0.03;
+      hat(t + BEAT / 4 + swing, false, 0.07, -0.3);
+      hat(t + (3 * BEAT) / 4 + swing, false, 0.05, -0.3);
+      // bouncing octave bass: root on the offbeat, octave on the last 16th
+      bass(t + BEAT / 2, chordAt(t).root, BEAT / 4 - 0.01);
+      bass(t + (3 * BEAT) / 4 + swing, chordAt(t).root + 12, BEAT / 4 - 0.02);
+      // chord stabs on the offbeat, plus a syncopated hit on the "a" of beats 2 and 4
+      stab(t + BEAT / 2, chordAt(t).notes);
+      if (beat === 1 || beat === 3) stab(t + (3 * BEAT) / 4 + swing, chordAt(t).notes);
+    }
+    // Retail: snare roll in the second intro bar, speeding up into the drop
+    if (RETAIL && b === 1) {
+      const steps = beat < 2 ? 2 : 4;
+      for (let k = 0; k < steps; k++) snare(t + (k * BEAT) / steps, 0.12 + 0.28 * ((beat * 4 + k * (4 / steps)) / 16));
     }
   }
 }
@@ -219,6 +284,6 @@ header.writeUInt32LE(data.length, 40);
 
 const outDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "audio");
 await mkdir(outDir, { recursive: true });
-const out = path.join(outDir, "house-120bpm.wav");
+const out = path.join(outDir, RETAIL ? "house-retail.wav" : "house-120bpm.wav");
 await writeFile(out, Buffer.concat([header, data]));
-console.log(`Wrote ${path.relative(process.cwd(), out)}: ${DURATION} s, ${BPM} BPM, ${(data.length / 1048576).toFixed(1)} MB`);
+console.log(`Wrote ${path.relative(process.cwd(), out)} (${VARIANT}): ${DURATION} s, ${BPM} BPM, ${(data.length / 1048576).toFixed(1)} MB`);

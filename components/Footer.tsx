@@ -8,8 +8,9 @@ import { siteConfig } from "@/config/site.config";
 // `file` entries are static files (the promo video), opened in a new tab instead of client-side navigation.
 const solutions: { label: string; href: string; file?: boolean }[] = [
   { label: "Merkado B2B — Distribuidoras", href: "/merkado-b2b" },
-  // Promo video rendered from video/ (Remotion); bump the -vN suffix when replacing it so caches fetch the new file.
-  { label: "Merkado B2B — Video", href: "/video/merkado-b2b-promo-v2.mp4", file: true },
+  // Promo videos open their player page (config/videos.ts), which links back to the landing page after playing.
+  { label: "Merkado B2B — Video", href: "/videos/merkado-b2b" },
+  { label: "Merkado — Video", href: "/videos/merkado" },
   { label: "Dealio — Automotriz", href: "/dealio" },
   { label: "Oikos — Inmobiliario", href: "/oikos" },
   { label: "Merkado — Catálogos", href: "/merkado" },

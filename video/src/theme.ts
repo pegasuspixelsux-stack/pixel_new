@@ -3,14 +3,38 @@ import { loadFont } from "@remotion/google-fonts/Inter";
 // Inter in the weights the type scale uses (regular body, semibold titles, bold headlines).
 export const { fontFamily } = loadFont("normal", { weights: ["400", "500", "600", "700", "800"], subsets: ["latin"] });
 
-// Same palette as the Merkado B2B page (app/globals.css .theme-merkado-b2b): dark green base, cyan accent.
+// Page palettes, one per video. Components read them through CSS variables (var(--p-...)), set on each
+// composition's root with paletteVars(), so both promos share the same components.
+export const palettes = {
+  // Merkado B2B page (app/globals.css .theme-merkado-b2b): dark green base, cyan accent.
+  b2b: {
+    bg: "#061a12", glowA: "rgba(56, 176, 112, 0.55)", glowA2: "rgba(30, 112, 72, 0.2)", glowB: "rgba(126, 214, 152, 0.35)", glowB2: "rgba(62, 150, 96, 0.14)",
+    center: "rgba(3, 16, 10, 0.75)", center2: "rgba(3, 16, 10, 0.4)", text: "#f2fbf5", textMuted: "rgba(242, 251, 245, 0.72)", accent: "#66ffff", accentRgb: "102, 255, 255",
+  },
+  // Merkado page (app/globals.css .theme-merkado): dark wine / bordo base, warm cream accent.
+  retail: {
+    bg: "#1a0609", glowA: "rgba(168, 38, 60, 0.55)", glowA2: "rgba(110, 22, 38, 0.24)", glowB: "rgba(214, 96, 110, 0.32)", glowB2: "rgba(150, 50, 64, 0.15)",
+    center: "rgba(18, 3, 6, 0.85)", center2: "rgba(18, 3, 6, 0.5)", text: "#fdf2f3", textMuted: "rgba(253, 242, 243, 0.74)", accent: "#ffd2b8", accentRgb: "255, 210, 184",
+  },
+} as const;
+export type Palette = (typeof palettes)[keyof typeof palettes];
+
+/** CSS variables for a palette; put them on the composition root. */
+export const paletteVars = (p: Palette) =>
+  ({
+    "--p-bg": p.bg, "--p-glow-a": p.glowA, "--p-glow-a2": p.glowA2, "--p-glow-b": p.glowB, "--p-glow-b2": p.glowB2,
+    "--p-center": p.center, "--p-center2": p.center2, "--p-text": p.text, "--p-text-muted": p.textMuted, "--p-accent": p.accent, "--p-accent-rgb": p.accentRgb,
+  }) as React.CSSProperties;
+
+/** Accent with alpha, from the palette's RGB triplet (works inside any CSS color). */
+export const accentA = (alpha: number) => `rgba(var(--p-accent-rgb), ${alpha})`;
+
+// Colors used by components: page colors come from the active palette; the in-app UI neutrals are shared.
 export const colors = {
-  bg: "#061a12",
-  glowTopLeft: "rgba(56, 176, 112, 0.55)",
-  glowBottomRight: "rgba(126, 214, 152, 0.35)",
-  text: "#f2fbf5",
-  textMuted: "rgba(242, 251, 245, 0.72)",
-  accent: "#66ffff",
+  bg: "var(--p-bg)",
+  text: "var(--p-text)",
+  textMuted: "var(--p-text-muted)",
+  accent: "var(--p-accent)",
   ink: "#161320",
   inkMuted: "#6b6878",
   line: "#e9e8ef",

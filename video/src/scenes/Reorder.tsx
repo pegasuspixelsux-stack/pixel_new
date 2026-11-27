@@ -42,7 +42,7 @@ export const Reorder: React.FC<{ duration: number }> = ({ duration }) => {
               textAlign: "center",
               fontSize: 28,
               fontWeight: 700,
-              boxShadow: frame >= TAP ? `0 0 0 ${interpolate(frame, [TAP, TAP + 14], [0, 14], { extrapolateRight: "clamp" })}px rgba(102,255,255,${interpolate(frame, [TAP, TAP + 14], [0.5, 0], { extrapolateRight: "clamp" })})` : "none",
+              boxShadow: frame >= TAP ? `0 0 0 ${interpolate(frame, [TAP, TAP + 14], [0, 14], { extrapolateRight: "clamp" })}px rgba(var(--p-accent-rgb), ${interpolate(frame, [TAP, TAP + 14], [0.5, 0], { extrapolateRight: "clamp" })})` : "none",
             }}
           >
             ↻ Repetir pedido habitual
