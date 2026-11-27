@@ -2,20 +2,22 @@ import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "rem
 import { colors, layout } from "../theme";
 
 /** Scene layout: text block at the top of the safe area, visual below; fades in and out at the edges of the scene. */
-export const Scene: React.FC<{ duration: number; text: React.ReactNode; children: React.ReactNode; fadeIn?: boolean; fadeOut?: boolean }> = ({
-  duration,
-  text,
-  children,
-  fadeIn = true,
-  fadeOut = true,
-}) => {
+export const Scene: React.FC<{
+  duration: number;
+  text: React.ReactNode;
+  children: React.ReactNode;
+  fadeIn?: boolean;
+  fadeOut?: boolean;
+  /** Bottom padding: mockups can go down to layout.visualBottom; scenes whose visual area holds text use layout.safeBottom. */
+  bottom?: number;
+}> = ({ duration, text, children, fadeIn = true, fadeOut = true, bottom = layout.visualBottom }) => {
   const frame = useCurrentFrame();
   const opacity = Math.min(
     fadeIn ? interpolate(frame, [0, 10], [0, 1], { extrapolateRight: "clamp" }) : 1,
     fadeOut ? interpolate(frame, [duration - 10, duration], [1, 0], { extrapolateLeft: "clamp" }) : 1,
   );
   return (
-    <AbsoluteFill style={{ opacity, padding: `${layout.safeTop}px ${layout.sidePadding}px ${layout.safeBottom}px`, display: "flex", flexDirection: "column", gap: 64 }}>
+    <AbsoluteFill style={{ opacity, padding: `${layout.safeTop}px ${layout.sidePadding}px ${bottom}px`, display: "flex", flexDirection: "column", gap: layout.gap }}>
       <div style={{ flex: "none" }}>{text}</div>
       <div style={{ flex: 1, position: "relative", display: "flex", justifyContent: "center", alignItems: "flex-start" }}>{children}</div>
     </AbsoluteFill>

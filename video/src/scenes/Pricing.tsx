@@ -1,9 +1,9 @@
 import { interpolate, useCurrentFrame } from "remotion";
-import { AppBar, Phone } from "../components/Phone";
+import { AppBar, PHONE, Phone } from "../components/Phone";
 import { ProductRow, Scene } from "../components/Scene";
 import { SceneText } from "../components/Text";
 import { rise, useEnter } from "../components/anim";
-import { colors } from "../theme";
+import { colors, fitScale } from "../theme";
 
 // 0:09-0:14. Prices per account + 24/7: the same catalog switches between two customers and every price follows
 // that customer's list; then a late-night order lands.
@@ -17,6 +17,9 @@ const products = [
   { photo: "limon.webp", name: "Limón", pack: "Cajón 18 kg", prices: ["$ 1.050", "$ 960"] },
   { photo: "banana.webp", name: "Banana", pack: "Caja 20 kg", prices: ["$ 1.380", "$ 1.290"] },
 ];
+// Text block height (caption 36 + 22 + two-line title 152 + 22 + two-line body 106), used to size the phone.
+const TEXT_H = 338;
+const SCALE = fitScale(TEXT_H, PHONE.width, PHONE.height);
 const SWITCH = 62; // frame the account (and its prices) changes
 
 export const Pricing: React.FC<{ duration: number }> = ({ duration }) => {
@@ -29,7 +32,7 @@ export const Pricing: React.FC<{ duration: number }> = ({ duration }) => {
   const swapOpacity = swap < 0.5 ? 1 - swap * 2 : (swap - 0.5) * 2;
   return (
     <Scene duration={duration} text={<SceneText caption="Precios por cuenta" title="Cada cliente, su lista. A cualquier hora." body="Catálogo y tarifas por cliente, con pedidos que entran 24/7." />}>
-      <Phone style={{ ...rise(phone, 160), transform: `translateY(${interpolate(phone, [0, 1], [160, 0])}px) scale(0.92)`, transformOrigin: "top center" }}>
+      <Phone style={{ ...rise(phone, 160), transform: `translateY(${interpolate(phone, [0, 1], [160, 0])}px) scale(${SCALE})`, transformOrigin: "top center" }}>
         <AppBar title="Del Sur Mayorista" />
         <div style={{ margin: "0 24px 20px", padding: "18px 20px", borderRadius: 20, background: colors.soft, display: "flex", alignItems: "center", gap: 16, opacity: swapOpacity }}>
           <span style={{ width: 56, height: 56, borderRadius: "50%", background: colors.ink, color: colors.accent, display: "grid", placeItems: "center", fontSize: 20, fontWeight: 700 }}>{accounts[a].initials}</span>

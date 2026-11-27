@@ -1,11 +1,16 @@
 import { interpolate, useCurrentFrame } from "remotion";
 import { SceneText } from "../components/Text";
 import { Scene } from "../components/Scene";
-import { rise, useEnter } from "../components/anim";
-import { colors, fontFamily } from "../theme";
+import { useEnter } from "../components/anim";
+import { colors, fitScale, fontFamily } from "../theme";
 
 // 0:14-0:19. Orders arrive structured: a distributor's inbox fills with complete orders, ready to review before
 // invoicing. Teaser level only: no internal rules or workflow steps.
+// Text block height (caption + two-line title + two-line body) and the panel's natural size, used to scale it up.
+const TEXT_H = 338;
+const PANEL = { width: 888, height: 760 };
+const SCALE = fitScale(TEXT_H, PANEL.width, PANEL.height);
+
 const orders = [
   { id: "#1132", client: "Bistró Manantiales", items: 5, total: "$ 11.580", time: "06:41" },
   { id: "#1131", client: "Parrilla La Barra", items: 7, total: "$ 33.478", time: "06:12" },
@@ -32,7 +37,9 @@ export const Orders: React.FC<{ duration: number }> = ({ duration }) => {
           display: "flex",
           flexDirection: "column",
           gap: 20,
-          ...rise(panel, 120),
+          opacity: panel,
+          transform: `translateY(${interpolate(panel, [0, 1], [120, 0])}px) scale(${SCALE})`,
+          transformOrigin: "top center",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>

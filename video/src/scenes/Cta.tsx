@@ -1,7 +1,7 @@
 import { interpolate, useCurrentFrame } from "remotion";
 import { Scene } from "../components/Scene";
 import { rise, useEnter } from "../components/anim";
-import { colors, fontFamily, type } from "../theme";
+import { colors, fontFamily, layout, type } from "../theme";
 
 // 0:19-0:24. Local touch + call to action: who is behind it, where, and how to ask for a demo.
 export const Cta: React.FC<{ duration: number }> = ({ duration }) => {
@@ -16,6 +16,7 @@ export const Cta: React.FC<{ duration: number }> = ({ duration }) => {
     <Scene
       duration={duration}
       fadeOut={false}
+      bottom={layout.safeBottom}
       text={
         <div style={{ fontFamily, display: "flex", flexDirection: "column", gap: 22 }}>
           <span style={{ ...type.caption, color: colors.accent, ...rise(local, 20) }}>Acompañamiento local</span>

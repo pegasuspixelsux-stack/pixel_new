@@ -1,9 +1,9 @@
 import { interpolate, useCurrentFrame } from "remotion";
-import { AppBar, Phone } from "../components/Phone";
+import { AppBar, PHONE, Phone } from "../components/Phone";
 import { ProductRow, Scene, money } from "../components/Scene";
 import { SceneText } from "../components/Text";
 import { rise, useEnter } from "../components/anim";
-import { colors } from "../theme";
+import { colors, fitScale } from "../theme";
 
 // 0:04-0:09. Quick reorder: the saved usual order is repeated with one tap, one quantity is nudged, the order goes out.
 const items = [
@@ -12,6 +12,9 @@ const items = [
   { photo: "chorizo.webp", name: "Chorizo parrillero", pack: "Caja 6 kg", qty: 6, unit: "kg", price: 278 },
   { photo: "pollo.webp", name: "Pollo entero", pack: "Caja 15 kg", qty: 15, unit: "kg", price: 189 },
 ];
+// Text block height (caption 36 + 22 + one-line title 76 + 22 + two-line body 106), used to size the phone.
+const TEXT_H = 262;
+const SCALE = fitScale(TEXT_H, PHONE.width, PHONE.height);
 const TAP = 48; // frame the "Repetir" button is tapped
 const NUDGE = 78; // frame the first quantity goes up by 2 kg
 
@@ -26,7 +29,7 @@ export const Reorder: React.FC<{ duration: number }> = ({ duration }) => {
   const total = items.reduce((sum, it, i) => sum + qty(i) * it.price, 0);
   return (
     <Scene duration={duration} text={<SceneText caption="Recompra rápida" title="El pedido habitual, en 1 clic." body="Se repite lo de siempre y se ajusta solo lo que cambia." />}>
-      <Phone style={{ ...rise(phone, 160), transform: `translateY(${interpolate(phone, [0, 1], [160, 0])}px) scale(0.92)`, transformOrigin: "top center" }}>
+      <Phone style={{ ...rise(phone, 160), transform: `translateY(${interpolate(phone, [0, 1], [160, 0])}px) scale(${SCALE})`, transformOrigin: "top center" }}>
         <AppBar title="Pedido habitual" right={<span style={{ fontSize: 20, color: colors.inkMuted }}>★ Favoritos</span>} />
         <div style={{ padding: "0 24px 18px" }}>
           <div

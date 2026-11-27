@@ -28,6 +28,11 @@ export const type = {
   caption: { fontSize: 28, lineHeight: 1.3, letterSpacing: "0.16em", fontWeight: 600, textTransform: "uppercase" as const },
 } as const;
 
-// Layout: 1080x1920. Vertical safe area keeps text clear of the top/bottom UI that social apps overlay.
-export const layout = { width: 1080, height: 1920, sidePadding: 96, safeTop: 180, safeBottom: 260 } as const;
+// Layout: 1080x1920. Text stays inside the safe area (clear of the top/bottom UI social apps overlay); mockups are
+// allowed further down, to `visualBottom` px above the bottom edge, so they can be as large as possible.
+export const layout = { width: 1080, height: 1920, sidePadding: 96, safeTop: 150, safeBottom: 260, visualBottom: 40, gap: 44, visualSide: 40 } as const;
+
+/** Largest scale for a mockup of `w` x `h` px placed under a text block `textHeight` px tall. */
+export const fitScale = (textHeight: number, w: number, h: number) =>
+  Math.min((layout.height - layout.visualBottom - layout.safeTop - textHeight - layout.gap) / h, (layout.width - 2 * layout.visualSide) / w);
 export const fps = 30;
