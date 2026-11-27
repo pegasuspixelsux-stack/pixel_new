@@ -1,0 +1,26 @@
+{
+  "name": "merkado-b2b-promo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Merkado B2B vertical promo (1080x1920, 30 fps) rendered with Remotion. Separate from the Next.js site.",
+  "scripts": {
+    "music": "node scripts/make-music.mjs",
+    "prepreview": "node scripts/make-music.mjs",
+    "preview": "remotion studio src/index.ts",
+    "prerender": "node scripts/make-music.mjs",
+    "render": "remotion render src/index.ts MerkadoPromo out/merkado-b2b-promo.mp4",
+    "still": "remotion still src/index.ts MerkadoPromo out/frame.png --frame=60",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}

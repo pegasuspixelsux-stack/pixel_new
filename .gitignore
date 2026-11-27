@@ -51,3 +51,8 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# Remotion promo (video/): dependencies and rendered output
+/video/node_modules
+/video/out
+/video/src/audio/*.wav

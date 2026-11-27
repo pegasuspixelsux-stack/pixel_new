@@ -5,8 +5,11 @@ import { Feather } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
 
 // Same platforms as the contact form options (Nauta has no landing page yet, so it links to its project page).
-const solutions = [
+// `file` entries are static files (the promo video), opened in a new tab instead of client-side navigation.
+const solutions: { label: string; href: string; file?: boolean }[] = [
   { label: "Merkado B2B — Distribuidoras", href: "/merkado-b2b" },
+  // Promo video rendered from video/ (Remotion); bump the -vN suffix when replacing it so caches fetch the new file.
+  { label: "Merkado B2B — Video", href: "/video/merkado-b2b-promo-v1.mp4", file: true },
   { label: "Dealio — Automotriz", href: "/dealio" },
   { label: "Oikos — Inmobiliario", href: "/oikos" },
   { label: "Merkado — Catálogos", href: "/merkado" },
@@ -56,9 +59,15 @@ export default function Footer() {
             <ul className="flex flex-col gap-2.5">
               {solutions.map((item) => (
                 <li key={item.label}>
-                  <Link href={item.href} className={columnLink}>
-                    {item.label}
-                  </Link>
+                  {item.file ? (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer" className={columnLink}>
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link href={item.href} className={columnLink}>
+                      {item.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
