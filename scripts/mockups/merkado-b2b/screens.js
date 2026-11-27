@@ -198,21 +198,21 @@ const desktops = {
 // Fictional businesses and prices.
 const stores = {
   carnes: {
-    name: "El Corral", tag: "Frigorífico", color: "#d6363a", soft: "#fde8e8", logo: "🐂",
+    name: "El Corral", tag: "Mercado de carnes", color: "#d6363a", soft: "#fde8e8", logo: "🐂",
     search: "Buscar cortes, embutidos…",
     hero: { kicker: "Oferta de la semana", title: "Asado de tira", deal: "15% OFF", sub: "por caja de 10 kg" },
     photo: "hero-carnes",
     products: [["bife", "Bife de chorizo", "Caja 10 kg", "$ 520/kg"], ["vacio", "Asado de tira", "Caja 12 kg", "$ 432/kg"], ["chorizo", "Chorizo parrillero", "Caja 6 kg", "$ 278/kg"], ["pollo", "Pollo entero", "Caja 15 kg", "$ 189/kg"]],
   },
   huerta: {
-    name: "La Huerta", tag: "Frutas y verduras", color: "#2f9e4f", soft: "#e3f6e8", logo: "🌿",
+    name: "La Huerta", tag: "Frutas y verduras", color: "#2f9e4f", screen: "darkGreen", soft: "#e3f6e8", logo: "🌿",
     search: "Buscar frutas, verduras…",
     hero: { kicker: "Cosecha de hoy", title: "Tomate perita", deal: "2x1", sub: "en cajones de 18 kg" },
     photo: "hero-huerta",
     products: [["lechuga", "Lechuga", "Jaula 12 u.", "$ 38/u."], ["zanahoria", "Zanahoria", "Bolsa 20 kg", "$ 640"], ["limon", "Limón", "Cajón 18 kg", "$ 1.050"], ["banana", "Banana", "Caja 20 kg", "$ 1.380"]],
   },
   agua: {
-    name: "Aguas del Este", tag: "Bebidas", color: "#2b9bd6", soft: "#e2f3fc", logo: "💧",
+    name: "Aguas del Este", tag: "Bebidas", color: "#2b9bd6", screen: "lightBlue", soft: "#e2f3fc", logo: "💧",
     search: "Buscar bidones, packs…",
     hero: { kicker: "Reparto semanal", title: "Bidón 20 L", deal: "Envío gratis", sub: "desde 6 bidones" },
     photo: "hero-agua",
@@ -220,33 +220,41 @@ const stores = {
   },
 };
 
+// Storefront layout rhythm: 6px side padding and 6px between every block (top bar, search, banner, list header, grid).
 const storefront = (key) => {
   const t = stores[key];
   if (!t) throw new Error(`Unknown store: ${key}`);
-  const cart = `<span style="position:relative;width:24px;height:24px;border-radius:5px;background:${t.soft};display:grid;place-items:center;font-size:11px">🛒<b style="position:absolute;top:-4px;right:-4px;min-width:12px;height:12px;border-radius:6px;background:${t.color};color:#fff;font-size:7px;display:grid;place-items:center;padding:0 2px">3</b></span>`;
-  return `${status}
-    <div style="padding:2px 12px 8px;display:flex;align-items:center;justify-content:space-between">
+  // Screen palette per store (t.screen): white by default, dark green, or light blue.
+  const screens = {
+    darkGreen: { bg: "#0f2a1b", text: "#f2fbf5", muted: "#9cc3ab", tile: "#15361f", line: "#24503a", soft: "#1d4430", accent: "#5fd38a" },
+    lightBlue: { bg: "#c6e6f8", text: "var(--ink)", muted: "#45677f", tile: "#ffffff", line: "#a6d3ee", soft: "#d7eefb", accent: "#11679a" },
+  };
+  const ui = screens[t.screen] ?? { bg: "#ffffff", text: "var(--ink)", muted: "var(--muted)", tile: "#ffffff", line: "var(--line)", soft: t.soft, accent: t.color };
+  const cart = `<span style="position:relative;width:24px;height:24px;border-radius:5px;background:${ui.soft};display:grid;place-items:center;font-size:11px">🛒<b style="position:absolute;top:-4px;right:-4px;min-width:12px;height:12px;border-radius:6px;background:${t.color};color:#fff;font-size:7px;display:grid;place-items:center;padding:0 2px">3</b></span>`;
+  return `<div style="position:absolute;inset:0;background:${ui.bg};color:${ui.text};display:flex;flex-direction:column">${status}
+    <div style="padding:2px 6px 6px;display:flex;align-items:center;justify-content:space-between">
       <span style="display:flex;align-items:center;gap:6px">
         <span style="width:24px;height:24px;border-radius:5px;background:${t.color};display:grid;place-items:center;font-size:13px">${t.logo}</span>
-        <b style="font-size:10.5px;color:${t.color}">${t.name}</b>
+        <b style="font-size:10.5px;color:${ui.accent}">${t.name}</b>
       </span>${cart}
     </div>
-    <div style="padding:0 12px 8px"><div class="search" style="border-radius:6px">${searchIcon}${t.search}</div></div>
-    <div style="margin:0 12px;aspect-ratio:1;border-radius:8px;background:linear-gradient(165deg, ${t.color} 0%, ${t.color}e6 30%, ${t.color}55 58%, transparent 80%), url(photos/${t.photo}.webp) center/cover;color:#fff;position:relative;overflow:hidden;padding:12px;display:flex;flex-direction:column;flex:none">
+    <div style="padding:0 6px 6px"><div class="search" style="border-radius:6px;border-color:${ui.line};background:${ui.tile};color:${ui.muted}">${searchIcon}${t.search}</div></div>
+    <div style="margin:0 6px;aspect-ratio:1;border-radius:8px;background:linear-gradient(165deg, ${t.color} 0%, ${t.color}e6 30%, ${t.color}55 58%, transparent 80%), url(photos/${t.photo}.webp) center/cover;color:#fff;position:relative;overflow:hidden;padding:12px;display:flex;flex-direction:column;flex:none">
       <span style="font-size:6.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85">${t.hero.kicker}</span>
       <b style="font-size:15px;line-height:1.1;margin-top:4px;letter-spacing:-.01em">${t.hero.title}</b>
       <span style="margin-top:6px;align-self:flex-start;background:#fff;color:${t.color};font-weight:800;font-size:11px;padding:3px 8px;border-radius:4px">${t.hero.deal}</span>
       <span style="font-size:7px;margin-top:4px;opacity:.9">${t.hero.sub}</span>
       <span style="position:absolute;left:12px;bottom:12px;background:#fff;color:${t.color};font-size:7px;font-weight:700;padding:4px 9px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.25)">Agregar al pedido</span>
     </div>
-    <div style="padding:10px 12px 0;display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:9px">Más pedidos</b><span style="font-size:6.5px;color:${t.color};font-weight:600">Ver todo</span></div>
-    <div style="padding:6px 12px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px">
-      ${t.products.map(([e, n, f, pr]) => `<div style="border:1px solid var(--line);border-radius:6px;padding:6px;display:flex;flex-direction:column;gap:3px">
-        <img src="photos/${e}.webp" alt="" style="height:44px;width:100%;border-radius:4px;object-fit:cover;display:block;background:${t.soft}">
+    <div style="padding:6px 6px 0;display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:9px">Más pedidos</b><span style="font-size:6.5px;color:${ui.accent};font-weight:600">Ver todo</span></div>
+    <div style="padding:6px 6px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      ${t.products.map(([e, n, f, pr]) => `<div style="border:1px solid ${ui.line};background:${ui.tile};border-radius:6px;padding:6px;display:flex;flex-direction:column;gap:3px">
+        <img src="photos/${e}.webp" alt="" style="height:44px;width:100%;border-radius:4px;object-fit:cover;display:block;background:${ui.soft}">
         <b style="font-size:7.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${n}</b>
-        <span class="muted" style="font-size:6px">${f}</span>
+        <span style="font-size:6px;color:${ui.muted}">${f}</span>
         <span style="display:flex;justify-content:space-between;align-items:center"><b class="num" style="font-size:7.5px">${pr}</b><span style="width:15px;height:15px;border-radius:4px;background:${t.color};color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700;line-height:1">+</span></span>
       </div>`).join("")}
+    </div>
     </div>`;
 };
 

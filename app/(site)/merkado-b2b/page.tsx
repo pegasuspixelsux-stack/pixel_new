@@ -65,7 +65,7 @@ const content: ProductLandingContent = {
     title: "Un catálogo con la marca de cada distribuidora",
     subtitle: "Así se ve Merkado B2B en tres rubros: sus colores, su logo y sus ofertas.",
     items: [
-      { image: "/merkado-b2b/example-carnes-v2.webp", alt: "Catálogo de un frigorífico en rojo, con oferta de asado de tira y cortes por caja", title: "Frigorífico El Corral", text: "Carnes: cortes por caja y ofertas de la semana." },
+      { image: "/merkado-b2b/example-carnes-v2.webp", alt: "Catálogo de un mercado de carnes en rojo, con oferta de asado de tira y cortes por caja", title: "Mercado de Carnes El Corral", text: "Carnes: cortes por caja y ofertas de la semana." },
       { image: "/merkado-b2b/example-huerta-v2.webp", alt: "Catálogo de frutas y verduras en verde, con oferta de tomate y productos por cajón", title: "La Huerta", text: "Frutas y verduras: la cosecha del día, por cajón." },
       { image: "/merkado-b2b/example-agua-v2.webp", alt: "Catálogo de agua embotellada en celeste, con bidones y packs con reparto", title: "Aguas del Este", text: "Agua embotellada: bidones y packs con reparto." },
     ],
