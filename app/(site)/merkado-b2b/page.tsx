@@ -30,6 +30,8 @@ const content: ProductLandingContent = {
   framelessMockups: true,
   // Hero fills the screen below the navbar, text centered vertically; stats follow in their own band.
   fullHeightHero: true,
+  // No cards or panels: text and images sit directly on the page.
+  boxless: true,
   eyebrow: "⚡ Portal de pedidos B2B para distribuidoras y mayoristas",
   brand: "Merkado B2B",
   headline: "El portal de pedidos diarios para uso de sus clientes.",
@@ -200,7 +202,7 @@ const content: ProductLandingContent = {
   cta: {
     heading: "Dele a sus clientes un portal para el pedido de todos los días.",
     body: "Licencie Merkado B2B: una plataforma estándar para distribuidoras y mayoristas, con puesta en marcha y acompañamiento local directo.",
-    label: "Solicitar Demostración de Merkado B2B",
+    label: "Solicitar Demostración",
     note: "Le mostramos el portal funcionando con productos y precios de su rubro.",
   },
 };

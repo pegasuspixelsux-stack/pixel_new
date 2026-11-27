@@ -47,6 +47,8 @@ export interface ProductLandingContent {
   framelessMockups?: boolean;
   /** Hero fills the viewport below the sticky navbar with its content vertically centered; the stats move to a band below it. */
   fullHeightHero?: boolean;
+  /** No cards or panels: steps, pillars, benefits, FAQ, simulator and table sit directly on the page (text and images only). */
+  boxless?: boolean;
   /** Optional two-column objection-handling section, rendered right after the workflow section. */
   /** Optional benefits grid, rendered just before the value matrix. */
   benefits?: { eyebrow: string; title: string; subtitle: string; items: { icon: LucideIcon; title: string; text: string }[] };
@@ -72,6 +74,10 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
   const frameless = content.framelessMockups === true;
   const frame = frameless ? "" : mockupFrame;
   const full = content.fullHeightHero === true;
+  const boxless = content.boxless === true;
+  // Card chrome (rounded glass box with padding and hover glow), or nothing when the page is boxless.
+  const card = boxless ? "" : `rounded-2xl p-6 lg:p-8 ${glass} ${cardHover}`;
+  const cell = boxless ? "py-4 pr-6 lg:py-5" : "px-5 py-4 lg:px-8 lg:py-5";
   // Hero stats: inside the hero grid, or in their own band below a full-height hero.
   const statsList = content.stats && (
     <dl className={`grid gap-8 border-t border-fg/10 pt-10 sm:grid-cols-3 sm:gap-6 ${sh ? "text-center" : "lg:col-span-2"}`}>
@@ -111,7 +117,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
           {/* 6-column grid: first row three cards, second row two wider cards, so five items fill both rows. */}
           <ul className="grid grid-cols-1 gap-6 md:grid-cols-6 lg:gap-8">
             {content.benefits.items.map(({ icon: Icon, title, text }, i) => (
-              <LitCard as="li" key={title} className={`flex flex-col gap-4 rounded-2xl p-6 lg:p-8 ${i < 3 ? "md:col-span-2" : "md:col-span-3"} ${glass} ${cardHover}`}>
+              <LitCard as="li" key={title} className={`flex flex-col gap-4 ${i < 3 ? "md:col-span-2" : "md:col-span-3"} ${card}`}>
                 <Icon size={28} aria-hidden className="text-accent" />
                 <h3 className={title3}>{title}</h3>
                 <p className={`${body} text-fg/70`}>{text}</p>
@@ -131,7 +137,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
             <h2 className={h2}>{content.simulator.title}</h2>
             <p className={`max-w-2xl ${lead} text-fg/70`}>{content.simulator.subtitle}</p>
           </div>
-          <FlowSimulator tabs={content.simulator.tabs} frameless={content.framelessMockups} />
+          <FlowSimulator tabs={content.simulator.tabs} frameless={content.framelessMockups} boxless={boxless} />
         </div>
       </section>
     </Reveal>
@@ -146,7 +152,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
           </div>
           <div className="flex flex-col gap-4">
             {content.faq.items.map(({ q, a }) => (
-              <details key={q} className={`group rounded-2xl p-5 lg:p-6 ${glass}`}>
+              <details key={q} className={`group ${boxless ? "border-t border-fg/15 pt-5 pb-1 last:border-b last:pb-5" : `rounded-2xl p-5 lg:p-6 ${glass}`}`}>
                 <summary className={`flex cursor-pointer list-none items-start justify-between gap-4 ${title3} [&::-webkit-details-marker]:hidden`}>
                   {q}
                   <Plus size={22} aria-hidden className="mt-1 shrink-0 text-accent transition-transform group-open:rotate-45" />
@@ -171,7 +177,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
               {/* Four steps sit 2x2 on tablets and in one row on wide screens; three steps keep the original three columns. */}
               <ol className={`grid grid-cols-1 gap-6 lg:gap-8 ${steps.length === 4 ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
                 {steps.map((step, i) => (
-                  <LitCard as="li" key={step.title} className={`flex flex-col gap-4 rounded-2xl p-6 lg:p-8 ${navy ? "border border-white/15 bg-surface text-white" : glass} ${cardHover}`}>
+                  <LitCard as="li" key={step.title} className={`flex flex-col gap-4 ${boxless ? "" : `rounded-2xl p-6 lg:p-8 ${navy ? "border border-white/15 bg-surface text-white" : glass} ${cardHover}`}`}>
                     <span className={`${figure} text-[1.75rem] text-accent`}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -264,9 +270,9 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                   <LitCard
                     as="li"
                     key={title}
-                    className={`relative isolate flex min-h-[24rem] flex-col overflow-hidden rounded-2xl ${warm ? "bg-surface text-white" : "bg-white text-black"} ${
+                    className={`relative isolate flex min-h-[24rem] flex-col overflow-hidden ${boxless ? "" : `rounded-2xl ${warm ? "bg-surface text-white" : "bg-white text-black"}`} ${
                       d ? (stacked ? "justify-end" : "justify-center") : stacked ? "justify-end lg:justify-end" : "justify-end lg:justify-center"
-                    } ${glass} ${cardHover}`}
+                    } ${boxless ? "" : `${glass} ${cardHover}`}`}
                   >
                     {/* Transparent mockups (frameless): every card image gets the same 24px top inset and is pinned to the top, so the
                         phones and the dashboard start on one line. */}
@@ -274,7 +280,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                     <div
                       className={`absolute inset-0 -z-20 ${
                         d
-                          ? stacked ? "inset-x-6 top-6 bottom-[48%]" : `left-1/2 ${frameless ? "top-6 bottom-6 right-4" : ""}`
+                          ? stacked ? (boxless ? "inset-x-0 top-0 bottom-[48%]" : "inset-x-6 top-6 bottom-[48%]") : `left-1/2 ${boxless ? "top-0 bottom-0 right-0" : frameless ? "top-6 bottom-6 right-4" : ""}`
                           : stacked ? "lg:inset-x-6 lg:top-6 lg:bottom-[48%]" : "lg:left-1/2"
                       }`}
                     >
@@ -285,7 +291,7 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                       )}
                     </div>
                     <div aria-hidden className={`absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t ${warm ? "from-surface via-surface/90" : "from-white via-white/90"} to-transparent ${d ? "hidden" : "lg:hidden"}`} />
-                    <div className={`relative flex flex-col gap-3 ${d ? "p-4 lg:p-6" : "p-5 lg:p-6"} ${stacked ? "" : d ? "w-1/2" : "lg:w-1/2"}`}>
+                    <div className={`relative flex flex-col gap-3 ${boxless ? "pr-4" : d ? "p-4 lg:p-6" : "p-5 lg:p-6"} ${stacked ? "" : d ? "w-1/2" : "lg:w-1/2"}`}>
                       <Icon size={22} aria-hidden className={warm ? "text-accent" : "text-black/70"} />
                       <div className="flex flex-col gap-2">
                         <h3 className={title3}>{title}</h3>
@@ -345,15 +351,15 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                 <span className={eyebrow}>Matriz de valor</span>
                 <h2 className={h2}>Problema resuelto, resultado comercial.</h2>
               </div>
-              <div className="overflow-x-auto rounded-2xl border border-fg/15">
+              <div className={`overflow-x-auto ${boxless ? "" : "rounded-2xl border border-fg/15"}`}>
                 <table className={`w-full min-w-[34rem] border-collapse text-left ${subhead}`}>
                   <caption className="sr-only">Problemas que resuelve la plataforma y el resultado comercial de cada uno</caption>
                   <thead>
-                    <tr className="bg-fg/[0.06]">
-                      <th scope="col" className={`px-5 py-4 ${caption} text-fg/60 lg:px-8`}>
+                    <tr className={boxless ? "" : "bg-fg/[0.06]"}>
+                      <th scope="col" className={`${cell} ${caption} text-fg/60`}>
                         Problema resuelto
                       </th>
-                      <th scope="col" className={`px-5 py-4 ${caption} text-accent lg:px-8`}>
+                      <th scope="col" className={`${cell} ${caption} text-accent`}>
                         Resultado comercial
                       </th>
                     </tr>
@@ -361,10 +367,10 @@ export default function ProductLanding({ content }: { content: ProductLandingCon
                   <tbody>
                     {matrix.map((row) => (
                       <tr key={row.problem} className="border-t border-fg/10">
-                        <th scope="row" className="px-5 py-4 align-top font-normal text-fg/70 lg:px-8 lg:py-5">
+                        <th scope="row" className={`${cell} align-top font-normal text-fg/70`}>
                           {row.problem}
                         </th>
-                        <td className="px-5 py-4 align-top font-medium lg:px-8 lg:py-5">
+                        <td className={`${cell} align-top font-medium`}>
                           <span className="flex items-start gap-2">
                             <ArrowRight size={16} aria-hidden className="mt-1 shrink-0 text-accent" />
                             {row.result}

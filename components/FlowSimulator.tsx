@@ -24,7 +24,8 @@ export interface FlowSimulatorTab {
 
 // Accessible tabs (roving tabindex, arrow/Home/End keys). Only the active panel is rendered.
 /** frameless: show the image without the framed box (for transparent mockups). */
-export default function FlowSimulator({ tabs, frameless = false }: { tabs: FlowSimulatorTab[]; frameless?: boolean }) {
+/** boxless: the panel sits on the page without its glass box. */
+export default function FlowSimulator({ tabs, frameless = false, boxless = false }: { tabs: FlowSimulatorTab[]; frameless?: boolean; boxless?: boolean }) {
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const tab = tabs[active];
@@ -70,7 +71,7 @@ export default function FlowSimulator({ tabs, frameless = false }: { tabs: FlowS
         })}
       </div>
 
-      <div id="flow-panel" role="tabpanel" aria-labelledby={`flow-tab-${active}`} tabIndex={0} className={`grid items-center gap-8 rounded-2xl p-6 lg:grid-cols-2 lg:gap-16 lg:p-10 ${glass}`}>
+      <div id="flow-panel" role="tabpanel" aria-labelledby={`flow-tab-${active}`} tabIndex={0} className={`grid items-center gap-8 lg:grid-cols-2 lg:gap-16 ${boxless ? "pt-2" : `rounded-2xl p-6 lg:p-10 ${glass}`}`}>
         <div className="flex flex-col gap-4">
           <h3 className={title2}>{tab.title}</h3>
           <p className={`${body} text-fg/70`}>{tab.text}</p>
